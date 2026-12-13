@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@layer base {
+  /* Light or dark system colors, following the OS setting. */
+  :root {
+    color-scheme: light dark;
+  }
+}
