@@ -20,10 +20,12 @@ scripts/
 ```bash
 pnpm install
 cp .env.example .env   # then set DATABASE_URL (see "Database")
+pnpm db:migrate        # creates the tables
+pnpm user:create you@example.com   # asks for a password
 pnpm dev               # runs node scripts/dev.mjs → API + web with hot reload
 ```
 
-Open http://localhost:5173. The page calls `/api/health`, which Vite proxies to the NestJS API.
+Open http://localhost:5173 and log in. The home page calls `/api/health`, which Vite proxies to the NestJS API.
 
 `Ctrl+C` stops both apps. If either app crashes, the other one is stopped too.
 
@@ -46,7 +48,7 @@ How it's resolved:
 
 ## Routing (web)
 
-The web app uses [TanStack Router](https://tanstack.com/router) with [file-based routing](https://tanstack.com/router/latest/docs/routing/file-based-routing): each file in `apps/web/src/routes` is a route, and `__root.tsx` is the layout around every page.
+The web app uses [TanStack Router](https://tanstack.com/router) with [file-based routing](https://tanstack.com/router/latest/docs/routing/file-based-routing): each file in `apps/web/src/routes` is a route, and `__root.tsx` wraps every page. Files in `_app/` are the pages that need a logged-in user; `_app.tsx` checks it and is their layout, with the navigation. `_app` isn't part of the URL: `_app/about.tsx` is `/about`.
 
 `apps/web/src/routeTree.gen.ts` is generated from that folder by `pnpm dev` and `pnpm build`. Don't edit it, but commit it along with route changes: `pnpm typecheck` and `pnpm lint` need it and don't run Vite.
 
@@ -85,7 +87,7 @@ The API uses [Drizzle ORM](https://orm.drizzle.team) with PostgreSQL, through [`
 
 | File in `apps/api`  | Purpose                                                      |
 | ------------------- | ------------------------------------------------------------ |
-| `src/db/schema.ts`  | The tables and their row types (empty for now)               |
+| `src/db/schema.ts`  | The tables and their row types                               |
 | `src/app.module.ts` | Registers the connection with `DrizzleModule.forRoot()`      |
 | `drizzle.config.ts` | drizzle-kit configuration (migrations, studio)               |
 | `drizzle/`          | Generated SQL migrations: commit them                        |
@@ -101,6 +103,28 @@ export class PostsRepository {
 }
 ```
 
+## Authentication
+
+Users log in with email and password on `/login`. There is no sign-up or password reset yet: create users with `pnpm user:create <email>`, which asks for the password (or reads it from stdin).
+
+| Route (under `/api`) | |
+| -------------------- | --- |
+| `POST /auth/login`   | Checks the credentials, creates a session and sets its cookie |
+| `POST /auth/logout`  | Deletes the session and the cookie |
+| `GET /auth/me`       | The logged-in user, or 401 |
+
+- Sessions last 30 days and are rows in the `sessions` table: deleting one logs that browser out. The browser holds a random token in an `httpOnly`, `SameSite=Lax` cookie, and the table stores only its hash.
+- In production the cookie is also `Secure`: serve the app over HTTPS. Over plain HTTP, login only works on `localhost`, and not in every browser.
+- Passwords are hashed with bcrypt (`apps/api/src/users/users.service.ts`).
+- Login attempts aren't rate limited yet.
+
+Every API route needs a session (`AuthGuard`, registered globally in `AuthModule`). Mark the exceptions with `@Public()`, and get the logged-in user with `@CurrentUser()`:
+
+```ts
+@Get()
+findMine(@CurrentUser() user: CurrentUserResponse) { ... }
+```
+
 ## Scripts (root)
 
 | Command          | Description                          |
@@ -112,6 +136,7 @@ export class PostsRepository {
 | `pnpm lint`      | Lint the whole repo with ESLint (`eslint.config.js`) |
 | `pnpm db:generate` | Write a SQL migration from the changes in the schema |
 | `pnpm db:migrate` | Apply the pending migrations to the database |
+| `pnpm user:create <email>` | Create a user, who can then log in |
 | `pnpm db:studio` | Browse the database with Drizzle Studio |
 
 Linting is configured once at the root, in `eslint.config.js`: typescript-eslint's type-aware recommended rules for all TypeScript (each file checked with the tsconfig that includes it), plus React Hooks and React Refresh rules in `apps/web/src`. Lint one folder with `pnpm lint apps/api`.

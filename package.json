@@ -12,6 +12,7 @@
     "start": "node scripts/dev.mjs start",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
+    "user:create": "pnpm --filter @repo/shared build && pnpm --filter api user:create",
     "db:generate": "pnpm --filter api db:generate",
     "db:migrate": "pnpm --filter api db:migrate",
     "db:studio": "pnpm --filter api db:studio"

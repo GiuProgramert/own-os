@@ -1,0 +1,1295 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Login",
+      "children": [
+        {
+          "type": "frame",
+          "id": "B4Akdk",
+          "x": 0,
+          "y": 0,
+          "name": "Login · Desktop",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "padding": 24,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "wpuo1",
+              "name": "Login",
+              "width": 360,
+              "layout": "vertical",
+              "gap": 24,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "X9mgh",
+                  "name": "Heading",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "jJZhs",
+                      "name": "Title",
+                      "fill": "$kit:--foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Log in to own-os",
+                      "lineHeight": 1.4,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "M3Mk0N",
+                      "name": "Subtitle",
+                      "fill": "$kit:--muted-foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Enter your email and password to continue.",
+                      "lineHeight": 1.4285714285714286,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "id": "XnsQp",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Login Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "tk0Ea",
+                          "type": "ref",
+                          "ref": "kit:1415a",
+                          "name": "Email",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:BX0XX": {
+                              "content": "Email"
+                            },
+                            "kit:SDRKn": {
+                              "content": "you@example.com"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YLI3d",
+                          "name": "Password Field",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "id": "d4LzI9",
+                              "type": "ref",
+                              "ref": "kit:1415a",
+                              "name": "Password",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:BX0XX": {
+                                  "content": "Password"
+                                },
+                                "kit:SDRKn": {
+                                  "content": "Enter your password"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "geMVa",
+                              "name": "Forgot Password Link",
+                              "fill": "$kit:--primary",
+                              "content": "Forgot password?",
+                              "lineHeight": 1.4285714285714286,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "kmJky",
+                              "layoutPosition": "absolute",
+                              "x": 274,
+                              "y": 28,
+                              "name": "Show Password",
+                              "children": [
+                                {
+                                  "id": "M7dCMo",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Show Password Button",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "eye"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "ORsk3",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Log In Button",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:8jVfJ": {
+                              "enabled": false
+                            },
+                            "kit:8tnXG": {
+                              "content": "Log in"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "SkpNp",
+                  "name": "Sign Up",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nc5Ko",
+                      "name": "Sign Up Text",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Don't have an account?",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "t4VFf2",
+                      "name": "Sign Up Link",
+                      "fill": "$kit:--primary",
+                      "content": "Sign up",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "HdMkw",
+          "x": 1540,
+          "y": 0,
+          "name": "Login · Mobile",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "padding": 16,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "HkgAm",
+              "name": "Login",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "y8dxvt",
+                  "name": "Heading",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "u7njpJ",
+                      "name": "Title",
+                      "fill": "$kit:--foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Log in to own-os",
+                      "lineHeight": 1.4,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Kj0nw",
+                      "name": "Subtitle",
+                      "fill": "$kit:--muted-foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Enter your email and password to continue.",
+                      "lineHeight": 1.4285714285714286,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "id": "EbYzR",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Login Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "Lb31h",
+                          "type": "ref",
+                          "ref": "kit:1415a",
+                          "name": "Email",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:BX0XX": {
+                              "content": "Email"
+                            },
+                            "kit:SDRKn": {
+                              "content": "you@example.com"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "cx8PX",
+                          "name": "Password Field",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "id": "mLd2W",
+                              "type": "ref",
+                              "ref": "kit:1415a",
+                              "name": "Password",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:BX0XX": {
+                                  "content": "Password"
+                                },
+                                "kit:SDRKn": {
+                                  "content": "Enter your password"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "C3H7y",
+                              "name": "Forgot Password Link",
+                              "fill": "$kit:--primary",
+                              "content": "Forgot password?",
+                              "lineHeight": 1.4285714285714286,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "iN10c",
+                              "layoutPosition": "absolute",
+                              "x": 272,
+                              "y": 28,
+                              "name": "Show Password",
+                              "children": [
+                                {
+                                  "id": "dfIZA",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Show Password Button",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "eye"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Y78TQV",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Log In Button",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:8jVfJ": {
+                              "enabled": false
+                            },
+                            "kit:8tnXG": {
+                              "content": "Log in"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "k5phDS",
+                  "name": "Sign Up",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "q7nw4u",
+                      "name": "Sign Up Text",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Don't have an account?",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Qjsh7",
+                      "name": "Sign Up Link",
+                      "fill": "$kit:--primary",
+                      "content": "Sign up",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "OtclD",
+          "x": 2030,
+          "y": 0,
+          "name": "Login · Error",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "padding": 24,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "m4vAf9",
+              "name": "Login",
+              "width": 360,
+              "layout": "vertical",
+              "gap": 24,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "YcZ4n",
+                  "name": "Heading",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "OfvFi",
+                      "name": "Title",
+                      "fill": "$kit:--foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Log in to own-os",
+                      "lineHeight": 1.4,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "vydQv",
+                      "name": "Subtitle",
+                      "fill": "$kit:--muted-foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Enter your email and password to continue.",
+                      "lineHeight": 1.4285714285714286,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "id": "D18fw",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Login Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "tkvlO",
+                          "type": "ref",
+                          "ref": "kit:K53jF",
+                          "name": "Login Error",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:nbvca": {
+                              "content": "Couldn't log you in"
+                            },
+                            "kit:W4UBy": {
+                              "content": "Wrong email or password. Try again."
+                            }
+                          }
+                        },
+                        {
+                          "id": "tkYqS",
+                          "type": "ref",
+                          "ref": "kit:uHFal",
+                          "name": "Email",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:BX0XX": {
+                              "content": "Email"
+                            },
+                            "kit:SDRKn": {
+                              "content": "ana.ruiz@example.com"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "g2lX4H",
+                          "name": "Password Field",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "id": "kZlyQ",
+                              "type": "ref",
+                              "ref": "kit:uHFal",
+                              "name": "Password",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:BX0XX": {
+                                  "content": "Password"
+                                },
+                                "kit:SDRKn": {
+                                  "content": "••••••••••••"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "d92Rl",
+                              "name": "Forgot Password Link",
+                              "fill": "$kit:--primary",
+                              "content": "Forgot password?",
+                              "lineHeight": 1.4285714285714286,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Y0e9dg",
+                              "layoutPosition": "absolute",
+                              "x": 274,
+                              "y": 28,
+                              "name": "Show Password",
+                              "children": [
+                                {
+                                  "id": "yg0OG",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Show Password Button",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "eye"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Eolmk",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Log In Button",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:8jVfJ": {
+                              "enabled": false
+                            },
+                            "kit:8tnXG": {
+                              "content": "Log in"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "ZRexn",
+                  "name": "Sign Up",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "a7eAN",
+                      "name": "Sign Up Text",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Don't have an account?",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "HGZEf",
+                      "name": "Sign Up Link",
+                      "fill": "$kit:--primary",
+                      "content": "Sign up",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "THUXh",
+          "x": 3570,
+          "y": 0,
+          "name": "Login · Loading",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "padding": 24,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "JBkXl",
+              "name": "Login",
+              "width": 360,
+              "layout": "vertical",
+              "gap": 24,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CqWLg",
+                  "name": "Heading",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "cbjDT",
+                      "name": "Title",
+                      "fill": "$kit:--foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Log in to own-os",
+                      "lineHeight": 1.4,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "U9RR4A",
+                      "name": "Subtitle",
+                      "fill": "$kit:--muted-foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Enter your email and password to continue.",
+                      "lineHeight": 1.4285714285714286,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "id": "OLN06",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Login Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "C2hJp",
+                          "type": "ref",
+                          "ref": "kit:uHFal",
+                          "name": "Email",
+                          "width": "fill_container",
+                          "opacity": 0.5,
+                          "descendants": {
+                            "kit:BX0XX": {
+                              "content": "Email"
+                            },
+                            "kit:SDRKn": {
+                              "content": "ana.ruiz@example.com"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "c1bOBt",
+                          "name": "Password Field",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "id": "bLhIg",
+                              "type": "ref",
+                              "ref": "kit:uHFal",
+                              "name": "Password",
+                              "width": "fill_container",
+                              "opacity": 0.5,
+                              "descendants": {
+                                "kit:BX0XX": {
+                                  "content": "Password"
+                                },
+                                "kit:SDRKn": {
+                                  "content": "••••••••••••"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "yCwnC",
+                              "name": "Forgot Password Link",
+                              "fill": "$kit:--primary",
+                              "content": "Forgot password?",
+                              "lineHeight": 1.4285714285714286,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "qCmwn",
+                              "layoutPosition": "absolute",
+                              "x": 274,
+                              "y": 28,
+                              "name": "Show Password",
+                              "children": [
+                                {
+                                  "id": "ck1yw",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Show Password Button",
+                                  "opacity": 0.5,
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "eye"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "EZmhR",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Log In Button",
+                          "width": "fill_container",
+                          "opacity": 0.5,
+                          "descendants": {
+                            "kit:8jVfJ": {
+                              "enabled": true
+                            },
+                            "kit:WNalu": {
+                              "icon": "loader-circle"
+                            },
+                            "kit:8tnXG": {
+                              "content": "Logging in…"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "GH8qu",
+                  "name": "Sign Up",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "gXBmX",
+                      "name": "Sign Up Text",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Don't have an account?",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "mQI3x",
+                      "name": "Sign Up Link",
+                      "fill": "$kit:--primary",
+                      "content": "Sign up",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "oTZAi",
+          "x": 5110,
+          "y": 0,
+          "name": "Login · Password Visible",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "padding": 24,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "uNNO3",
+              "name": "Login",
+              "width": 360,
+              "layout": "vertical",
+              "gap": 24,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "l3yodm",
+                  "name": "Heading",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "sLFw4",
+                      "name": "Title",
+                      "fill": "$kit:--foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Log in to own-os",
+                      "lineHeight": 1.4,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "D1bYH4",
+                      "name": "Subtitle",
+                      "fill": "$kit:--muted-foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Enter your email and password to continue.",
+                      "lineHeight": 1.4285714285714286,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "id": "a98Zh",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Login Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "t1Stv",
+                          "type": "ref",
+                          "ref": "kit:uHFal",
+                          "name": "Email",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:BX0XX": {
+                              "content": "Email"
+                            },
+                            "kit:SDRKn": {
+                              "content": "ana.ruiz@example.com"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SbQff",
+                          "name": "Password Field",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "id": "f2WRaT",
+                              "type": "ref",
+                              "ref": "kit:uHFal",
+                              "name": "Password",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:BX0XX": {
+                                  "content": "Password"
+                                },
+                                "kit:SDRKn": {
+                                  "content": "maple-harbor-42"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "OaJtA",
+                              "name": "Forgot Password Link",
+                              "fill": "$kit:--primary",
+                              "content": "Forgot password?",
+                              "lineHeight": 1.4285714285714286,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "LTT81",
+                              "layoutPosition": "absolute",
+                              "x": 274,
+                              "y": 28,
+                              "name": "Show Password",
+                              "children": [
+                                {
+                                  "id": "XBgzT",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Show Password Button",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "eye-off"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "PxvFG",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Log In Button",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:8jVfJ": {
+                              "enabled": false
+                            },
+                            "kit:8tnXG": {
+                              "content": "Log in"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "bguZy",
+                  "name": "Sign Up",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "lGG3X",
+                      "name": "Sign Up Text",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Don't have an account?",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "BZUdR",
+                      "name": "Sign Up Link",
+                      "fill": "$kit:--primary",
+                      "content": "Sign up",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Bgdyu",
+          "x": 6650,
+          "y": 0,
+          "name": "Login · Invalid Email",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "padding": 24,
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "HBSKm",
+              "name": "Login",
+              "width": 360,
+              "layout": "vertical",
+              "gap": 24,
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fvxG9",
+                  "name": "Heading",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "NKJtY",
+                      "name": "Title",
+                      "fill": "$kit:--foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Log in to own-os",
+                      "lineHeight": 1.4,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 20,
+                      "fontWeight": "600"
+                    },
+                    {
+                      "type": "text",
+                      "id": "gqt0n",
+                      "name": "Subtitle",
+                      "fill": "$kit:--muted-foreground",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Enter your email and password to continue.",
+                      "lineHeight": 1.4285714285714286,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "id": "R5m3Ok",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Login Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "QuOOZ",
+                          "type": "ref",
+                          "ref": "kit:pYxWp",
+                          "name": "Email",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:F9WPjn/kit:BX0XX": {
+                              "content": "Email"
+                            },
+                            "kit:F9WPjn/kit:SDRKn": {
+                              "content": "ana.ruiz@example"
+                            },
+                            "kit:XMgbc": {
+                              "content": "Enter a valid email address."
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "KCf9J",
+                          "name": "Password Field",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "id": "W1durm",
+                              "type": "ref",
+                              "ref": "kit:uHFal",
+                              "name": "Password",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:BX0XX": {
+                                  "content": "Password"
+                                },
+                                "kit:SDRKn": {
+                                  "content": "••••••••••••"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "G1OvYS",
+                              "name": "Forgot Password Link",
+                              "fill": "$kit:--primary",
+                              "content": "Forgot password?",
+                              "lineHeight": 1.4285714285714286,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "DgYNh",
+                              "layoutPosition": "absolute",
+                              "x": 274,
+                              "y": 28,
+                              "name": "Show Password",
+                              "children": [
+                                {
+                                  "id": "CDw8G",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Show Password Button",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "eye"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "Lf6Pt",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Log In Button",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:8jVfJ": {
+                              "enabled": false
+                            },
+                            "kit:8tnXG": {
+                              "content": "Log in"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "t5vOVH",
+                  "name": "Sign Up",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "s8xYZS",
+                      "name": "Sign Up Text",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Don't have an account?",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "type": "text",
+                      "id": "droc3",
+                      "name": "Sign Up Link",
+                      "fill": "$kit:--primary",
+                      "content": "Sign up",
+                      "lineHeight": 1.4285714285714286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "imports": {
+    "kit": "../shadcn.lib.pen"
+  },
+  "fileToken": "bc65e5ea-2886-45be-8b61-59738fcbf6f2"
+}

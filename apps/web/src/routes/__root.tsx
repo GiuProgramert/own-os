@@ -1,41 +1,19 @@
 import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
 
+// Wraps every page. The navigation is in _app.tsx: login and similar pages
+// don't have it.
 export const Route = createRootRoute({
-  component: RootLayout,
+  component: Outlet,
   notFoundComponent: NotFound,
 });
 
-// Link adds the "active" class when its route matches the current URL.
-const navLinkClass = 'hover:underline [&.active]:font-bold';
-
-// Layout shared by every page: the matched route renders in <Outlet />.
-function RootLayout() {
-  return (
-    <div className="grid min-h-screen place-items-center">
-      <div className="w-full max-w-2xl p-8">
-        <nav className="mb-6 flex gap-4">
-          <Link to="/" className={navLinkClass}>
-            Home
-          </Link>
-          <Link to="/about" className={navLinkClass}>
-            About
-          </Link>
-        </nav>
-        <main className="space-y-4">
-          <Outlet />
-        </main>
-      </div>
-    </div>
-  );
-}
-
 function NotFound() {
   return (
-    <>
+    <main className="grid min-h-svh place-content-center gap-4 p-8">
       <h1 className="text-3xl font-bold">Page not found</h1>
       <Link to="/" className="underline">
         Back home
       </Link>
-    </>
+    </main>
   );
 }

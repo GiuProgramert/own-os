@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { API_PREFIX, type HealthResponse } from "@repo/shared";
+import { apiFetch } from "@/lib/api";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/_app/")({
   component: Home,
 });
 
@@ -11,11 +12,8 @@ function Home() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    fetch(`/${API_PREFIX}/health`)
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<HealthResponse>;
-      })
+    apiFetch("/health")
+      .then((res) => res.json() as Promise<HealthResponse>)
       .then(setData)
       .catch((err: unknown) =>
         setError(err instanceof Error ? err.message : String(err)),
