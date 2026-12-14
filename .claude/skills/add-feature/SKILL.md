@@ -87,6 +87,7 @@ function toResponse(post: Post): PostResponse {
 
 **Controller**: `@Controller('posts')`, without `api`. Parse params with Nest's pipes: `@Param('id', ParseIntPipe) id: number`.
 
+- Every route needs a logged-in user. Get it with `@CurrentUser() user: CurrentUserResponse` and pass `user.id` to the service when the data belongs to a user. Only add `@Public()` if the user asked for a public route.
 - Import injected classes as values: `import type { PostsService }` breaks dependency injection at runtime.
 - A feature without a database (such as health) has no repository.
 - To use another feature's data, import its module and inject its service (the module must list it in `exports`), not its repository.
@@ -94,7 +95,7 @@ function toResponse(post: Post): PostResponse {
 
 ## 4. Web
 
-Add the route file in `apps/web/src/routes` (`posts/index.tsx` for `/posts`, `posts/$postId.tsx` for `/posts/:postId`). Follow `routes/index.tsx` for fetching: `` fetch(`/${API_PREFIX}/posts`) ``, check `res.ok`, and show loading and error states. Add a `<Link>` in `__root.tsx` if the page belongs in the navigation.
+Add the route file in `apps/web/src/routes/_app`, the pages that need login (`posts/index.tsx` for `/posts`, `posts/$postId.tsx` for `/posts/:postId`). Follow `_app/index.tsx` for fetching: `apiFetch('/posts')` from `@/lib/api`, which throws on an error status, and show loading and error states. Add a `<Link>` in `_app.tsx` if the page belongs in the navigation.
 
 ## 5. Check
 

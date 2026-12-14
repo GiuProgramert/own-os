@@ -82,7 +82,7 @@ When no component fits (a password field with a "Forgot password?" link, a focus
 - Use only the kit's variables for colors, fonts and radius, never raw values. Icons are `library: "lucide"`.
 - For text outside components, such as a title in a card's slot, use the size, weight and line height of a similar text in the kit (`Modal/Left`, `Card Plain`).
 - One top-level frame per screen, named `<Page> · Desktop` (1440 wide) and `<Page> · Mobile` (390 wide), with `clip: true`, `fill: "$kit:--background"` and `theme: {"kit:Mode": "Light"}`. Place the next ones to the right with `FindEmptySpace`, states included: `<Page> · Empty`.
-- Include the app navigation (`apps/web/src/routes/__root.tsx`) on the pages people use inside the app. Leave it out of login, sign-up, password reset and similar pages.
+- Include the app navigation (`apps/web/src/routes/_app.tsx`) on the pages people use inside the app. Leave it out of login, sign-up, password reset and similar pages.
 - Use realistic content from the app's domain, not lorem ipsum.
 
 ## 4. Review it
