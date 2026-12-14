@@ -3210,7 +3210,7 @@
                       "type": "ref",
                       "ref": "C3KOZ",
                       "x": 24,
-                      "y": 24.019943701668048,
+                      "y": 24.01994370166805,
                       "width": "fill_container",
                       "descendants": {
                         "NEMHS": {
@@ -4060,6 +4060,47 @@
                   "ref": "RXiR9",
                   "x": 0,
                   "y": 332
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "pYxWp",
+              "x": 2424,
+              "y": 1806,
+              "name": "Input Group/Invalid",
+              "reusable": true,
+              "width": 274,
+              "layout": "vertical",
+              "gap": 6,
+              "children": [
+                {
+                  "id": "F9WPjn",
+                  "type": "ref",
+                  "ref": "uHFal",
+                  "name": "Field",
+                  "width": "fill_container",
+                  "descendants": {
+                    "BX0XX": {
+                      "fill": "$--destructive"
+                    },
+                    "i0Z3E": {
+                      "stroke": "$--destructive"
+                    }
+                  }
+                },
+                {
+                  "type": "text",
+                  "id": "XMgbc",
+                  "name": "Error Message",
+                  "fill": "$--destructive",
+                  "textGrowth": "fixed-width",
+                  "width": "fill_container",
+                  "content": "Error message",
+                  "lineHeight": 1.4285714285714286,
+                  "fontFamily": "$--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
                 }
               ]
             }
