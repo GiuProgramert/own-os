@@ -6,6 +6,7 @@
     "module": "ESNext",
     "moduleResolution": "bundler",
     "customConditions": ["@repo/source"],
+    "paths": { "@/*": ["./src/*"] },
     "jsx": "react-jsx",
     "types": ["vite/client"],
     "allowImportingTsExtensions": true,

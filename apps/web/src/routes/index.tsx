@@ -28,10 +28,10 @@ function Home() {
       <p>
         Backend response from <code>/{API_PREFIX}/health</code>:
       </p>
-      {error && <p className="text-red-600">Error: {error}</p>}
+      {error && <p className="text-destructive">Error: {error}</p>}
       {!error && !data && <p>Loading…</p>}
       {data && (
-        <pre className="overflow-x-auto rounded-lg bg-gray-500/15 p-4">
+        <pre className="overflow-x-auto rounded-lg bg-muted p-4">
           {JSON.stringify(data, null, 2)}
         </pre>
       )}

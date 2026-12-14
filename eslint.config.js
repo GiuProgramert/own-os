@@ -45,4 +45,10 @@ export default defineConfig([
     files: ["apps/web/src/routes/**/*.{ts,tsx}"],
     rules: { "react-refresh/only-export-components": "off" },
   },
+
+  // shadcn/ui components export their variants (`buttonVariants`) too.
+  {
+    files: ["apps/web/src/components/ui/**/*.tsx"],
+    rules: { "react-refresh/only-export-components": "off" },
+  },
 ]);

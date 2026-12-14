@@ -29,7 +29,11 @@ export default defineConfig(({ mode }) => {
     ],
     envDir,
     // Use workspace packages' TypeScript source (their "@repo/source" export).
-    resolve: { conditions: ['@repo/source', ...defaultClientConditions] },
+    resolve: {
+      conditions: ['@repo/source', ...defaultClientConditions],
+      // Same alias as "paths" in tsconfig.app.json; shadcn/ui imports use it.
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    },
     server: { port: 5173, proxy },
     preview: { proxy },
   };

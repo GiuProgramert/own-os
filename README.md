@@ -8,6 +8,9 @@ apps/
   web/   React + Vite     → http://localhost:5173
 packages/
   shared/  @repo/shared: types, constants and helpers shared by api and web
+design/
+  shadcn.lib.pen   shared shadcn/ui kit for the designs (pen.dev)
+  pages/           one .pen design per page
 scripts/
   dev.mjs   runs a script in the apps together with prefixed logs (pnpm dev / pnpm start)
 ```
@@ -49,9 +52,32 @@ The web app uses [TanStack Router](https://tanstack.com/router) with [file-based
 
 ## Styles (web)
 
-The web app uses [Tailwind CSS](https://tailwindcss.com) v4 through its Vite plugin (`vite.config.ts`); there is no `tailwind.config.js`. `apps/web/src/index.css` imports it (`@import "tailwindcss";`); add theme values there with `@theme` and global styles in `@layer base`. Style components with utility classes in `className`. Tailwind finds the classes by scanning the source, so write class names out in full (`text-red-600`, not `` `text-${color}-600` ``).
+The web app uses [Tailwind CSS](https://tailwindcss.com) v4 through its Vite plugin (`vite.config.ts`); there is no `tailwind.config.js`. `apps/web/src/index.css` imports it (`@import "tailwindcss";`); theme values (see below) and global styles (`@layer base`) go there too. Style components with utility classes in `className`. Tailwind finds the classes by scanning the source, so write class names out in full (`text-red-600`, not `` `text-${color}-600` ``).
 
-Its base styles (Preflight) reset browser defaults: headings, lists and links have no size, bullets or color until you add classes. `dark:` classes follow the OS setting.
+Its base styles (Preflight) reset browser defaults: headings, lists and links have no size, bullets or color until you add classes. `dark:` classes apply when `<html>` has the `dark` class, which a script in `index.html` sets from the OS setting.
+
+### Components (shadcn/ui)
+
+UI components come from [shadcn/ui](https://ui.shadcn.com) (Base UI version, `nova` style, configured in `apps/web/components.json`), with [Lucide](https://lucide.dev) icons and the Geist font. They are copied into `apps/web/src/components/ui`, so they can be edited. Add more from `apps/web`:
+
+```bash
+cd apps/web
+pnpm dlx shadcn@latest add dialog
+```
+
+Import them with the `@` alias, which points to `apps/web/src`:
+
+```tsx
+import { Button } from "@/components/ui/button";
+```
+
+The theme is a set of CSS variables in `index.css`: light values in `:root`, dark ones in `.dark`. `@theme inline` turns them into classes (`--primary` → `bg-primary`). To add a token, add it in all three.
+
+### Page designs
+
+Pages are designed with [pen.dev](https://pen.dev) (VS Code extension), one file per page in `design/pages`. They all import `design/shadcn.lib.pen`, a shadcn/ui kit with the same token names as `index.css`: when a token changes in one, change it in the other. Page files that are open when the kit changes show the change after you reopen them.
+
+The `design-page` Claude skill creates and edits these designs through the Pencil MCP server, which only sees files open in the editor. It doesn't write app code.
 
 ## Database (api)
 

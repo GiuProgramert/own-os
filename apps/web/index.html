@@ -4,6 +4,15 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>React + NestJS</title>
+    <script>
+      // Follow the OS light/dark setting. Inline so it runs before the first paint.
+      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const applyTheme = () =>
+        document.documentElement.classList.toggle('dark', darkQuery.matches);
+
+      applyTheme();
+      darkQuery.addEventListener('change', applyTheme);
+    </script>
   </head>
   <body>
     <div id="root"></div>
