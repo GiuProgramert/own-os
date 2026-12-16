@@ -16,6 +16,7 @@ const allApps = [
   { name: "api", filter: "api", color: "\x1b[35m", scripts: ["dev", "start"] }, // magenta
   { name: "web", filter: "web", color: "\x1b[36m", scripts: ["dev"] }, // cyan
 ];
+
 const apps = allApps.filter((a) => a.scripts.includes(script));
 if (apps.length === 0) {
   console.error(`No app runs the "${script}" script.`);
@@ -94,9 +95,7 @@ function shutdown(exitCode = 0) {
     children.map(
       (c) =>
         new Promise((resolve) =>
-          c.exitCode !== null || c.signalCode !== null
-            ? resolve()
-            : c.once("exit", resolve),
+          c.exitCode !== null || c.signalCode !== null ? resolve() : c.once("exit", resolve),
         ),
     ),
   ).then(() => process.exit(exitCode));

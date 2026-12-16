@@ -1,0 +1,6 @@
+# Prettier also skips everything in .gitignore.
+pnpm-lock.yaml
+
+# Generated files.
+apps/web/src/routeTree.gen.ts
+apps/api/drizzle/

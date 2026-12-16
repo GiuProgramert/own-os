@@ -1,8 +1,8 @@
-import { Injectable } from '@nestjs/common';
-import { InjectDrizzle } from '@nestjs/drizzle';
-import { and, eq, gt, lte } from 'drizzle-orm';
-import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
-import { sessions, type NewSession, type Session } from '../db/schema';
+import { Injectable } from "@nestjs/common";
+import { InjectDrizzle } from "@nestjs/drizzle";
+import { and, eq, gt, lte } from "drizzle-orm";
+import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import { sessions, type NewSession, type Session } from "../db/schema";
 
 @Injectable()
 export class AuthRepository {

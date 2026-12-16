@@ -1,8 +1,4 @@
-import {
-  BadRequestException,
-  ConflictException,
-  Injectable,
-} from "@nestjs/common";
+import { BadRequestException, ConflictException, Injectable } from "@nestjs/common";
 import { isValidEmail, normalizeEmail } from "@repo/shared";
 import { compare, hash } from "bcrypt";
 import type { User } from "../db/schema";
@@ -57,18 +53,12 @@ export class UsersService {
   }
 
   /** Returns the user if the email and password match, `undefined` if not. */
-  async verifyCredentials(
-    email: string,
-    password: string,
-  ): Promise<User | undefined> {
+  async verifyCredentials(email: string, password: string): Promise<User | undefined> {
     const user = await this.usersRepository.findByEmail(normalizeEmail(email));
     // Hash the password even if there is no user: otherwise the faster response
     // would reveal which emails have an account.
 
-    const matches = await compare(
-      password,
-      user?.passwordHash ?? (await this.dummyHash),
-    );
+    const matches = await compare(password, user?.passwordHash ?? (await this.dummyHash));
 
     return matches ? user : undefined;
   }

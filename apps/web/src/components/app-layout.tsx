@@ -1,11 +1,11 @@
-import { useState, type ReactNode } from 'react';
-import { Outlet } from '@tanstack/react-router';
-import { LayoutGrid, Menu, type LucideIcon } from 'lucide-react';
-import { MenuLink } from '@/components/menu-link';
-import { Button } from '@/components/ui/button';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
-import { SidebarUserMenu } from '@/components/user-menu';
-import type { AppMenuItem, AppSidebarSection, MenuHref } from '@/lib/app-menu';
+import { useState, type ReactNode } from "react";
+import { Outlet } from "@tanstack/react-router";
+import { LayoutGrid, Menu, type LucideIcon } from "lucide-react";
+import { MenuLink } from "@/components/menu-link";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
+import { SidebarUserMenu } from "@/components/user-menu";
+import type { AppMenuItem, AppSidebarSection, MenuHref } from "@/lib/app-menu";
 
 interface AppLayoutProps {
   /** Entry of `APP_MENU`: gives the name, the icon and the app's first page. */
@@ -38,11 +38,7 @@ export function AppLayout({ app, sections }: AppLayoutProps) {
             aria-label={`${app.label} menu`}
             className="bg-sidebar p-2 text-sidebar-foreground data-[side=left]:w-64"
           >
-            <SidebarContent
-              app={app}
-              sections={sections}
-              onNavigate={() => setDrawerOpen(false)}
-            />
+            <SidebarContent app={app} sections={sections} onNavigate={() => setDrawerOpen(false)} />
           </SheetContent>
         </Sheet>
         <app.icon aria-hidden className={app.iconClass} />
@@ -58,14 +54,32 @@ export function AppLayout({ app, sections }: AppLayoutProps) {
 
 interface AppPageProps {
   title: string;
+  /** Line under the title. */
+  description?: ReactNode;
+  /** Buttons at the right of the title (below it on mobile). */
+  actions?: ReactNode;
+  /** Back link before the title, such as a `BackLink`. */
+  back?: ReactNode;
+  /** Next to the title, such as a view switch. */
+  titleAddon?: ReactNode;
   children: ReactNode;
 }
 
 /** A page of an app: its title and content, inside `AppLayout`. */
-export function AppPage({ title, children }: AppPageProps) {
+export function AppPage({ title, description, actions, back, titleAddon, children }: AppPageProps) {
   return (
     <>
-      <h1 className="text-2xl/9 font-medium">{title}</h1>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex min-w-0 flex-col gap-1">
+          <div className="flex items-center gap-2">
+            {back}
+            <h1 className="text-2xl/9 font-medium">{title}</h1>
+            {titleAddon}
+          </div>
+          {description && <p className="text-sm text-muted-foreground">{description}</p>}
+        </div>
+        {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
+      </div>
       {children}
     </>
   );
@@ -85,10 +99,7 @@ function SidebarContent({ app, sections, onNavigate }: SidebarContentProps) {
         <span className="truncate text-sm font-medium">{app.label}</span>
       </div>
 
-      <nav
-        aria-label={app.label}
-        className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto"
-      >
+      <nav aria-label={app.label} className="flex min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto">
         <SidebarLink label="All apps" icon={LayoutGrid} href="/" exact onClick={onNavigate} />
         {sections.map(({ title, items }) => (
           <div key={title} className="flex flex-col gap-0.5">

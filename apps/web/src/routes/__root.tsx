@@ -1,4 +1,4 @@
-import { createRootRoute, Link, Outlet } from '@tanstack/react-router';
+import { createRootRoute, Link, Outlet } from "@tanstack/react-router";
 
 // Wraps every page. The navigation is in _app.tsx: login and similar pages
 // don't have it.

@@ -1,6 +1,6 @@
-import type { CookieOptions, Request, Response } from 'express';
+import type { CookieOptions, Request, Response } from "express";
 
-const COOKIE_NAME = 'session';
+const COOKIE_NAME = "session";
 
 // httpOnly: scripts can't read the token. SameSite=Lax: other sites can't send
 // it with their POST requests (CSRF). Secure: only over HTTPS (browsers also
@@ -9,9 +9,9 @@ const COOKIE_NAME = 'session';
 function cookieOptions(): CookieOptions {
   return {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
-    path: '/',
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
   };
 }
 
@@ -26,7 +26,7 @@ export function clearSessionCookie(res: Response): void {
 export function readSessionCookie(req: Request): string | undefined {
   const prefix = `${COOKIE_NAME}=`;
   return req.headers.cookie
-    ?.split(';')
+    ?.split(";")
     .map((cookie) => cookie.trim())
     .find((cookie) => cookie.startsWith(prefix))
     ?.slice(prefix.length);

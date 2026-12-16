@@ -1,0 +1,4414 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Importar movimientos",
+      "children": [
+        {
+          "type": "frame",
+          "id": "N7y2N",
+          "x": 0,
+          "y": 0,
+          "name": "Importar · Paso 1 Origen",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "EGhsd",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "RVaVu",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "QJelH",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menú Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menú"
+                        }
+                      }
+                    },
+                    {
+                      "id": "T0epG5",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "Tjf3D",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Movimientos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Movimientos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "C6fMeo",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Cuentas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Cuentas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "ijBp1",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Presupuestos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Presupuestos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "WeoKB",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Deudas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "receipt-text"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Deudas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "WUOd3",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Inversiones Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Inversiones"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "AIEbV",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuración Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuración"
+                        }
+                      }
+                    },
+                    {
+                      "id": "B2hgp",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Tipos de movimiento Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Tipos de movimiento"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "dKuVU",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "R0S8w",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "LnE2x",
+                      "name": "Title Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "b4zzvZ",
+                          "name": "Title Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "PTFVp",
+                              "type": "ref",
+                              "ref": "kit:Sx6Z0",
+                              "name": "Back Button",
+                              "descendants": {
+                                "kit:HWNdN": {
+                                  "icon": "chevron-left"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "D3XHC",
+                              "name": "Page Title",
+                              "fill": "$kit:--foreground",
+                              "content": "Importar movimientos",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "EMkmY",
+                          "name": "Page Subtitle",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "El archivo se lee en tu dispositivo: al servidor solo llegan los movimientos que confirmes.",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "f20xp",
+                  "name": "Wizard Steps",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "T3HBkh",
+                      "name": "Step 1",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "h4kaer",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--primary",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "wcaAp",
+                              "name": "Step Digit",
+                              "fill": "$kit:--primary-foreground",
+                              "content": "1",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "jHPTM",
+                          "name": "Step Label",
+                          "fill": "$kit:--foreground",
+                          "content": "Origen",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "dWn65",
+                      "name": "Step Connector",
+                      "fill": "$kit:--border",
+                      "width": 48,
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "St4w2",
+                      "name": "Step 2",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "sDRwH",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--muted",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "WwiHv",
+                              "name": "Step Digit",
+                              "fill": "$kit:--muted-foreground",
+                              "content": "2",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "z2ulWL",
+                          "name": "Step Label",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Vista previa",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "v6Ae5U",
+                      "name": "Step Connector",
+                      "fill": "$kit:--border",
+                      "width": 48,
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "YSxY4",
+                      "name": "Step 3",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "S3tzH",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--muted",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "BVW5k",
+                              "name": "Step Digit",
+                              "fill": "$kit:--muted-foreground",
+                              "content": "3",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "LLuyd",
+                          "name": "Step Label",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Confirmación",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "rZiFJ",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Source Card",
+                  "width": 640,
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 20,
+                      "children": [
+                        {
+                          "id": "d74MXK",
+                          "type": "ref",
+                          "ref": "kit:A4VOm",
+                          "name": "Cuenta destino Field",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:Yd2lV": {
+                              "content": "Cuenta destino"
+                            },
+                            "kit:V1STL": {
+                              "content": "Itaú Cuenta corriente"
+                            }
+                          }
+                        },
+                        {
+                          "id": "n0laG",
+                          "type": "ref",
+                          "ref": "kit:A4VOm",
+                          "name": "Banco / formato Field",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:Yd2lV": {
+                              "content": "Banco / formato"
+                            },
+                            "kit:V1STL": {
+                              "content": "Itaú — Extracto de cuenta (Excel)"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "xRNOL",
+                          "name": "File Field",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "S5h9t",
+                              "name": "File Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Archivo",
+                              "lineHeight": 1.4286,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "og27L",
+                              "name": "File Drop Zone",
+                              "width": "fill_container",
+                              "cornerRadius": "$kit:--radius-lg",
+                              "stroke": "$kit:--input",
+                              "strokeWidth": 1,
+                              "strokeAlignment": "inner",
+                              "strokeDash": [
+                                6,
+                                6
+                              ],
+                              "gap": 12,
+                              "padding": 16,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "icon",
+                                  "id": "mfCQn",
+                                  "name": "File Icon",
+                                  "width": 24,
+                                  "height": 24,
+                                  "icon": "file-spreadsheet",
+                                  "library": "lucide",
+                                  "fill": "$kit:--chart-3"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "KhixC",
+                                  "name": "File Text",
+                                  "width": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 2,
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "H017x",
+                                      "name": "File Name",
+                                      "fill": "$kit:--foreground",
+                                      "content": "extracto-itau-noviembre-2026.xlsx",
+                                      "lineHeight": 1.4286,
+                                      "fontFamily": "$kit:--font-sans",
+                                      "fontSize": 14,
+                                      "fontWeight": "500"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "qqbq2",
+                                      "name": "File Meta",
+                                      "fill": "$kit:--muted-foreground",
+                                      "content": "48 KB · Excel (.xlsx, .xls)",
+                                      "lineHeight": 1.3333,
+                                      "fontFamily": "$kit:--font-sans",
+                                      "fontSize": 12,
+                                      "fontWeight": "normal"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "id": "MiGk8",
+                                  "type": "ref",
+                                  "ref": "kit:C10zH",
+                                  "name": "Cambiar archivo Button",
+                                  "descendants": {
+                                    "kit:l8v2I": {
+                                      "enabled": false
+                                    },
+                                    "kit:poRwU": {
+                                      "content": "Cambiar archivo"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "TRxXq",
+                              "name": "Help Text",
+                              "fill": "$kit:--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Se busca la fila de encabezados (Fecha, Descripcion, Movimiento, Debitos, Creditos) en la primera hoja.",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "id": "S5RoVC",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Continuar Button",
+                          "descendants": {
+                            "kit:8jVfJ": {
+                              "enabled": false
+                            },
+                            "kit:8tnXG": {
+                              "content": "Continuar"
+                            }
+                          }
+                        },
+                        {
+                          "id": "r0HaP",
+                          "type": "ref",
+                          "ref": "kit:3f2VW",
+                          "name": "Cancelar Button",
+                          "descendants": {
+                            "kit:AeXMI": {
+                              "enabled": false
+                            },
+                            "kit:UZfKV": {
+                              "content": "Cancelar"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "f2OEbU",
+          "x": 1560,
+          "y": 0,
+          "name": "Importar · Paso 2 Vista previa",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "bn9QL",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "wz9ju",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "PlQkz",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menú Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menú"
+                        }
+                      }
+                    },
+                    {
+                      "id": "ceTjT",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "iwSPH",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Movimientos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Movimientos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "yijuj",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Cuentas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Cuentas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "SC8tX",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Presupuestos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Presupuestos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "KlCor",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Deudas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "receipt-text"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Deudas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "CvC7w",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Inversiones Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Inversiones"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "k8a8ce",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuración Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuración"
+                        }
+                      }
+                    },
+                    {
+                      "id": "XK0OU",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Tipos de movimiento Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Tipos de movimiento"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "qfPpe",
+              "name": "Main",
+              "width": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "EReFe",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "xcMqx",
+                      "name": "Title Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "J7Wizs",
+                          "name": "Title Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "f73Wvs",
+                              "type": "ref",
+                              "ref": "kit:Sx6Z0",
+                              "name": "Back Button",
+                              "descendants": {
+                                "kit:HWNdN": {
+                                  "icon": "chevron-left"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "j7Q7D6",
+                              "name": "Page Title",
+                              "fill": "$kit:--foreground",
+                              "content": "Importar movimientos",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "Z6VsHb",
+                          "name": "Page Subtitle",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Itaú Cuenta corriente · extracto-itau-noviembre-2026.xlsx · 21 filas leídas",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "jp7Fp",
+                  "name": "Wizard Steps",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MKYHH",
+                      "name": "Step 1",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "tkJIS",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--primary",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "czBx3",
+                              "name": "Done Icon",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "check",
+                              "library": "lucide",
+                              "fill": "$kit:--primary-foreground"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "FXGtn",
+                          "name": "Step Label",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Origen",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "o62bD",
+                      "name": "Step Connector",
+                      "fill": "$kit:--border",
+                      "width": 48,
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "BRfRl",
+                      "name": "Step 2",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "W6v42",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--primary",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Xhc90",
+                              "name": "Step Digit",
+                              "fill": "$kit:--primary-foreground",
+                              "content": "2",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "sNtI7",
+                          "name": "Step Label",
+                          "fill": "$kit:--foreground",
+                          "content": "Vista previa",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "d0duj9",
+                      "name": "Step Connector",
+                      "fill": "$kit:--border",
+                      "width": 48,
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "SorqP",
+                      "name": "Step 3",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "GbTli",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--muted",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Kn453",
+                              "name": "Step Digit",
+                              "fill": "$kit:--muted-foreground",
+                              "content": "3",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "TnVfg",
+                          "name": "Step Label",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Confirmación",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "vItfA",
+                  "name": "Summary Row",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "RUdy0",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Filas a importar Card",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "djRtu",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Filas a importar",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "fF6Wq",
+                              "name": "Filas a importar Value",
+                              "fill": "$kit:--foreground",
+                              "content": "18 de 21",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "LXOxT",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Total créditos Card",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dIGFe",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Total créditos",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "saDUE",
+                              "name": "Total créditos Value",
+                              "fill": "$kit:--chart-3",
+                              "content": "Gs. 14.880.000",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "IxJDf",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Total débitos Card",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "HrnHW",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Total débitos",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "LPSlC",
+                              "name": "Total débitos Value",
+                              "fill": "$kit:--destructive",
+                              "content": "Gs. 4.215.300",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "jliH9",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Rango de fechas Card",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "KhY8r",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Rango de fechas",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "wt52n",
+                              "name": "Rango de fechas Value",
+                              "fill": "$kit:--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "03/11/2026 – 30/11/2026",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 20,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "mwk02",
+                  "name": "Bulk Assign",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "end",
+                  "children": [
+                    {
+                      "id": "aw38H",
+                      "type": "ref",
+                      "ref": "kit:w5c1O",
+                      "name": "Asignar tipo a las filas seleccionadas (18) Field",
+                      "width": 360,
+                      "descendants": {
+                        "kit:Yd2lV": {
+                          "content": "Asignar tipo a las filas seleccionadas (18)"
+                        },
+                        "kit:V1STL": {
+                          "content": "Elegí un tipo"
+                        }
+                      }
+                    },
+                    {
+                      "id": "ZVF4W",
+                      "type": "ref",
+                      "ref": "kit:C10zH",
+                      "name": "Asignar Button",
+                      "descendants": {
+                        "kit:l8v2I": {
+                          "enabled": false
+                        },
+                        "kit:poRwU": {
+                          "content": "Asignar"
+                        }
+                      }
+                    },
+                    {
+                      "type": "frame",
+                      "id": "EicXL",
+                      "name": "Spacer",
+                      "width": "fill_container",
+                      "height": 1
+                    },
+                    {
+                      "type": "text",
+                      "id": "Bv5oZ",
+                      "name": "Status Summary",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "2 ya importadas · 1 con error de lectura",
+                      "lineHeight": 1.4286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "J8u3nw",
+                  "name": "Table Wrap",
+                  "width": "fill_container",
+                  "height": 689,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "g8siKz",
+                      "type": "ref",
+                      "ref": "kit:bG7YL",
+                      "name": "Table",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "children": [
+                        {
+                          "id": "ZSUIE",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Header Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "aSQvP",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Incluir Column",
+                              "width": 80,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Incluir"
+                                }
+                              }
+                            },
+                            {
+                              "id": "DqlOH",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Estado Column",
+                              "width": 150,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Estado"
+                                }
+                              }
+                            },
+                            {
+                              "id": "pj0Qz",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Fecha Column",
+                              "width": 120,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Fecha"
+                                }
+                              }
+                            },
+                            {
+                              "id": "FELww",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Descripción Column",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Descripción"
+                                }
+                              }
+                            },
+                            {
+                              "id": "S6PPOm",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Monto Column",
+                              "width": 150,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Monto"
+                                }
+                              }
+                            },
+                            {
+                              "id": "S1Bj8",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Naturaleza Column",
+                              "width": 120,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Naturaleza"
+                                }
+                              }
+                            },
+                            {
+                              "id": "MCOwi",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Tipo de movimiento Column",
+                              "width": 220,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Tipo de movimiento"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "ziEaJ",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "J4ib0",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "NUVUd",
+                                  "type": "ref",
+                                  "ref": "kit:ovuDP",
+                                  "name": "Include Checked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "p05ud",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "ly12B",
+                                  "type": "ref",
+                                  "ref": "kit:UjXug",
+                                  "name": "Nueva Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Nueva"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "FEWih",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "R2rrg",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "03/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Z19ttY",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "id": "bWIGF",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Description Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "Biggie Express"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "smmTO",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Xsi94",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 76.500",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "PxoZK",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "pAjLr",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Débito",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "X5PiyO",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "id": "w5GaQ",
+                                  "type": "ref",
+                                  "ref": "kit:A4VOm",
+                                  "name": "Type Select",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:c8G05": {
+                                      "enabled": false
+                                    },
+                                    "kit:V1STL": {
+                                      "content": "Supermercado"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "EfMA4",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "K3lEa",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "tYU6v",
+                                  "type": "ref",
+                                  "ref": "kit:ovuDP",
+                                  "name": "Include Checked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "NhaCs",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "ukKaC",
+                                  "type": "ref",
+                                  "ref": "kit:UjXug",
+                                  "name": "Nueva Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Nueva"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "m6zlU",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "D5frst",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "03/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "zA1aq",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "id": "Yg5QA",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Description Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "ANDE factura octubre"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "AgLZj",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "R65ErC",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 398.200",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "iABvY",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "u7iHYZ",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Débito",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "j26FsZ",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "id": "uAdKY",
+                                  "type": "ref",
+                                  "ref": "kit:A4VOm",
+                                  "name": "Type Select",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:c8G05": {
+                                      "enabled": false
+                                    },
+                                    "kit:V1STL": {
+                                      "content": "Servicios"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "qMKQh",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "YWdCb",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "abadK",
+                                  "type": "ref",
+                                  "ref": "kit:ovuDP",
+                                  "name": "Include Checked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "v2hiy",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "E4ziT",
+                                  "type": "ref",
+                                  "ref": "kit:UjXug",
+                                  "name": "Nueva Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Nueva"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "mwrEL",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "qgqMp",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "05/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "YnRlm",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "id": "kGep0",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Description Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "Salario noviembre"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "wgz32",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "onvG9",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 14.500.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "C4zfI",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "SbXov",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Crédito",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "zFilm",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "id": "rAmEJ",
+                                  "type": "ref",
+                                  "ref": "kit:A4VOm",
+                                  "name": "Type Select",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:c8G05": {
+                                      "enabled": false
+                                    },
+                                    "kit:V1STL": {
+                                      "content": "Salario"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "QNSUP",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "opacity": 0.5,
+                          "children": [
+                            {
+                              "id": "ezRPa",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "LPWXu",
+                                  "type": "ref",
+                                  "ref": "kit:J7Uph",
+                                  "name": "Include Unchecked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "yT7XF",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "BRc8J",
+                                  "type": "ref",
+                                  "ref": "kit:3IiAS",
+                                  "name": "Ya importada Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Ya importada"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "hwDuj",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "sQLwS",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "06/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "RGeU1",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "id": "SQ2CZ",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Description Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "COMPRA SUPERSEIS"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "jYCTz",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "L5HGS",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 412.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "kOonb",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "xic2p",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Débito",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "G5Ih0",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "id": "k06Z1",
+                                  "type": "ref",
+                                  "ref": "kit:A4VOm",
+                                  "name": "Type Select",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:c8G05": {
+                                      "enabled": false
+                                    },
+                                    "kit:V1STL": {
+                                      "content": "Supermercado"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "UciRE",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "opacity": 0.5,
+                          "children": [
+                            {
+                              "id": "uZxSZ",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "yrTyA",
+                                  "type": "ref",
+                                  "ref": "kit:J7Uph",
+                                  "name": "Include Unchecked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "CGwgA",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "bHgWh",
+                                  "type": "ref",
+                                  "ref": "kit:3IiAS",
+                                  "name": "Ya importada Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Ya importada"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "xrUgF",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "sJNRU",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "06/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "yzecN",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "id": "eV2BP",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Description Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "IVA COMISION"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "rmaYi",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "B7Egu",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 1.100",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "ijKxy",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "COLwo",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Débito",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "zmVJX",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "id": "KeJQu",
+                                  "type": "ref",
+                                  "ref": "kit:A4VOm",
+                                  "name": "Type Select",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:c8G05": {
+                                      "enabled": false
+                                    },
+                                    "kit:V1STL": {
+                                      "content": "Servicios"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "R4Sqp",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "d0FZfs",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "V896E",
+                                  "type": "ref",
+                                  "ref": "kit:ovuDP",
+                                  "name": "Include Checked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "VrOtg",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "K60pH5",
+                                  "type": "ref",
+                                  "ref": "kit:UjXug",
+                                  "name": "Nueva Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Nueva"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "xwhHM",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Nitow",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "10/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Avuiq",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "id": "eAiLf",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Description Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "COMPRA PETROBRAS MCAL LOPEZ"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "wMBhe",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "z8GG2",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 250.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "xvuUA",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ARRtY",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Débito",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "xwbWN",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "id": "k5J941",
+                                  "type": "ref",
+                                  "ref": "kit:w5c1O",
+                                  "name": "Type Select Empty",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:c8G05": {
+                                      "enabled": false
+                                    },
+                                    "kit:V1STL": {
+                                      "content": "Elegí un tipo"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "WoiUH",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "tBMv8",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "f1Fj6",
+                                  "type": "ref",
+                                  "ref": "kit:ovuDP",
+                                  "name": "Include Checked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "wodfM",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "iO3zC",
+                                  "type": "ref",
+                                  "ref": "kit:UjXug",
+                                  "name": "Nueva Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Nueva"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Z53B3",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "iqvKK",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "12/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Nrypz",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "id": "lzyBw",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Description Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "DEBITO AUTOMATICO TIGO"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "t2aBh",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "m9WbRS",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 250.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "r3An78",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "CQTSZ",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Débito",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "fQqRe",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "id": "ZLyyO",
+                                  "type": "ref",
+                                  "ref": "kit:w5c1O",
+                                  "name": "Type Select Empty",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:c8G05": {
+                                      "enabled": false
+                                    },
+                                    "kit:V1STL": {
+                                      "content": "Elegí un tipo"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "MPYhD",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "a9dIRF",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "s6yqaP",
+                                  "type": "ref",
+                                  "ref": "kit:ovuDP",
+                                  "name": "Include Checked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "MDkgJ",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "d4tbev",
+                                  "type": "ref",
+                                  "ref": "kit:UjXug",
+                                  "name": "Nueva Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Nueva"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "V194o",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "tU6h4",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "15/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "vwNsa",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "id": "Rig6Q",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Description Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "COMPRA LO DE OSVALDO"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "lFh1k",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "e18q7K",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 132.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "nQ2aK",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ceNgH",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Débito",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "S66I5J",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "id": "QqQJb",
+                                  "type": "ref",
+                                  "ref": "kit:w5c1O",
+                                  "name": "Type Select Empty",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:c8G05": {
+                                      "enabled": false
+                                    },
+                                    "kit:V1STL": {
+                                      "content": "Elegí un tipo"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "XpFo3",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "opacity": 0.5,
+                          "children": [
+                            {
+                              "id": "Q0Ga06",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "Crusb",
+                                  "type": "ref",
+                                  "ref": "kit:J7Uph",
+                                  "name": "Include Unchecked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "uydin",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "rmchG",
+                                  "type": "ref",
+                                  "ref": "kit:YvyLD",
+                                  "name": "Error de lectura Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Error de lectura"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "ZxFaL",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "IjhiF",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "—",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "qn49L",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "CbG4g",
+                                  "name": "Row Error",
+                                  "fill": "$kit:--destructive",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Fila 24: La fila tiene monto en débito y crédito a la vez",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "fcOZL",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "nzx0q",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "—",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "nsLoh",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "s2VjO4",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "—",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "nWdSc",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "WwrE1",
+                                  "name": "Tipo de movimiento Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "—",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "bvDCu",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "dEeOs",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Incluir Cell",
+                              "width": 80,
+                              "children": [
+                                {
+                                  "id": "U6uQ1q",
+                                  "type": "ref",
+                                  "ref": "kit:ovuDP",
+                                  "name": "Include Checked",
+                                  "descendants": {
+                                    "kit:dszbm": {
+                                      "enabled": false
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "FXvNm",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Estado Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "SXvTU",
+                                  "type": "ref",
+                                  "ref": "kit:UjXug",
+                                  "name": "Nueva Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Nueva"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "BNuWU",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Fecha Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gRgcV",
+                                  "name": "Fecha Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "18/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "UWa3Y",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Descripción Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "id": "qEI63",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Description Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "Reintegro gastos oficina"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "pqFIP",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Monto Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "nrIce",
+                                  "name": "Monto Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 380.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "IC2JG",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Naturaleza Cell",
+                              "width": 120,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "hmDCh",
+                                  "name": "Naturaleza Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Crédito",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Jcfez",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Tipo de movimiento Cell",
+                              "width": 220,
+                              "children": [
+                                {
+                                  "id": "T0dQwd",
+                                  "type": "ref",
+                                  "ref": "kit:A4VOm",
+                                  "name": "Type Select",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:c8G05": {
+                                      "enabled": false
+                                    },
+                                    "kit:V1STL": {
+                                      "content": "Salario"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "h7NGb",
+                  "name": "Rows Note",
+                  "fill": "$kit:--muted-foreground",
+                  "content": "Mostrando 10 de 21 filas.",
+                  "lineHeight": 1.4286,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "id": "oNzct",
+                  "type": "ref",
+                  "ref": "kit:QyzNg",
+                  "name": "Asigná un tipo de movimiento a las 3 filas seleccionadas antes de continuar. Alert",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:nbvca": {
+                      "content": "Asigná un tipo de movimiento a las 3 filas seleccionadas antes de continuar."
+                    },
+                    "kit:W4UBy": {
+                      "content": "Usá «Asignar» para varias filas a la vez o elegí el tipo en cada una."
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "EiL5e",
+                  "name": "Wizard Actions",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "id": "eL3Uc",
+                      "type": "ref",
+                      "ref": "kit:VSnC2",
+                      "name": "Continuar Button",
+                      "descendants": {
+                        "kit:8jVfJ": {
+                          "enabled": false
+                        },
+                        "kit:8tnXG": {
+                          "content": "Continuar"
+                        }
+                      }
+                    },
+                    {
+                      "id": "VOb9w",
+                      "type": "ref",
+                      "ref": "kit:C10zH",
+                      "name": "Volver Button",
+                      "descendants": {
+                        "kit:l8v2I": {
+                          "enabled": false
+                        },
+                        "kit:poRwU": {
+                          "content": "Volver"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "N5SBtb",
+          "x": 3120,
+          "y": 0,
+          "name": "Importar · Paso 3 Confirmación",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "FPHOr",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "Rz1v9",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "AjvGs",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menú Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menú"
+                        }
+                      }
+                    },
+                    {
+                      "id": "GulIl",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "fAMbb",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Movimientos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Movimientos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "rgkfG",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Cuentas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Cuentas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "LPUKE",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Presupuestos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Presupuestos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "hVJCK",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Deudas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "receipt-text"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Deudas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "FpKQB",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Inversiones Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Inversiones"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "w0BvS",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuración Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuración"
+                        }
+                      }
+                    },
+                    {
+                      "id": "y00dc",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Tipos de movimiento Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Tipos de movimiento"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "uX0E2",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "su6Jl",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "gkjo6",
+                      "name": "Title Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "R05j0U",
+                          "name": "Title Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "z3JHQ",
+                              "type": "ref",
+                              "ref": "kit:Sx6Z0",
+                              "name": "Back Button",
+                              "descendants": {
+                                "kit:HWNdN": {
+                                  "icon": "chevron-left"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "vFCWk",
+                              "name": "Page Title",
+                              "fill": "$kit:--foreground",
+                              "content": "Importar movimientos",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "sOt43",
+                          "name": "Page Subtitle",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Itaú Cuenta corriente · extracto-itau-noviembre-2026.xlsx",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Npumg",
+                  "name": "Wizard Steps",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "fZ9hB",
+                      "name": "Step 1",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "HSQE4",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--primary",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "g3zone",
+                              "name": "Done Icon",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "check",
+                              "library": "lucide",
+                              "fill": "$kit:--primary-foreground"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "ho2Eh",
+                          "name": "Step Label",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Origen",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "MswwQ",
+                      "name": "Step Connector",
+                      "fill": "$kit:--border",
+                      "width": 48,
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ExloA",
+                      "name": "Step 2",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "b36WMu",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--primary",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "uVNdY",
+                              "name": "Done Icon",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "check",
+                              "library": "lucide",
+                              "fill": "$kit:--primary-foreground"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "HzuiK",
+                          "name": "Step Label",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Vista previa",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "YU4Ov",
+                      "name": "Step Connector",
+                      "fill": "$kit:--border",
+                      "width": 48,
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "H8g86C",
+                      "name": "Step 3",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "K9ydg",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--primary",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "I9YhH",
+                              "name": "Step Digit",
+                              "fill": "$kit:--primary-foreground",
+                              "content": "3",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "hlu4W",
+                          "name": "Step Label",
+                          "fill": "$kit:--foreground",
+                          "content": "Confirmación",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "iXw3D",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Confirm Card",
+                  "width": 640,
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "height": "fit_content",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "I7dK6k",
+                          "name": "Confirm Title",
+                          "fill": "$kit:--foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Se van a crear 18 movimientos en la cuenta elegida.",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 16,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ld0I6",
+                          "name": "Help Text",
+                          "fill": "$kit:--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Esta acción no se puede deshacer. Quedan fechados en su día, sin hora.",
+                          "lineHeight": 1.3333,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "ydfwZ",
+                          "name": "Record Summary",
+                          "width": "fill_container",
+                          "fill": "$kit:--muted",
+                          "cornerRadius": "$kit:--radius-lg",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "MlfT3",
+                              "name": "Cuenta destino Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "dgIXh",
+                                  "name": "Cuenta destino Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Cuenta destino",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Y0obrm",
+                                  "name": "Cuenta destino Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Itaú Cuenta corriente",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "C1vcGH",
+                              "name": "Filas a importar Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "RBD20",
+                                  "name": "Filas a importar Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Filas a importar",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "kcE3s",
+                                  "name": "Filas a importar Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "18",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "OjY0d",
+                              "name": "Total créditos Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "p3LbJu",
+                                  "name": "Total créditos Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Total créditos",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Gp2ms",
+                                  "name": "Total créditos Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 14.880.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "QONFd",
+                              "name": "Total débitos Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "CQxv2",
+                                  "name": "Total débitos Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Total débitos",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "VshZF",
+                                  "name": "Total débitos Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 4.215.300",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "PQQaD",
+                              "name": "Rango de fechas Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "onbdC",
+                                  "name": "Rango de fechas Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Rango de fechas",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "JFDA8",
+                                  "name": "Rango de fechas Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "03/11/2026 – 30/11/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "A05gS",
+                          "name": "Help Text",
+                          "fill": "$kit:--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Si alguna ya existe en la cuenta, se omite sin tocar el saldo y te avisamos cuántas se omitieron.",
+                          "lineHeight": 1.3333,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "id": "bC5Kh",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Confirmar importación Button",
+                          "descendants": {
+                            "kit:WNalu": {
+                              "icon": "check"
+                            },
+                            "kit:8tnXG": {
+                              "content": "Confirmar importación"
+                            }
+                          }
+                        },
+                        {
+                          "id": "ZKFRk",
+                          "type": "ref",
+                          "ref": "kit:C10zH",
+                          "name": "Volver Button",
+                          "descendants": {
+                            "kit:l8v2I": {
+                              "enabled": false
+                            },
+                            "kit:poRwU": {
+                              "content": "Volver"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "N12jxO",
+          "x": 4680,
+          "y": 0,
+          "name": "Importar · Formato no reconocido",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "eJ39e",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "Z3rSUC",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "PwxPa",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menú Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menú"
+                        }
+                      }
+                    },
+                    {
+                      "id": "QWevS",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "hXDoe",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Movimientos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Movimientos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "Ut0Xu",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Cuentas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Cuentas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "BGEpV",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Presupuestos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Presupuestos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "jpBCl",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Deudas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "receipt-text"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Deudas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "CCo48",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Inversiones Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Inversiones"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "umihf",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuración Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuración"
+                        }
+                      }
+                    },
+                    {
+                      "id": "Q5ZIX",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Tipos de movimiento Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Tipos de movimiento"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "yaatY",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "aqqkr",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "n6NRVA",
+                      "name": "Title Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "s9UzD",
+                          "name": "Title Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "zysjR",
+                              "type": "ref",
+                              "ref": "kit:Sx6Z0",
+                              "name": "Back Button",
+                              "descendants": {
+                                "kit:HWNdN": {
+                                  "icon": "chevron-left"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "FZXdi",
+                              "name": "Page Title",
+                              "fill": "$kit:--foreground",
+                              "content": "Importar movimientos",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "ExmcN",
+                          "name": "Page Subtitle",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Itaú Cuenta corriente · extracto-octubre.xlsx",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "I7JCB",
+                  "name": "Wizard Steps",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Z5gKT",
+                      "name": "Step 1",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "BRq3n",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--primary",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "J5KSrn",
+                              "name": "Step Digit",
+                              "fill": "$kit:--primary-foreground",
+                              "content": "1",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "RSr6e",
+                          "name": "Step Label",
+                          "fill": "$kit:--foreground",
+                          "content": "Origen",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "600"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "Aft6i",
+                      "name": "Step Connector",
+                      "fill": "$kit:--border",
+                      "width": 48,
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "AbHVe",
+                      "name": "Step 2",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "E1DioQ",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--muted",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "b0ySf",
+                              "name": "Step Digit",
+                              "fill": "$kit:--muted-foreground",
+                              "content": "2",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "C1eZ3B",
+                          "name": "Step Label",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Vista previa",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "gSsUE",
+                      "name": "Step Connector",
+                      "fill": "$kit:--border",
+                      "width": 48,
+                      "height": 1
+                    },
+                    {
+                      "type": "frame",
+                      "id": "f5JzE",
+                      "name": "Step 3",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Jfup0",
+                          "name": "Step Number",
+                          "width": 28,
+                          "height": 28,
+                          "fill": "$kit:--muted",
+                          "cornerRadius": "$kit:--radius-xl",
+                          "justifyContent": "center",
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "EMucY",
+                              "name": "Step Digit",
+                              "fill": "$kit:--muted-foreground",
+                              "content": "3",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "zPRwZ",
+                          "name": "Step Label",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Confirmación",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "mHl8U",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Format Error Card",
+                  "width": 640,
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "height": "fit_content",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "w2Ajy7",
+                          "name": "Error Title Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "ehRVq",
+                              "name": "Error Icon",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "file-x",
+                              "library": "lucide",
+                              "fill": "$kit:--destructive"
+                            },
+                            {
+                              "type": "text",
+                              "id": "F0X5p",
+                              "name": "Error Title",
+                              "fill": "$kit:--foreground",
+                              "textGrowth": "fixed-width",
+                              "width": 540,
+                              "content": "El archivo no coincide con el formato esperado para \"Itaú — Extracto de cuenta (Excel)\".",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "fo2xR",
+                          "name": "Record Summary",
+                          "width": "fill_container",
+                          "fill": "$kit:--muted",
+                          "cornerRadius": "$kit:--radius-lg",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "Y0hZT",
+                              "name": "Faltan las columnas Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "DNGkN",
+                                  "name": "Faltan las columnas Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Faltan las columnas",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "b2whNi",
+                                  "name": "Faltan las columnas Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Debitos, Creditos",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GyrV2",
+                              "name": "Columnas encontradas Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "AJHVS",
+                                  "name": "Columnas encontradas Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Columnas encontradas",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "jAQBX",
+                                  "name": "Columnas encontradas Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Fecha, Descripcion, Movimiento, Importe, Saldo",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "fjVDK",
+                          "name": "Help Text",
+                          "fill": "$kit:--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Puede que el banco haya cambiado el formato. Hay que actualizar el adaptador.",
+                          "lineHeight": 1.3333,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "id": "Gotzm",
+                          "type": "ref",
+                          "ref": "kit:C10zH",
+                          "name": "Volver Button",
+                          "descendants": {
+                            "kit:HDFDp": {
+                              "icon": "arrow-left"
+                            },
+                            "kit:poRwU": {
+                              "content": "Volver"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "imports": {
+    "kit": "../shadcn.lib.pen"
+  },
+  "fileToken": "b6f1ea9f-04eb-4b63-a2d5-8a4fabe421c6"
+}

@@ -1,7 +1,7 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { AuthLayout } from '@/components/auth-layout';
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { AuthLayout } from "@/components/auth-layout";
 
-export const Route = createFileRoute('/forgot-password')({
+export const Route = createFileRoute("/forgot-password")({
   component: ForgotPassword,
 });
 

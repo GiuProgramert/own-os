@@ -101,21 +101,21 @@ Each entry of the home page menu is an app, and every app has the same interface
 2. Add the app's layout route, `apps/web/src/routes/_app/posts.tsx`. Its sections are the sidebar:
 
    ```tsx
-   import { createFileRoute } from '@tanstack/react-router';
-   import { List, Tags } from 'lucide-react';
-   import { AppLayout } from '@/components/app-layout';
-   import { APP_MENU, type AppSidebarSection } from '@/lib/app-menu';
+   import { createFileRoute } from "@tanstack/react-router";
+   import { List, Tags } from "lucide-react";
+   import { AppLayout } from "@/components/app-layout";
+   import { APP_MENU, type AppSidebarSection } from "@/lib/app-menu";
 
-   export const Route = createFileRoute('/_app/posts')({
+   export const Route = createFileRoute("/_app/posts")({
      component: PostsApp,
    });
 
    const SECTIONS: AppSidebarSection[] = [
      {
-       title: 'Menu',
+       title: "Menu",
        items: [
-         { label: 'All posts', icon: List, href: '/posts' },
-         { label: 'Categories', icon: Tags, href: '/posts/categories' },
+         { label: "All posts", icon: List, href: "/posts" },
+         { label: "Categories", icon: Tags, href: "/posts/categories" },
        ],
      },
    ];
@@ -126,10 +126,11 @@ Each entry of the home page menu is an app, and every app has the same interface
    ```
 
    `AppLayout` already has the "All apps" link, the user menu and the mobile drawer, and marks the link of the current page. Only list pages the feature has; `'#'` is for pages the user asked to show before they exist.
+
 3. Add each page in `apps/web/src/routes/_app/posts/` (`index.tsx` for `/posts`, `$postId.tsx` for `/posts/:postId`), with its content inside `AppPage`, and add its link to the app's sections if it belongs in the sidebar:
 
    ```tsx
-   export const Route = createFileRoute('/_app/posts/')({
+   export const Route = createFileRoute("/_app/posts/")({
      component: Posts,
    });
 
@@ -144,6 +145,6 @@ Fetch with `apiFetch('/posts')` from `@/lib/api`, which throws on an error statu
 
 ## 5. Check
 
-1. `pnpm build` regenerates `routeTree.gen.ts`, then `pnpm typecheck` and `pnpm lint`.
+1. `pnpm build` regenerates `routeTree.gen.ts`, then `pnpm format`, `pnpm typecheck` and `pnpm lint`.
 2. Run `pnpm dev` in the background and call the new endpoints, including a bad request and a missing id. Stop it when done. If a port is busy, say so instead of stopping the other process.
 3. Report what was checked. If the database isn't available or the migration isn't applied, say that the queries weren't tested.
