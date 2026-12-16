@@ -110,6 +110,14 @@ export class PostsRepository {
 }
 ```
 
+## Finances app
+
+The Finances app (`/finances`) rebuilds OwnMonetaryApp from `docs/financial-app-specification.md`; its pages are in Spanish. The API is under `/api/finances` (`apps/api/src/finances`), the pages in `apps/web/src/routes/_app/finances`.
+
+- Account balances are kept by a database trigger on `movements`, created by the custom migration `finances_balance_trigger_and_system_types` along with the two system movement types (their fixed ids are `SYSTEM_MOVEMENT_TYPE_IDS` in `@repo/shared`). Never write `accounts.current_balance` directly.
+- Movement dates are Paraguay local time without a zone (`YYYY-MM-DDTHH:mm`), and "today" is always Paraguay's (`paraguayToday()` in `@repo/shared`).
+- Movement types are one catalogue for every user; only the user whose email is `FINANCES_OWNER_EMAIL` can change it.
+
 ## Authentication
 
 Users log in with email and password on `/login`. There is no sign-up or password reset yet: create users with `pnpm user:create <email>`, which asks for the password (or reads it from stdin).
@@ -167,11 +175,12 @@ Apply the migrations with `pnpm db:migrate` before starting a new version. It ne
 
 Copy `.env.example` to `.env` at the repo root (git-ignored). Both apps read it: the API in `apps/api/src/load-env.ts`, Vite in `apps/web/vite.config.ts`. Variables already set in the shell take priority over the file.
 
-| Variable       | App | Default                                                                     |
-| -------------- | --- | --------------------------------------------------------------------------- |
-| `PORT`         | api | `3000`                                                                      |
-| `NODE_ENV`     | api | unset; `production` (set by `pnpm start`) makes the API serve the web build |
-| `DATABASE_URL` | api | none: PostgreSQL connection URL, required to use the database               |
-| `API_URL`      | web | `http://localhost:3000` (Vite proxy target, dev and preview)                |
+| Variable               | App | Default                                                                                  |
+| ---------------------- | --- | ---------------------------------------------------------------------------------------- |
+| `PORT`                 | api | `3000`                                                                                   |
+| `NODE_ENV`             | api | unset; `production` (set by `pnpm start`) makes the API serve the web build              |
+| `DATABASE_URL`         | api | none: PostgreSQL connection URL, required to use the database                            |
+| `API_URL`              | web | `http://localhost:3000` (Vite proxy target, dev and preview)                             |
+| `FINANCES_OWNER_EMAIL` | api | empty: email of the user who manages the Finances movement types; empty means nobody can |
 
 The web client only sees variables prefixed with `VITE_` (`import.meta.env.VITE_*`), also read from the root `.env`.

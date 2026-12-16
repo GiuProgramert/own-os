@@ -1,47 +1,38 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute } from "@tanstack/react-router";
 import {
   ArrowLeftRight,
-  ChartColumn,
   ChartPie,
-  Coins,
   Gauge,
   Landmark,
-  Shapes,
+  ReceiptText,
   Tags,
   TrendingUp,
-} from 'lucide-react';
-import { AppLayout } from '@/components/app-layout';
-import { APP_MENU, type AppSidebarSection } from '@/lib/app-menu';
+} from "lucide-react";
+import { AppLayout } from "@/components/app-layout";
+import { APP_MENU, type AppSidebarSection } from "@/lib/app-menu";
 
-export const Route = createFileRoute('/_app/finances')({
+export const Route = createFileRoute("/_app/finances")({
   component: FinancesApp,
 });
 
-/** Sidebar of the app. Change each '#' to the page's path when it exists. */
+// Finance pages are in Spanish (docs/financial-app-specification.md); the
+// own-os shell around them stays in English. Change each '#' to the page's
+// path when it exists.
 const SECTIONS: AppSidebarSection[] = [
   {
-    title: 'Menu',
+    title: "Menú",
     items: [
-      { label: 'Dashboard', icon: Gauge, href: '/finances' },
-      { label: 'Transactions', icon: ArrowLeftRight, href: '#' },
-      { label: 'Accounts', icon: Landmark, href: '#' },
-      { label: 'Budgets', icon: ChartPie, href: '#' },
+      { label: "Dashboard", icon: Gauge, href: "/finances" },
+      { label: "Movimientos", icon: ArrowLeftRight, href: "/finances/movements" },
+      { label: "Cuentas", icon: Landmark, href: "/finances/accounts" },
+      { label: "Presupuestos", icon: ChartPie, href: "#" },
+      { label: "Deudas", icon: ReceiptText, href: "#" },
+      { label: "Inversiones", icon: TrendingUp, href: "#" },
     ],
   },
   {
-    title: 'Reports',
-    items: [
-      { label: 'Income and expenses', icon: ChartColumn, href: '#' },
-      { label: 'Spending by category', icon: Tags, href: '#' },
-      { label: 'Net worth', icon: TrendingUp, href: '#' },
-    ],
-  },
-  {
-    title: 'Configuration',
-    items: [
-      { label: 'Categories', icon: Shapes, href: '#' },
-      { label: 'Currencies', icon: Coins, href: '#' },
-    ],
+    title: "Configuración",
+    items: [{ label: "Tipos de movimiento", icon: Tags, href: "/finances/movement-types" }],
   },
 ];
 

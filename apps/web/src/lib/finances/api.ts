@@ -1,0 +1,67 @@
+// Calls to /api/finances. Errors are `ApiError`s whose message is the
+// server's, in Spanish, ready to show.
+import type {
+  AccountDeletionSummaryResponse,
+  AccountRequest,
+  AccountResponse,
+  MovementRequest,
+  MovementResponse,
+  MovementsListResponse,
+  MovementsQuery,
+  MovementTypeRequest,
+  MovementTypeResponse,
+  MovementTypesResponse,
+  MovementTypeUsageResponse,
+  TransferRequest,
+  TransferResponse,
+} from "@repo/shared";
+import { ApiError, apiGet, apiSend } from "../api";
+
+export const financesApi = {
+  accounts: () => apiGet<AccountResponse[]>("/finances/accounts"),
+  createAccount: (body: AccountRequest) =>
+    apiSend<AccountResponse>("POST", "/finances/accounts", body),
+  updateAccount: (id: string, body: AccountRequest) =>
+    apiSend<AccountResponse>("PUT", `/finances/accounts/${id}`, body),
+  accountDeletionSummary: (id: string) =>
+    apiGet<AccountDeletionSummaryResponse>(`/finances/accounts/${id}/deletion-summary`),
+  deleteAccount: (id: string) => apiSend("DELETE", `/finances/accounts/${id}`),
+
+  movementTypes: () => apiGet<MovementTypesResponse>("/finances/movement-types"),
+  createMovementType: (body: MovementTypeRequest) =>
+    apiSend<MovementTypeResponse>("POST", "/finances/movement-types", body),
+  updateMovementType: (id: string, body: MovementTypeRequest) =>
+    apiSend<MovementTypeResponse>("PUT", `/finances/movement-types/${id}`, body),
+  movementTypeUsage: (id: string) =>
+    apiGet<MovementTypeUsageResponse>(`/finances/movement-types/${id}/usage`),
+  deleteMovementType: (id: string) => apiSend("DELETE", `/finances/movement-types/${id}`),
+
+  movements: (query: MovementsQuery) => {
+    const params = new URLSearchParams();
+    for (const [key, value] of Object.entries(query)) {
+      if (value !== undefined && value !== "") params.set(key, String(value));
+    }
+
+    return apiGet<MovementsListResponse>(`/finances/movements?${params.toString()}`);
+  },
+  movement: (id: string) => apiGet<MovementResponse>(`/finances/movements/${id}`),
+  createMovement: (body: MovementRequest) =>
+    apiSend<MovementResponse>("POST", "/finances/movements", body),
+  updateMovement: (id: string, body: MovementRequest) =>
+    apiSend<MovementResponse>("PUT", `/finances/movements/${id}`, body),
+  deleteMovement: (id: string) => apiSend("DELETE", `/finances/movements/${id}`),
+
+  transfer: (id: string) => apiGet<TransferResponse>(`/finances/transfers/${id}`),
+  createTransfer: (body: TransferRequest) =>
+    apiSend<TransferResponse>("POST", "/finances/transfers", body),
+  updateTransfer: (id: string, body: TransferRequest) =>
+    apiSend<TransferResponse>("PUT", `/finances/transfers/${id}`, body),
+  deleteTransfer: (id: string) => apiSend("DELETE", `/finances/transfers/${id}`),
+};
+
+/** The message to show for a failed call. */
+export function errorText(error: unknown): string {
+  return error instanceof ApiError && !error.message.startsWith("HTTP ")
+    ? error.message
+    : "Algo salió mal. Probá de nuevo en un momento.";
+}
