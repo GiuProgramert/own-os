@@ -1,0 +1,4059 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Cuentas",
+      "children": [
+        {
+          "type": "frame",
+          "id": "SMleK",
+          "x": 0,
+          "y": 0,
+          "name": "Cuentas · Desktop",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "xi9ct",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "hY2hk",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "S3jw8",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menú Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menú"
+                        }
+                      }
+                    },
+                    {
+                      "id": "KbKPm",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "AOeQQ",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Movimientos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Movimientos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "TAC0Z",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Cuentas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Cuentas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "JxVo3",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Presupuestos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Presupuestos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "mSYVV",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Deudas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "receipt-text"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Deudas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "Z8kdbT",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Inversiones Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Inversiones"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "g6cSsF",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuración Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuración"
+                        }
+                      }
+                    },
+                    {
+                      "id": "L027X",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Tipos de movimiento Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Tipos de movimiento"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "h12tX1",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "eMEJW",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "N0VQMG",
+                      "name": "Title Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "XN4Tg",
+                          "name": "Title Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "o2dDx8",
+                              "name": "Page Title",
+                              "fill": "$kit:--foreground",
+                              "content": "Cuentas",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "BQlDG",
+                          "name": "Page Subtitle",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Cuentas bancarias, billeteras y efectivo. Las inversiones están en Inversiones.",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "pZ9lf",
+                      "name": "Page Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "yFBHL",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Nueva cuenta Button",
+                          "descendants": {
+                            "kit:WNalu": {
+                              "icon": "plus"
+                            },
+                            "kit:8tnXG": {
+                              "content": "Nueva cuenta"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "bLbRf",
+                  "name": "Summary Row",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "Ie2sG",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Total disponible Card",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "f0NWo",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Total disponible",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SFa1o",
+                              "name": "Total disponible Value",
+                              "fill": "$kit:--foreground",
+                              "content": "Gs. 21.400.300",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "O3kjlz",
+                              "name": "Help Text",
+                              "fill": "$kit:--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Suma de los saldos actuales de las 3 cuentas.",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "cbdu8",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Cuenta principal Card",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "I8iK7l",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Cuenta principal",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "V02UsW",
+                              "name": "Cuenta principal Value",
+                              "fill": "$kit:--foreground",
+                              "content": "Itaú Cuenta corriente",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "rbLpg",
+                              "name": "Help Text",
+                              "fill": "$kit:--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Preseleccionada en filtros y al cargar movimientos.",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "m1cHU",
+                  "name": "Table Wrap",
+                  "width": "fill_container",
+                  "height": 224,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "R6wctq",
+                      "type": "ref",
+                      "ref": "kit:bG7YL",
+                      "name": "Table",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "children": [
+                        {
+                          "id": "tUvbQ",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Header Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "yqz79",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Nombre Column",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Nombre"
+                                }
+                              }
+                            },
+                            {
+                              "id": "IJTF0",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Saldo actual Column",
+                              "width": 200,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Saldo actual"
+                                }
+                              }
+                            },
+                            {
+                              "id": "y1feKX",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Creada Column",
+                              "width": 140,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Creada"
+                                }
+                              }
+                            },
+                            {
+                              "id": "p2pd18",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Actualizada Column",
+                              "width": 140,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Actualizada"
+                                }
+                              }
+                            },
+                            {
+                              "id": "mZMDV",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Acciones Column",
+                              "width": 150,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Acciones"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "fSYix",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "WM5bw",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Nombre Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "chxw8",
+                                  "name": "Account Dot · Data Color",
+                                  "fill": "#22C55E",
+                                  "width": 10,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ZaySa",
+                                  "name": "Account Name",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Efectivo",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Gxl4O",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Saldo actual Cell",
+                              "width": 200,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ENJZN",
+                                  "name": "Saldo actual Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 650.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "nOJkU",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Creada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "bFfvj",
+                                  "name": "Creada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "02/03/2025",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Z7hwIZ",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Actualizada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "oFR6n",
+                                  "name": "Actualizada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "14/12/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "qivre",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Acciones Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "xb0tq",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Editar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "pencil"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "MRAN6",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Convertir en inversión",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trending-up"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "BIqcP",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Eliminar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trash-2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "GtLvj",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "n4Bb6",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Nombre Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "Ae2x9",
+                                  "name": "Account Dot · Data Color",
+                                  "fill": "#F97316",
+                                  "width": 10,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "aJwxL",
+                                  "name": "Account Name",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Itaú Cuenta corriente",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "id": "iTmxg",
+                                  "type": "ref",
+                                  "ref": "kit:WuUMk",
+                                  "name": "Principal Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Principal"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "opWy3",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Saldo actual Cell",
+                              "width": 200,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gVPis",
+                                  "name": "Saldo actual Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 8.450.300",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "dpLjW",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Creada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "oXacj",
+                                  "name": "Creada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "15/01/2025",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "bQRNm",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Actualizada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "fgaZu",
+                                  "name": "Actualizada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "15/12/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "ibSSY",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Acciones Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "XERzj",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Editar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "pencil"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "OgXx4",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Convertir en inversión",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trending-up"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "l26C8E",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Eliminar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trash-2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "f8vuV",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "Q2IaQ",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Nombre Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "aiWZF",
+                                  "name": "Account Dot · Data Color",
+                                  "fill": "#EAB308",
+                                  "width": 10,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "cZFeW",
+                                  "name": "Account Name",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Solar Ahorros",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "PlPBC",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Saldo actual Cell",
+                              "width": 200,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "rTceb",
+                                  "name": "Saldo actual Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 12.300.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "rKLrF",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Creada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "HtkiU",
+                                  "name": "Creada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "20/01/2025",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "muGKX",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Actualizada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gOb30",
+                                  "name": "Actualizada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "13/12/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "m8d9A",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Acciones Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "Ce4Zq",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Editar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "pencil"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "y1kRL",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Convertir en inversión",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trending-up"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "KbFpy",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Eliminar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trash-2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "s0O6cH",
+          "x": 1560,
+          "y": 0,
+          "name": "Cuentas · Mobile",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "N7V15",
+              "name": "App Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": 8,
+              "padding": [
+                0,
+                16,
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "FLlSX",
+                  "type": "ref",
+                  "ref": "kit:Sx6Z0",
+                  "name": "Open Sidebar Button",
+                  "descendants": {
+                    "kit:HWNdN": {
+                      "icon": "menu"
+                    }
+                  }
+                },
+                {
+                  "type": "icon",
+                  "id": "HFuPC",
+                  "name": "App Icon",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "wallet",
+                  "library": "lucide",
+                  "fill": "$kit:--chart-3"
+                },
+                {
+                  "type": "text",
+                  "id": "QeqTs",
+                  "name": "App Name",
+                  "fill": "$kit:--foreground",
+                  "content": "Finances",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "UP6e5",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "c2U76e",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "gap": 8,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "tnaCc",
+                      "name": "Title Group",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "IjKFq",
+                          "name": "Page Title",
+                          "fill": "$kit:--foreground",
+                          "content": "Cuentas",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 24,
+                          "fontWeight": "500"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "qOISb",
+                      "name": "Page Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "OVVAs",
+                          "type": "ref",
+                          "ref": "kit:urnwK",
+                          "name": "plus Icon Button",
+                          "descendants": {
+                            "kit:WNalu": {
+                              "icon": "plus"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "text",
+                  "id": "HEq8h",
+                  "name": "Page Summary",
+                  "fill": "$kit:--muted-foreground",
+                  "content": "Total disponible: Gs. 21.400.300",
+                  "lineHeight": 1.4286,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 14,
+                  "fontWeight": "normal"
+                },
+                {
+                  "id": "jG3Zk",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Efectivo Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "QnGsM",
+                          "name": "Account Header",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "xk8Lw",
+                              "name": "Account Dot · Data Color",
+                              "fill": "#22C55E",
+                              "width": 10,
+                              "height": 10
+                            },
+                            {
+                              "type": "text",
+                              "id": "J1HFx",
+                              "name": "Account Name",
+                              "fill": "$kit:--foreground",
+                              "content": "Efectivo",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "rmW4I",
+                              "name": "Spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "id": "q4x2to",
+                              "type": "ref",
+                              "ref": "kit:Sx6Z0",
+                              "name": "Acciones Menu",
+                              "descendants": {
+                                "kit:HWNdN": {
+                                  "icon": "ellipsis"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "cx8Om",
+                          "name": "Account Balance",
+                          "fill": "$kit:--foreground",
+                          "content": "Gs. 650.000",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 24,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "F8Fy85",
+                          "name": "Account Dates",
+                          "fill": "$kit:--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Creada 02/03/2025 · Actualizada 14/12/2026",
+                          "lineHeight": 1.3333,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "eb72Y",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Itaú Cuenta corriente Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "M755Zb",
+                          "name": "Account Header",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "fyQTU",
+                              "name": "Account Dot · Data Color",
+                              "fill": "#F97316",
+                              "width": 10,
+                              "height": 10
+                            },
+                            {
+                              "type": "text",
+                              "id": "h9pmpB",
+                              "name": "Account Name",
+                              "fill": "$kit:--foreground",
+                              "content": "Itaú Cuenta corriente",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "id": "I2OiIV",
+                              "type": "ref",
+                              "ref": "kit:WuUMk",
+                              "name": "Principal Badge",
+                              "descendants": {
+                                "kit:zHpCv": {
+                                  "content": "Principal"
+                                }
+                              }
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HhPyL",
+                              "name": "Spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "id": "ecYpN",
+                              "type": "ref",
+                              "ref": "kit:Sx6Z0",
+                              "name": "Acciones Menu",
+                              "descendants": {
+                                "kit:HWNdN": {
+                                  "icon": "ellipsis"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "Hi1kh",
+                          "name": "Account Balance",
+                          "fill": "$kit:--foreground",
+                          "content": "Gs. 8.450.300",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 24,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "AuF6D",
+                          "name": "Account Dates",
+                          "fill": "$kit:--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Creada 15/01/2025 · Actualizada 15/12/2026",
+                          "lineHeight": 1.3333,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "enabled": false
+                    }
+                  }
+                },
+                {
+                  "id": "w5Aubl",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "Solar Ahorros Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "enabled": false
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "L9k70",
+                          "name": "Account Header",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "ellipse",
+                              "id": "B7edim",
+                              "name": "Account Dot · Data Color",
+                              "fill": "#EAB308",
+                              "width": 10,
+                              "height": 10
+                            },
+                            {
+                              "type": "text",
+                              "id": "h7Q4D4",
+                              "name": "Account Name",
+                              "fill": "$kit:--foreground",
+                              "content": "Solar Ahorros",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "qXFyi",
+                              "name": "Spacer",
+                              "width": "fill_container",
+                              "height": 1
+                            },
+                            {
+                              "id": "n496ew",
+                              "type": "ref",
+                              "ref": "kit:Sx6Z0",
+                              "name": "Acciones Menu",
+                              "descendants": {
+                                "kit:HWNdN": {
+                                  "icon": "ellipsis"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "C6TZwE",
+                          "name": "Account Balance",
+                          "fill": "$kit:--foreground",
+                          "content": "Gs. 12.300.000",
+                          "lineHeight": 1.5,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 24,
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "ITr32",
+                          "name": "Account Dates",
+                          "fill": "$kit:--muted-foreground",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Creada 20/01/2025 · Actualizada 13/12/2026",
+                          "lineHeight": 1.3333,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 12,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "N4tgJ",
+          "x": 2070,
+          "y": 0,
+          "name": "Cuentas · Empty",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "r2j7s",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "JMG9s",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "K6cX1",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menú Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menú"
+                        }
+                      }
+                    },
+                    {
+                      "id": "Jtj5k",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "I1tHC",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Movimientos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Movimientos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "F0UP06",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Cuentas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Cuentas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "DHOp4",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Presupuestos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Presupuestos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "vdumw",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Deudas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "receipt-text"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Deudas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "fgAHU",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Inversiones Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Inversiones"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "tVTyY",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuración Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuración"
+                        }
+                      }
+                    },
+                    {
+                      "id": "W9pqp4",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Tipos de movimiento Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Tipos de movimiento"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "rOhtE",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "m13WF2",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "T83Nsf",
+                      "name": "Title Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "nnOZS",
+                          "name": "Title Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Z9isl",
+                              "name": "Page Title",
+                              "fill": "$kit:--foreground",
+                              "content": "Cuentas",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "k0mkvt",
+                          "name": "Page Subtitle",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Cuentas bancarias, billeteras y efectivo. Las inversiones están en Inversiones.",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JSAcY",
+                      "name": "Page Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "aGJyN",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Nueva cuenta Button",
+                          "descendants": {
+                            "kit:WNalu": {
+                              "icon": "plus"
+                            },
+                            "kit:8tnXG": {
+                              "content": "Nueva cuenta"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "UWKE7",
+                  "name": "Empty State",
+                  "width": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "stroke": "$kit:--input",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "strokeDash": [
+                    6,
+                    6
+                  ],
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 48,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "kEKoe",
+                      "name": "Empty Icon",
+                      "width": 24,
+                      "height": 24,
+                      "icon": "landmark",
+                      "library": "lucide",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Bc3oB",
+                      "name": "Empty Text",
+                      "fill": "$kit:--muted-foreground",
+                      "textGrowth": "fixed-width",
+                      "width": 460,
+                      "content": "No hay cuentas aún. Creá la primera para empezar a cargar movimientos: nace con saldo Gs. 0 y el saldo inicial se carga como un crédito.",
+                      "lineHeight": 1.4286,
+                      "textAlign": "center",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    },
+                    {
+                      "id": "mkuJK",
+                      "type": "ref",
+                      "ref": "kit:VSnC2",
+                      "name": "Nueva cuenta Button",
+                      "descendants": {
+                        "kit:WNalu": {
+                          "icon": "plus"
+                        },
+                        "kit:8tnXG": {
+                          "content": "Nueva cuenta"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "FZvY1",
+          "x": 3630,
+          "y": 0,
+          "name": "Cuentas · Nueva cuenta",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "y960U",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "eAUVN",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "mYSL4",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menú Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menú"
+                        }
+                      }
+                    },
+                    {
+                      "id": "ipVHM",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "Mrt7l",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Movimientos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Movimientos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "Ou9cx",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Cuentas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Cuentas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "ZZvHF",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Presupuestos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Presupuestos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "PQHo8",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Deudas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "receipt-text"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Deudas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "S7JOF",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Inversiones Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Inversiones"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "IRoMS",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuración Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuración"
+                        }
+                      }
+                    },
+                    {
+                      "id": "tqwAM",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Tipos de movimiento Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Tipos de movimiento"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "IwEus",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "CH2av",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Tvc1C",
+                      "name": "Title Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Gd8R5",
+                          "name": "Title Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "uqdzc",
+                              "name": "Page Title",
+                              "fill": "$kit:--foreground",
+                              "content": "Cuentas",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "n4iXQ",
+                          "name": "Page Subtitle",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Cuentas bancarias, billeteras y efectivo. Las inversiones están en Inversiones.",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iOYsR",
+                      "name": "Page Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "V0irS",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Nueva cuenta Button",
+                          "descendants": {
+                            "kit:WNalu": {
+                              "icon": "plus"
+                            },
+                            "kit:8tnXG": {
+                              "content": "Nueva cuenta"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "daZSg",
+                  "name": "Summary Row",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "cD2xm",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Total disponible Card",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "uJLsW",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Total disponible",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "yv6ZB",
+                              "name": "Total disponible Value",
+                              "fill": "$kit:--foreground",
+                              "content": "Gs. 21.400.300",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "G2KjEv",
+                              "name": "Help Text",
+                              "fill": "$kit:--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Suma de los saldos actuales de las 3 cuentas.",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "Uq5sO",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Cuenta principal Card",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "L6Gp7c",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Cuenta principal",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "SnefY",
+                              "name": "Cuenta principal Value",
+                              "fill": "$kit:--foreground",
+                              "content": "Itaú Cuenta corriente",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "uqTAS",
+                              "name": "Help Text",
+                              "fill": "$kit:--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Preseleccionada en filtros y al cargar movimientos.",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PPvjd",
+                  "name": "Table Wrap",
+                  "width": "fill_container",
+                  "height": 224,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "YbYbx",
+                      "type": "ref",
+                      "ref": "kit:bG7YL",
+                      "name": "Table",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "children": [
+                        {
+                          "id": "G0MlNc",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Header Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "dK8bM",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Nombre Column",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Nombre"
+                                }
+                              }
+                            },
+                            {
+                              "id": "p64yFK",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Saldo actual Column",
+                              "width": 200,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Saldo actual"
+                                }
+                              }
+                            },
+                            {
+                              "id": "hlBaI",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Creada Column",
+                              "width": 140,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Creada"
+                                }
+                              }
+                            },
+                            {
+                              "id": "DZZD5",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Actualizada Column",
+                              "width": 140,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Actualizada"
+                                }
+                              }
+                            },
+                            {
+                              "id": "p984Y",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Acciones Column",
+                              "width": 150,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Acciones"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "q8ExaX",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "TB28n",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Nombre Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "KihZx",
+                                  "name": "Account Dot · Data Color",
+                                  "fill": "#22C55E",
+                                  "width": 10,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "qGN8g",
+                                  "name": "Account Name",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Efectivo",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "WShzh",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Saldo actual Cell",
+                              "width": 200,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "vgAIl",
+                                  "name": "Saldo actual Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 650.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "CMqMj",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Creada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "JPnMy",
+                                  "name": "Creada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "02/03/2025",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "YPLnl",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Actualizada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Npoo7",
+                                  "name": "Actualizada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "14/12/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "P9G0Us",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Acciones Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "Dsn1d",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Editar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "pencil"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "nUWt2",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Convertir en inversión",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trending-up"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "kD8jX",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Eliminar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trash-2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "L5gSC",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "dxEQU",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Nombre Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "mBuuR",
+                                  "name": "Account Dot · Data Color",
+                                  "fill": "#F97316",
+                                  "width": 10,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ZaI1v",
+                                  "name": "Account Name",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Itaú Cuenta corriente",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "id": "fvSG2",
+                                  "type": "ref",
+                                  "ref": "kit:WuUMk",
+                                  "name": "Principal Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Principal"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "tfDTG",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Saldo actual Cell",
+                              "width": 200,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "f5ZSvi",
+                                  "name": "Saldo actual Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 8.450.300",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "smoVD",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Creada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "KAifK",
+                                  "name": "Creada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "15/01/2025",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "MpO8L",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Actualizada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "CtqF5",
+                                  "name": "Actualizada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "15/12/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "TcSrY",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Acciones Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "Q2PBSs",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Editar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "pencil"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "y8ZJj",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Convertir en inversión",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trending-up"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "Q7pu0",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Eliminar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trash-2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "sm87N",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "h3Z4S",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Nombre Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "kWFKs",
+                                  "name": "Account Dot · Data Color",
+                                  "fill": "#EAB308",
+                                  "width": 10,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "TQZF9",
+                                  "name": "Account Name",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Solar Ahorros",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "TmWfz",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Saldo actual Cell",
+                              "width": 200,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "JOnOP",
+                                  "name": "Saldo actual Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 12.300.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "FdkbO",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Creada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "b3HSfD",
+                                  "name": "Creada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "20/01/2025",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Q0pFrA",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Actualizada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "SplnN",
+                                  "name": "Actualizada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "13/12/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "pC1FM",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Acciones Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "G5NwR",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Editar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "pencil"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "SoNxa",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Convertir en inversión",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trending-up"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "X1qNak",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Eliminar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trash-2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "HZbcj",
+              "layoutPosition": "absolute",
+              "x": 0,
+              "y": 0,
+              "name": "Overlay",
+              "opacity": 0.5,
+              "fill": "$kit:--black",
+              "width": 4000,
+              "height": 8000
+            },
+            {
+              "type": "frame",
+              "id": "p6lUcX",
+              "layoutPosition": "absolute",
+              "x": 0,
+              "y": 0,
+              "name": "Dialog Layer",
+              "width": 1440,
+              "height": 900,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "wKV6z",
+                  "type": "ref",
+                  "ref": "kit:OtykB",
+                  "name": "Nueva cuenta Dialog",
+                  "width": 480,
+                  "descendants": {
+                    "kit:CuAfb": {
+                      "content": "Nueva cuenta"
+                    },
+                    "kit:jBiwY": {
+                      "content": "Nace con saldo Gs. 0: el saldo inicial se carga como un movimiento de crédito."
+                    },
+                    "kit:frWPV": {
+                      "enabled": true,
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "id": "RBtVi",
+                          "type": "ref",
+                          "ref": "kit:uHFal",
+                          "name": "Nombre Field",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:BX0XX": {
+                              "content": "Nombre"
+                            },
+                            "kit:SDRKn": {
+                              "content": "Ueno Caja de ahorro"
+                            }
+                          }
+                        },
+                        {
+                          "type": "frame",
+                          "id": "XcHOz",
+                          "name": "Color Field",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "uHWh0",
+                              "name": "Color Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Color",
+                              "lineHeight": 1.4286,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ARElw",
+                              "name": "Color Row",
+                              "width": "fill_container",
+                              "gap": 8,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "rectangle",
+                                  "cornerRadius": "$kit:--radius-md",
+                                  "id": "WCiVK",
+                                  "name": "Color Swatch · Data Color",
+                                  "fill": "#7C3AED",
+                                  "width": 40,
+                                  "height": 40,
+                                  "stroke": "$kit:--input",
+                                  "strokeWidth": 1
+                                },
+                                {
+                                  "id": "b04UAz",
+                                  "type": "ref",
+                                  "ref": "kit:AfQIN",
+                                  "name": "Color Hex Input",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "kit:SDRKn": {
+                                      "content": "#7C3AED"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "h62qNN",
+                          "name": "Primary Field",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "id": "DByeO",
+                              "type": "ref",
+                              "ref": "kit:J7Uph",
+                              "name": "Cuenta principal Checkbox",
+                              "descendants": {
+                                "kit:15v9d": {
+                                  "content": "Cuenta principal"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "NApL0",
+                              "name": "Help Text",
+                              "fill": "$kit:--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Queda preseleccionada al filtrar movimientos y al cargar uno nuevo. Podés marcar más de una: se usa la primera por orden alfabético.",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "children": [
+                        {
+                          "id": "BbBv6",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Crear Button",
+                          "descendants": {
+                            "kit:8jVfJ": {
+                              "enabled": false
+                            },
+                            "kit:8tnXG": {
+                              "content": "Crear"
+                            }
+                          }
+                        },
+                        {
+                          "id": "H7C3h5",
+                          "type": "ref",
+                          "ref": "kit:C10zH",
+                          "name": "Cancelar Button",
+                          "descendants": {
+                            "kit:l8v2I": {
+                              "enabled": false
+                            },
+                            "kit:poRwU": {
+                              "content": "Cancelar"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "IfBII",
+          "x": 5190,
+          "y": 0,
+          "name": "Cuentas · Eliminar cuenta",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "e8BPUg",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "KiBYE",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "UYOWS",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menú Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menú"
+                        }
+                      }
+                    },
+                    {
+                      "id": "rMsjE",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "c7BCJi",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Movimientos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Movimientos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "kEdw0",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Cuentas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Cuentas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "pb1WN",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Presupuestos Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Presupuestos"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "c9gX6r",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Deudas Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "receipt-text"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Deudas"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "x8iQCk",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Inversiones Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Inversiones"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "jxoxJ",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuración Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuración"
+                        }
+                      }
+                    },
+                    {
+                      "id": "ly5RV",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Tipos de movimiento Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Tipos de movimiento"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "pFv0Z",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "jien0",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aeLFE",
+                      "name": "Title Group",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 2,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "J4bfeZ",
+                          "name": "Title Row",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "tyXQC",
+                              "name": "Page Title",
+                              "fill": "$kit:--foreground",
+                              "content": "Cuentas",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "JP2Yt",
+                          "name": "Page Subtitle",
+                          "fill": "$kit:--muted-foreground",
+                          "content": "Cuentas bancarias, billeteras y efectivo. Las inversiones están en Inversiones.",
+                          "lineHeight": 1.4286,
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "f7e1aA",
+                      "name": "Page Actions",
+                      "gap": 8,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "id": "T9QGM2",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Nueva cuenta Button",
+                          "descendants": {
+                            "kit:WNalu": {
+                              "icon": "plus"
+                            },
+                            "kit:8tnXG": {
+                              "content": "Nueva cuenta"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "o9khbw",
+                  "name": "Summary Row",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "id": "D9hbr",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Total disponible Card",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "hdQzT",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Total disponible",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "leErP",
+                              "name": "Total disponible Value",
+                              "fill": "$kit:--foreground",
+                              "content": "Gs. 21.400.300",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "JLuDc",
+                              "name": "Help Text",
+                              "fill": "$kit:--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Suma de los saldos actuales de las 3 cuentas.",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "PIu6E",
+                      "type": "ref",
+                      "ref": "kit:pcGlv",
+                      "name": "Cuenta principal Card",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:CgJv7": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XoJBe",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Cuenta principal",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        "kit:frWPV": {
+                          "height": "fit_content",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "Vm8fi",
+                              "name": "Cuenta principal Value",
+                              "fill": "$kit:--foreground",
+                              "content": "Itaú Cuenta corriente",
+                              "lineHeight": 1.5,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 24,
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "PFuTr",
+                              "name": "Help Text",
+                              "fill": "$kit:--muted-foreground",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Preseleccionada en filtros y al cargar movimientos.",
+                              "lineHeight": 1.3333,
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 12,
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        "kit:bvhSM": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "QlV3Q",
+                  "name": "Table Wrap",
+                  "width": "fill_container",
+                  "height": 224,
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "id": "hQ4JJ",
+                      "type": "ref",
+                      "ref": "kit:bG7YL",
+                      "name": "Table",
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "children": [
+                        {
+                          "id": "d0ajl",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Header Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "D57kqO",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Nombre Column",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Nombre"
+                                }
+                              }
+                            },
+                            {
+                              "id": "Wdg9L",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Saldo actual Column",
+                              "width": 200,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Saldo actual"
+                                }
+                              }
+                            },
+                            {
+                              "id": "NLpK7",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Creada Column",
+                              "width": 140,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Creada"
+                                }
+                              }
+                            },
+                            {
+                              "id": "P550W",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Actualizada Column",
+                              "width": 140,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Actualizada"
+                                }
+                              }
+                            },
+                            {
+                              "id": "T3c4Qd",
+                              "type": "ref",
+                              "ref": "kit:w3NML",
+                              "name": "Acciones Column",
+                              "width": 150,
+                              "descendants": {
+                                "kit:RFS3h": {
+                                  "content": "Acciones"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "id": "tzGOj",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "FfLJR",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Nombre Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "ifxG1",
+                                  "name": "Account Dot · Data Color",
+                                  "fill": "#22C55E",
+                                  "width": 10,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "HORJB",
+                                  "name": "Account Name",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Efectivo",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "MRLoR",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Saldo actual Cell",
+                              "width": 200,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "JVYKH",
+                                  "name": "Saldo actual Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 650.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "mf55g",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Creada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "e1wvxL",
+                                  "name": "Creada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "02/03/2025",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "DiGpK",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Actualizada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "UTNrW",
+                                  "name": "Actualizada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "14/12/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "j0YRMJ",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Acciones Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "QGpE2",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Editar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "pencil"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "IfrU4",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Convertir en inversión",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trending-up"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "r63NCG",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Eliminar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trash-2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "nNJrh",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "S2THYT",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Nombre Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "j6s8Qd",
+                                  "name": "Account Dot · Data Color",
+                                  "fill": "#F97316",
+                                  "width": 10,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "z590TM",
+                                  "name": "Account Name",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Itaú Cuenta corriente",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "id": "izWV4",
+                                  "type": "ref",
+                                  "ref": "kit:WuUMk",
+                                  "name": "Principal Badge",
+                                  "descendants": {
+                                    "kit:zHpCv": {
+                                      "content": "Principal"
+                                    }
+                                  }
+                                }
+                              ]
+                            },
+                            {
+                              "id": "g4AQVK",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Saldo actual Cell",
+                              "width": 200,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "iEyvV",
+                                  "name": "Saldo actual Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 8.450.300",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "j1SAon",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Creada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "VrtPE",
+                                  "name": "Creada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "15/01/2025",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "obZ3v",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Actualizada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "loxTE",
+                                  "name": "Actualizada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "15/12/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "Dad9X",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Acciones Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "EpOv4",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Editar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "pencil"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "QiY54",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Convertir en inversión",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trending-up"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "r7uRO",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Eliminar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trash-2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "TOCxC",
+                          "type": "ref",
+                          "ref": "kit:LoAux",
+                          "name": "Data Row",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "id": "S7AF96",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Nombre Cell",
+                              "width": "fill_container",
+                              "children": [
+                                {
+                                  "type": "ellipse",
+                                  "id": "JqmUG",
+                                  "name": "Account Dot · Data Color",
+                                  "fill": "#EAB308",
+                                  "width": 10,
+                                  "height": 10
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Qndg1",
+                                  "name": "Account Name",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Solar Ahorros",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "a5Fwz",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Saldo actual Cell",
+                              "width": 200,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "o9yzkM",
+                                  "name": "Saldo actual Text",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 12.300.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "cp9md",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Creada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Vrk8e",
+                                  "name": "Creada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "20/01/2025",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "HgPk6",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Actualizada Cell",
+                              "width": 140,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "w77PS",
+                                  "name": "Actualizada Text",
+                                  "fill": "$kit:--muted-foreground",
+                                  "content": "13/12/2026",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "id": "I0FzA8",
+                              "type": "ref",
+                              "ref": "kit:FulCp",
+                              "name": "Acciones Cell",
+                              "width": 150,
+                              "children": [
+                                {
+                                  "id": "n6ZQm",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Editar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "pencil"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "b5vAUY",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Convertir en inversión",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trending-up"
+                                    }
+                                  }
+                                },
+                                {
+                                  "id": "nkK9n",
+                                  "type": "ref",
+                                  "ref": "kit:Sx6Z0",
+                                  "name": "Eliminar cuenta",
+                                  "descendants": {
+                                    "kit:HWNdN": {
+                                      "icon": "trash-2"
+                                    }
+                                  }
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "yvKmZ",
+              "layoutPosition": "absolute",
+              "x": 0,
+              "y": 0,
+              "name": "Overlay",
+              "opacity": 0.5,
+              "fill": "$kit:--black",
+              "width": 4000,
+              "height": 8000
+            },
+            {
+              "type": "frame",
+              "id": "IJxSs",
+              "layoutPosition": "absolute",
+              "x": 0,
+              "y": 0,
+              "name": "Dialog Layer",
+              "width": 1440,
+              "height": 900,
+              "layout": "vertical",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "H4fMPi",
+                  "type": "ref",
+                  "ref": "kit:OtykB",
+                  "name": "Eliminar cuenta Dialog",
+                  "width": 480,
+                  "descendants": {
+                    "kit:CuAfb": {
+                      "content": "Eliminar cuenta"
+                    },
+                    "kit:jBiwY": {
+                      "content": "¿Estás seguro de que deseas eliminar la cuenta \"Solar Ahorros\"?"
+                    },
+                    "kit:frWPV": {
+                      "enabled": true,
+                      "height": "fit_content",
+                      "gap": 16,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "xGD25",
+                          "name": "Record Summary",
+                          "width": "fill_container",
+                          "fill": "$kit:--muted",
+                          "cornerRadius": "$kit:--radius-lg",
+                          "layout": "vertical",
+                          "gap": 8,
+                          "padding": 16,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "EPpZH",
+                              "name": "Saldo actual Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "r7Netb",
+                                  "name": "Saldo actual Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Saldo actual",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "ytwaI",
+                                  "name": "Saldo actual Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "Gs. 12.300.000",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "c6omG",
+                              "name": "Movimientos Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "lQhyt",
+                                  "name": "Movimientos Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Movimientos",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "T6UUr",
+                                  "name": "Movimientos Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "214",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "w41YMk",
+                              "name": "Transferencias con otras cuentas Line",
+                              "width": "fill_container",
+                              "gap": 12,
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "R6tBNN",
+                                  "name": "Transferencias con otras cuentas Label",
+                                  "fill": "$kit:--muted-foreground",
+                                  "textGrowth": "fixed-width",
+                                  "width": "fill_container",
+                                  "content": "Transferencias con otras cuentas",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "cDaFA",
+                                  "name": "Transferencias con otras cuentas Value",
+                                  "fill": "$kit:--foreground",
+                                  "content": "12",
+                                  "lineHeight": 1.4286,
+                                  "fontFamily": "$kit:--font-sans",
+                                  "fontSize": 14,
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "id": "jjJo9",
+                          "type": "ref",
+                          "ref": "kit:QyzNg",
+                          "name": "Se eliminan también sus 214 movimientos Alert",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:nbvca": {
+                              "content": "Se eliminan también sus 214 movimientos"
+                            },
+                            "kit:W4UBy": {
+                              "content": "El saldo deja de contar en el patrimonio y no se puede deshacer. Las 12 transferencias también se eliminan de la otra cuenta."
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "children": [
+                        {
+                          "id": "wA2Cu",
+                          "type": "ref",
+                          "ref": "kit:YKnjc",
+                          "name": "Eliminar cuenta Button",
+                          "descendants": {
+                            "kit:RDx8O": {
+                              "icon": "trash-2"
+                            },
+                            "kit:NDadS": {
+                              "content": "Eliminar cuenta"
+                            }
+                          }
+                        },
+                        {
+                          "id": "TinDf",
+                          "type": "ref",
+                          "ref": "kit:C10zH",
+                          "name": "Cancelar Button",
+                          "descendants": {
+                            "kit:l8v2I": {
+                              "enabled": false
+                            },
+                            "kit:poRwU": {
+                              "content": "Cancelar"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "imports": {
+    "kit": "../shadcn.lib.pen"
+  },
+  "fileToken": "90235f40-26e0-4f52-af30-3c6e362cac2a"
+}
