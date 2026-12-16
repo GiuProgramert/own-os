@@ -2,6 +2,10 @@
 // server's, in Spanish, ready to show.
 import type {
   AccountDeletionSummaryResponse,
+  BudgetHistoryResponse,
+  BudgetRequest,
+  BudgetsMonthResponse,
+  BudgetStatusResponse,
   AccountRequest,
   AccountResponse,
   MovementRequest,
@@ -50,6 +54,15 @@ export const financesApi = {
   updateMovement: (id: string, body: MovementRequest) =>
     apiSend<MovementResponse>("PUT", `/finances/movements/${id}`, body),
   deleteMovement: (id: string) => apiSend("DELETE", `/finances/movements/${id}`),
+
+  budgets: (month?: string) =>
+    apiGet<BudgetsMonthResponse>(`/finances/budgets${month ? `?month=${month}` : ""}`),
+  createBudget: (body: BudgetRequest) =>
+    apiSend<BudgetStatusResponse>("POST", "/finances/budgets", body),
+  updateBudget: (id: string, body: BudgetRequest) =>
+    apiSend<BudgetStatusResponse>("PUT", `/finances/budgets/${id}`, body),
+  deleteBudget: (id: string) => apiSend("DELETE", `/finances/budgets/${id}`),
+  budgetHistory: (id: string) => apiGet<BudgetHistoryResponse>(`/finances/budgets/${id}/history`),
 
   transfer: (id: string) => apiGet<TransferResponse>(`/finances/transfers/${id}`),
   createTransfer: (body: TransferRequest) =>

@@ -61,6 +61,25 @@ export function endOfMonth(day: string, months = 0): string {
   return addDays(startOfMonth(day, months + 1), -1);
 }
 
+/** Paraguay's current month, `YYYY-MM`. */
+export function paraguayMonth(instant: Date = new Date()): string {
+  return paraguayToday(instant).slice(0, 7);
+}
+
+/** `YYYY-MM` plus `months` months (negative to go back). */
+export function addMonths(month: string, months: number): string {
+  return startOfMonth(`${month}-01`, months).slice(0, 7);
+}
+
+/** `YYYY-MM` that exists. */
+export function isValidMonth(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\d{4}-\d{2}$/.test(value)) return false;
+
+  const month = Number(value.slice(5, 7));
+
+  return month >= 1 && month <= 12;
+}
+
 /** The period shortcuts of the movements and dashboard filters. */
 export type PeriodPreset = "currentMonth" | "previousMonth" | "last3Months" | "thisYear";
 

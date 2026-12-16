@@ -187,6 +187,52 @@ export interface TransferResponse {
   toAccount: MovementLabel;
 }
 
+// ----- Budgets -----
+
+/** A budget's status in one month (`GET /api/finances/budgets?month=YYYY-MM`). */
+export interface BudgetStatusResponse {
+  id: string;
+  movementType: MovementLabel;
+  /** The month's cap: the one recorded for that month, or else the current one. */
+  amount: number;
+  /** The current cap, for new months. */
+  currentAmount: number;
+  /** Σ debits of the type in the month, from all the user's accounts, without transfers. */
+  spent: number;
+  isActive: boolean;
+  /** Recorded months (`YYYY-MM`), oldest and newest, and how many; `null` if none. */
+  recordedMonths: { count: number; first: string; last: string } | null;
+}
+
+export interface BudgetsMonthResponse {
+  /** `YYYY-MM`. */
+  month: string;
+  /** Active budgets first, then paused ones; by type name. */
+  budgets: BudgetStatusResponse[];
+}
+
+/** Body of `POST /api/finances/budgets` (born active) and `PUT /api/finances/budgets/:id`. */
+export interface BudgetRequest {
+  movementTypeId: string;
+  /** Monthly cap, whole guaraníes. */
+  amount: number;
+  /** Only when editing. */
+  isActive?: boolean;
+}
+
+/** `GET /api/finances/budgets/:id/history`: the recorded months, newest first. */
+export interface BudgetHistoryResponse {
+  budget: {
+    id: string;
+    movementType: MovementLabel;
+    amount: number;
+    isActive: boolean;
+    /** `YYYY-MM` of the budget's first month. */
+    firstMonth: string;
+  };
+  months: { month: string; amount: number; spent: number }[];
+}
+
 // ----- Validation -----
 
 /** Spanish message of each invalid field; empty when everything is valid. */
@@ -306,6 +352,17 @@ export function validateMovement(body: Partial<MovementRequest>): FieldErrors<Mo
       typeof body.movementTypeId === "string" && body.movementTypeId
         ? undefined
         : "Tipo de movimiento inválido",
+  });
+}
+
+export function validateBudget(body: Partial<BudgetRequest>): FieldErrors<BudgetRequest> {
+  const typeIsValid = typeof body.movementTypeId === "string" && !!body.movementTypeId;
+  const activeIsValid = body.isActive === undefined || typeof body.isActive === "boolean";
+
+  return withoutEmpty<BudgetRequest>({
+    movementTypeId: typeIsValid ? undefined : "Tipo de movimiento inválido",
+    amount: isValidAmount(body.amount) ? undefined : "El tope debe ser un número entero positivo",
+    isActive: activeIsValid ? undefined : "Valor inválido",
   });
 }
 
