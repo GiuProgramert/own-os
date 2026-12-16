@@ -16,7 +16,6 @@ import {
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
-  Info,
   Pencil,
   Plus,
   Trash2,
@@ -26,8 +25,8 @@ import { AppPage } from "@/components/app-layout";
 import { ColorLabel } from "@/components/finances/color-dot";
 import { ColorSelect } from "@/components/finances/color-select";
 import { accountOptions, movementTypeFilterOptions } from "@/lib/finances/options";
-import { ConfirmDeleteDialog } from "@/components/finances/confirm-delete-dialog";
 import { DatePicker } from "@/components/finances/date-picker";
+import { DeleteMovementDialog } from "@/components/finances/delete-movement-dialog";
 import { EmptyState } from "@/components/finances/empty-state";
 import {
   ListCard,
@@ -36,11 +35,9 @@ import {
   type RowAction,
 } from "@/components/finances/list-layout";
 import { PageError, PagePending } from "@/components/finances/page-states";
-import { RecordSummary } from "@/components/finances/record-summary";
 import { SummaryCard } from "@/components/finances/summary-card";
 import { DeleteTransferDialog, TransferDialog } from "@/components/finances/transfer-dialogs";
 import { FormField } from "@/components/form-field";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { financesApi } from "@/lib/finances/api";
@@ -255,7 +252,17 @@ function Movements() {
         onDeleted={reload}
       />
       <DeleteMovementDialog
-        movement={dialog?.kind === "deleteMovement" ? dialog.movement : null}
+        movement={
+          dialog?.kind === "deleteMovement"
+            ? {
+                id: dialog.movement.id,
+                description: dialog.movement.description,
+                amount: dialog.movement.amount,
+                accountName: dialog.movement.account.name,
+                debtName: dialog.movement.debt?.name ?? null,
+              }
+            : null
+        }
         onClose={() => setDialog(null)}
         onDeleted={reload}
       />
@@ -605,56 +612,5 @@ function EmptyMovements({
         "No hay movimientos aún."
       )}
     </EmptyState>
-  );
-}
-
-/** «Eliminar movimiento»; warns when it's a debt payment. */
-function DeleteMovementDialog({
-  movement,
-  onClose,
-  onDeleted,
-}: {
-  movement: MovementResponse | null;
-  onClose: () => void;
-  onDeleted: () => void;
-}) {
-  return (
-    <ConfirmDeleteDialog
-      open={movement !== null}
-      onOpenChange={(open) => !open && onClose()}
-      title="Eliminar movimiento"
-      description="¿Estás seguro de que deseas eliminar el siguiente movimiento?"
-      onConfirm={async () => {
-        if (!movement) return;
-
-        await financesApi.deleteMovement(movement.id);
-        onDeleted();
-      }}
-    >
-      {movement && (
-        <>
-          <RecordSummary
-            lines={[
-              ["Descripción", movement.description],
-              ["Monto", formatGs(movement.amount)],
-              ["Cuenta", movement.account.name],
-              ...(movement.debt
-                ? [["Pago de la deuda", movement.debt.name] as [string, string]]
-                : []),
-            ]}
-          />
-          {movement.debt && (
-            <Alert>
-              <Info />
-              <AlertTitle>Es el pago de una deuda</AlertTitle>
-              <AlertDescription>
-                Al eliminarlo, «{movement.debt.name}» recalcula sus cuotas y su próximo vencimiento.
-                El saldo de la cuenta se corrige solo.
-              </AlertDescription>
-            </Alert>
-          )}
-        </>
-      )}
-    </ConfirmDeleteDialog>
   );
 }

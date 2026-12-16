@@ -22,8 +22,12 @@ import { Route as AppFinancesAccountsRouteImport } from './routes/_app/finances/
 import { Route as AppFinancesMovementTypesRouteImport } from './routes/_app/finances/movement-types'
 import { Route as AppFinancesBudgetsIndexRouteImport } from './routes/_app/finances/budgets/index'
 import { Route as AppFinancesBudgetsBudgetIdRouteImport } from './routes/_app/finances/budgets/$budgetId'
+import { Route as AppFinancesDebtsIndexRouteImport } from './routes/_app/finances/debts/index'
+import { Route as AppFinancesDebtsNewRouteImport } from './routes/_app/finances/debts/new'
 import { Route as AppFinancesMovementsIndexRouteImport } from './routes/_app/finances/movements/index'
 import { Route as AppFinancesMovementsNewRouteImport } from './routes/_app/finances/movements/new'
+import { Route as AppFinancesDebtsDebtIdIndexRouteImport } from './routes/_app/finances/debts/$debtId/index'
+import { Route as AppFinancesDebtsDebtIdEditRouteImport } from './routes/_app/finances/debts/$debtId/edit'
 import { Route as AppFinancesMovementsMovementIdEditRouteImport } from './routes/_app/finances/movements/$movementId.edit'
 
 const AppRoute = AppRouteImport.update({
@@ -91,6 +95,16 @@ const AppFinancesBudgetsBudgetIdRoute =
     path: '/budgets/$budgetId',
     getParentRoute: () => AppFinancesRoute,
   } as any)
+const AppFinancesDebtsIndexRoute = AppFinancesDebtsIndexRouteImport.update({
+  id: '/debts/',
+  path: '/debts/',
+  getParentRoute: () => AppFinancesRoute,
+} as any)
+const AppFinancesDebtsNewRoute = AppFinancesDebtsNewRouteImport.update({
+  id: '/debts/new',
+  path: '/debts/new',
+  getParentRoute: () => AppFinancesRoute,
+} as any)
 const AppFinancesMovementsIndexRoute =
   AppFinancesMovementsIndexRouteImport.update({
     id: '/movements/',
@@ -102,6 +116,18 @@ const AppFinancesMovementsNewRoute = AppFinancesMovementsNewRouteImport.update({
   path: '/movements/new',
   getParentRoute: () => AppFinancesRoute,
 } as any)
+const AppFinancesDebtsDebtIdIndexRoute =
+  AppFinancesDebtsDebtIdIndexRouteImport.update({
+    id: '/debts/$debtId/',
+    path: '/debts/$debtId/',
+    getParentRoute: () => AppFinancesRoute,
+  } as any)
+const AppFinancesDebtsDebtIdEditRoute =
+  AppFinancesDebtsDebtIdEditRouteImport.update({
+    id: '/debts/$debtId/edit',
+    path: '/debts/$debtId/edit',
+    getParentRoute: () => AppFinancesRoute,
+  } as any)
 const AppFinancesMovementsMovementIdEditRoute =
   AppFinancesMovementsMovementIdEditRouteImport.update({
     id: '/movements/$movementId/edit',
@@ -120,10 +146,14 @@ export interface FileRoutesByFullPath {
   '/finances/movement-types': typeof AppFinancesMovementTypesRoute
   '/finances/': typeof AppFinancesIndexRoute
   '/finances/budgets/$budgetId': typeof AppFinancesBudgetsBudgetIdRoute
+  '/finances/debts/new': typeof AppFinancesDebtsNewRoute
   '/finances/movements/new': typeof AppFinancesMovementsNewRoute
   '/finances/budgets/': typeof AppFinancesBudgetsIndexRoute
+  '/finances/debts/': typeof AppFinancesDebtsIndexRoute
   '/finances/movements/': typeof AppFinancesMovementsIndexRoute
+  '/finances/debts/$debtId/edit': typeof AppFinancesDebtsDebtIdEditRoute
   '/finances/movements/$movementId/edit': typeof AppFinancesMovementsMovementIdEditRoute
+  '/finances/debts/$debtId/': typeof AppFinancesDebtsDebtIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof AppHomeIndexRoute
@@ -135,10 +165,14 @@ export interface FileRoutesByTo {
   '/finances/movement-types': typeof AppFinancesMovementTypesRoute
   '/finances': typeof AppFinancesIndexRoute
   '/finances/budgets/$budgetId': typeof AppFinancesBudgetsBudgetIdRoute
+  '/finances/debts/new': typeof AppFinancesDebtsNewRoute
   '/finances/movements/new': typeof AppFinancesMovementsNewRoute
   '/finances/budgets': typeof AppFinancesBudgetsIndexRoute
+  '/finances/debts': typeof AppFinancesDebtsIndexRoute
   '/finances/movements': typeof AppFinancesMovementsIndexRoute
+  '/finances/debts/$debtId/edit': typeof AppFinancesDebtsDebtIdEditRoute
   '/finances/movements/$movementId/edit': typeof AppFinancesMovementsMovementIdEditRoute
+  '/finances/debts/$debtId': typeof AppFinancesDebtsDebtIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -154,10 +188,14 @@ export interface FileRoutesById {
   '/_app/_home/': typeof AppHomeIndexRoute
   '/_app/finances/': typeof AppFinancesIndexRoute
   '/_app/finances/budgets/$budgetId': typeof AppFinancesBudgetsBudgetIdRoute
+  '/_app/finances/debts/new': typeof AppFinancesDebtsNewRoute
   '/_app/finances/movements/new': typeof AppFinancesMovementsNewRoute
   '/_app/finances/budgets/': typeof AppFinancesBudgetsIndexRoute
+  '/_app/finances/debts/': typeof AppFinancesDebtsIndexRoute
   '/_app/finances/movements/': typeof AppFinancesMovementsIndexRoute
+  '/_app/finances/debts/$debtId/edit': typeof AppFinancesDebtsDebtIdEditRoute
   '/_app/finances/movements/$movementId/edit': typeof AppFinancesMovementsMovementIdEditRoute
+  '/_app/finances/debts/$debtId/': typeof AppFinancesDebtsDebtIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -172,10 +210,14 @@ export interface FileRouteTypes {
     | '/finances/movement-types'
     | '/finances/'
     | '/finances/budgets/$budgetId'
+    | '/finances/debts/new'
     | '/finances/movements/new'
     | '/finances/budgets/'
+    | '/finances/debts/'
     | '/finances/movements/'
+    | '/finances/debts/$debtId/edit'
     | '/finances/movements/$movementId/edit'
+    | '/finances/debts/$debtId/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -187,10 +229,14 @@ export interface FileRouteTypes {
     | '/finances/movement-types'
     | '/finances'
     | '/finances/budgets/$budgetId'
+    | '/finances/debts/new'
     | '/finances/movements/new'
     | '/finances/budgets'
+    | '/finances/debts'
     | '/finances/movements'
+    | '/finances/debts/$debtId/edit'
     | '/finances/movements/$movementId/edit'
+    | '/finances/debts/$debtId'
   id:
     | '__root__'
     | '/_app'
@@ -205,10 +251,14 @@ export interface FileRouteTypes {
     | '/_app/_home/'
     | '/_app/finances/'
     | '/_app/finances/budgets/$budgetId'
+    | '/_app/finances/debts/new'
     | '/_app/finances/movements/new'
     | '/_app/finances/budgets/'
+    | '/_app/finances/debts/'
     | '/_app/finances/movements/'
+    | '/_app/finances/debts/$debtId/edit'
     | '/_app/finances/movements/$movementId/edit'
+    | '/_app/finances/debts/$debtId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -311,6 +361,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppFinancesBudgetsBudgetIdRouteImport
       parentRoute: typeof AppFinancesRoute
     }
+    '/_app/finances/debts/': {
+      id: '/_app/finances/debts/'
+      path: '/debts'
+      fullPath: '/finances/debts/'
+      preLoaderRoute: typeof AppFinancesDebtsIndexRouteImport
+      parentRoute: typeof AppFinancesRoute
+    }
+    '/_app/finances/debts/new': {
+      id: '/_app/finances/debts/new'
+      path: '/debts/new'
+      fullPath: '/finances/debts/new'
+      preLoaderRoute: typeof AppFinancesDebtsNewRouteImport
+      parentRoute: typeof AppFinancesRoute
+    }
     '/_app/finances/movements/': {
       id: '/_app/finances/movements/'
       path: '/movements'
@@ -323,6 +387,20 @@ declare module '@tanstack/react-router' {
       path: '/movements/new'
       fullPath: '/finances/movements/new'
       preLoaderRoute: typeof AppFinancesMovementsNewRouteImport
+      parentRoute: typeof AppFinancesRoute
+    }
+    '/_app/finances/debts/$debtId/': {
+      id: '/_app/finances/debts/$debtId/'
+      path: '/debts/$debtId'
+      fullPath: '/finances/debts/$debtId/'
+      preLoaderRoute: typeof AppFinancesDebtsDebtIdIndexRouteImport
+      parentRoute: typeof AppFinancesRoute
+    }
+    '/_app/finances/debts/$debtId/edit': {
+      id: '/_app/finances/debts/$debtId/edit'
+      path: '/debts/$debtId/edit'
+      fullPath: '/finances/debts/$debtId/edit'
+      preLoaderRoute: typeof AppFinancesDebtsDebtIdEditRouteImport
       parentRoute: typeof AppFinancesRoute
     }
     '/_app/finances/movements/$movementId/edit': {
@@ -353,10 +431,14 @@ interface AppFinancesRouteChildren {
   AppFinancesMovementTypesRoute: typeof AppFinancesMovementTypesRoute
   AppFinancesIndexRoute: typeof AppFinancesIndexRoute
   AppFinancesBudgetsBudgetIdRoute: typeof AppFinancesBudgetsBudgetIdRoute
+  AppFinancesDebtsNewRoute: typeof AppFinancesDebtsNewRoute
   AppFinancesMovementsNewRoute: typeof AppFinancesMovementsNewRoute
   AppFinancesBudgetsIndexRoute: typeof AppFinancesBudgetsIndexRoute
+  AppFinancesDebtsIndexRoute: typeof AppFinancesDebtsIndexRoute
   AppFinancesMovementsIndexRoute: typeof AppFinancesMovementsIndexRoute
+  AppFinancesDebtsDebtIdEditRoute: typeof AppFinancesDebtsDebtIdEditRoute
   AppFinancesMovementsMovementIdEditRoute: typeof AppFinancesMovementsMovementIdEditRoute
+  AppFinancesDebtsDebtIdIndexRoute: typeof AppFinancesDebtsDebtIdIndexRoute
 }
 
 const AppFinancesRouteChildren: AppFinancesRouteChildren = {
@@ -364,11 +446,15 @@ const AppFinancesRouteChildren: AppFinancesRouteChildren = {
   AppFinancesMovementTypesRoute: AppFinancesMovementTypesRoute,
   AppFinancesIndexRoute: AppFinancesIndexRoute,
   AppFinancesBudgetsBudgetIdRoute: AppFinancesBudgetsBudgetIdRoute,
+  AppFinancesDebtsNewRoute: AppFinancesDebtsNewRoute,
   AppFinancesMovementsNewRoute: AppFinancesMovementsNewRoute,
   AppFinancesBudgetsIndexRoute: AppFinancesBudgetsIndexRoute,
+  AppFinancesDebtsIndexRoute: AppFinancesDebtsIndexRoute,
   AppFinancesMovementsIndexRoute: AppFinancesMovementsIndexRoute,
+  AppFinancesDebtsDebtIdEditRoute: AppFinancesDebtsDebtIdEditRoute,
   AppFinancesMovementsMovementIdEditRoute:
     AppFinancesMovementsMovementIdEditRoute,
+  AppFinancesDebtsDebtIdIndexRoute: AppFinancesDebtsDebtIdIndexRoute,
 }
 
 const AppFinancesRouteWithChildren = AppFinancesRoute._addFileChildren(

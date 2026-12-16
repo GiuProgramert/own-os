@@ -233,6 +233,116 @@ export interface BudgetHistoryResponse {
   months: { month: string; amount: number; spent: number }[];
 }
 
+// ----- Debts -----
+
+/** `service`: no end (electricity, rent); `installments`: a fixed number of payments. */
+export type DebtKind = "service" | "installments";
+/** `fixed`: every payment is the amount; `variable`: the amount is an estimate (shown with ≈). */
+export type DebtAmountMode = "fixed" | "variable";
+
+/** A debt with its computed status (spec 3.6). */
+export interface DebtResponse {
+  id: string;
+  name: string;
+  kind: DebtKind;
+  amountMode: DebtAmountMode;
+  /** Installment or period amount. */
+  amount: number;
+  movementType: MovementLabel;
+  /** `YYYY-MM-DD`: payment k is due k months after it. */
+  firstDueDate: string;
+  /** Installments only. */
+  totalInstallments: number | null;
+  /** Installments paid before using the app. */
+  initialPaidInstallments: number;
+  /** The manual «finalizada» mark. */
+  markedFinished: boolean;
+  /** Payments recorded in the app; each one covers one installment or period. */
+  paymentCount: number;
+  /** Σ of those payments. */
+  paid: number;
+  /** Installments only: previously paid + payments. */
+  paidInstallments: number | null;
+  /** Installments only: what's left, remaining installments × amount. */
+  toPay: number | null;
+  /** The manual mark, or every installment paid. */
+  isFinished: boolean;
+  /** `YYYY-MM-DD`, or `null` once finished. */
+  nextDueDate: string | null;
+  /** Installments only: due date of the last installment. */
+  lastDueDate: string | null;
+}
+
+/** A payment of a debt: a debit movement linked to it. */
+export interface DebtPaymentResponse {
+  id: string;
+  date: string;
+  description: string;
+  amount: number;
+  account: MovementLabel;
+}
+
+/** `GET /api/finances/debts/:id`. */
+export interface DebtDetailResponse {
+  debt: DebtResponse;
+  /** Newest first. */
+  payments: DebtPaymentResponse[];
+}
+
+/** «Pagada», «Pendiente» or «Vencida» in a month. */
+export type DebtMonthStatus = "paid" | "pending" | "overdue";
+
+/** A debt in the month view (spec 3.6, `get_debts_month_status`). */
+export interface DebtMonthItem {
+  debt: DebtResponse;
+  /** The month's due date, `YYYY-MM-DD`, or `null` if none falls in the month. */
+  dueDate: string | null;
+  /** Installments only: number of the month's installment. */
+  installmentNumber: number | null;
+  /** Whether payments already cover the month's due date. */
+  covered: boolean;
+  /** Uncovered due dates of earlier months; only counted in the current month. */
+  overdue: number;
+  paidInMonthCount: number;
+  paidInMonth: number;
+  /** Still to pay in the month: the month's installment if uncovered, plus the overdue ones. */
+  pending: number;
+  status: DebtMonthStatus;
+}
+
+/** `GET /api/finances/debts/month?month=YYYY-MM`. */
+export interface DebtsMonthResponse {
+  month: string;
+  /** Those needing attention first, then by the month's due date, then by name. */
+  items: DebtMonthItem[];
+  totals: { paid: number; pending: number; total: number };
+}
+
+/** Body of `POST /api/finances/debts` and `PUT /api/finances/debts/:id`. */
+export interface DebtRequest {
+  name: string;
+  /** Can't change after creation. */
+  kind: DebtKind;
+  amountMode: DebtAmountMode;
+  amount: number;
+  movementTypeId: string;
+  /** `YYYY-MM-DD`: the next installment or bill to pay. */
+  nextDueDate: string;
+  /** Installments only. */
+  totalInstallments?: number;
+  /** Installments only: how many are still to pay, counting the next one. */
+  pendingInstallments?: number;
+}
+
+/** Body of `POST /api/finances/debts/:id/payments`. */
+export interface DebtPaymentRequest {
+  accountId: string;
+  amount: number;
+  /** `YYYY-MM-DDTHH:mm`. */
+  date: string;
+  description: string;
+}
+
 // ----- Validation -----
 
 /** Spanish message of each invalid field; empty when everything is valid. */
@@ -363,6 +473,67 @@ export function validateBudget(body: Partial<BudgetRequest>): FieldErrors<Budget
     movementTypeId: typeIsValid ? undefined : "Tipo de movimiento inválido",
     amount: isValidAmount(body.amount) ? undefined : "El tope debe ser un número entero positivo",
     isActive: activeIsValid ? undefined : "Valor inválido",
+  });
+}
+
+export function validateDebt(
+  body: Partial<DebtRequest>,
+  { editing = false } = {},
+): FieldErrors<DebtRequest> {
+  const isInstallments = body.kind === "installments";
+  const total = body.totalInstallments;
+  const pending = body.pendingInstallments;
+  const totalIsValid = typeof total === "number" && Number.isInteger(total) && total >= 1;
+  // When editing, 0 pending is valid if payments already cover the rest (checked by the API).
+  const minPending = editing ? 0 : 1;
+  const pendingInRange =
+    typeof pending === "number" &&
+    Number.isInteger(pending) &&
+    pending >= minPending &&
+    (!totalIsValid || pending <= total);
+
+  return withoutEmpty<DebtRequest>({
+    name: textError(body.name, 100, "El nombre es requerido", "El nombre es muy largo"),
+    kind: body.kind === "service" || isInstallments ? undefined : "Tipo de deuda inválido",
+    amountMode:
+      body.amountMode === "fixed" || body.amountMode === "variable"
+        ? undefined
+        : "Modalidad inválida",
+    amount: isValidAmount(body.amount) ? undefined : AMOUNT_ERROR,
+    movementTypeId:
+      typeof body.movementTypeId === "string" && body.movementTypeId
+        ? undefined
+        : "Tipo de movimiento inválido",
+    nextDueDate: !body.nextDueDate
+      ? "El vencimiento es requerido"
+      : isValidLocalDate(body.nextDueDate)
+        ? undefined
+        : "La fecha no es válida",
+    totalInstallments:
+      !isInstallments || totalIsValid ? undefined : "El total de cuotas es requerido",
+    pendingInstallments: !isInstallments
+      ? undefined
+      : pending === undefined
+        ? "Las cuotas pendientes son requeridas"
+        : pendingInRange
+          ? undefined
+          : "Las cuotas pendientes deben estar entre 1 y el total",
+  });
+}
+
+export function validateDebtPayment(
+  body: Partial<DebtPaymentRequest>,
+): FieldErrors<DebtPaymentRequest> {
+  return withoutEmpty<DebtPaymentRequest>({
+    accountId: typeof body.accountId === "string" && body.accountId ? undefined : "Cuenta inválida",
+    amount: isValidAmount(body.amount) ? undefined : AMOUNT_ERROR,
+    date: dateError(body.date),
+    description: textError(
+      body.description,
+      255,
+      "La descripción es requerida",
+      "La descripción es muy larga",
+    ),
   });
 }
 

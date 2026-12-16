@@ -71,6 +71,27 @@ export function addMonths(month: string, months: number): string {
   return startOfMonth(`${month}-01`, months).slice(0, 7);
 }
 
+/**
+ * `day` (`YYYY-MM-DD`) plus `months` months, keeping the day of the month or
+ * the month's last day if it doesn't exist: 31/01 + 1 → 28/02. Always count
+ * from the base date, never from a previous result (spec 6.7).
+ */
+export function addMonthsToDay(day: string, months: number): string {
+  const targetMonthStart = startOfMonth(day, months);
+  const lastDay = Number(endOfMonth(targetMonthStart).slice(8, 10));
+  const dayOfMonth = Math.min(Number(day.slice(8, 10)), lastDay);
+
+  return `${targetMonthStart.slice(0, 8)}${String(dayOfMonth).padStart(2, "0")}`;
+}
+
+/** Whole months from the month of `from` to the month of `to` (`YYYY-MM` or longer). */
+export function monthsBetween(from: string, to: string): number {
+  const fromIndex = Number(from.slice(0, 4)) * 12 + Number(from.slice(5, 7));
+  const toIndex = Number(to.slice(0, 4)) * 12 + Number(to.slice(5, 7));
+
+  return toIndex - fromIndex;
+}
+
 /** `YYYY-MM` that exists. */
 export function isValidMonth(value: unknown): value is string {
   if (typeof value !== "string" || !/^\d{4}-\d{2}$/.test(value)) return false;

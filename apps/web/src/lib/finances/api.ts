@@ -6,6 +6,12 @@ import type {
   BudgetRequest,
   BudgetsMonthResponse,
   BudgetStatusResponse,
+  DebtDetailResponse,
+  DebtPaymentRequest,
+  DebtPaymentResponse,
+  DebtRequest,
+  DebtResponse,
+  DebtsMonthResponse,
   AccountRequest,
   AccountResponse,
   MovementRequest,
@@ -63,6 +69,19 @@ export const financesApi = {
     apiSend<BudgetStatusResponse>("PUT", `/finances/budgets/${id}`, body),
   deleteBudget: (id: string) => apiSend("DELETE", `/finances/budgets/${id}`),
   budgetHistory: (id: string) => apiGet<BudgetHistoryResponse>(`/finances/budgets/${id}/history`),
+
+  debts: () => apiGet<DebtResponse[]>("/finances/debts"),
+  debtsMonth: (month?: string) =>
+    apiGet<DebtsMonthResponse>(`/finances/debts/month${month ? `?month=${month}` : ""}`),
+  debt: (id: string) => apiGet<DebtDetailResponse>(`/finances/debts/${id}`),
+  createDebt: (body: DebtRequest) => apiSend<DebtResponse>("POST", "/finances/debts", body),
+  updateDebt: (id: string, body: DebtRequest) =>
+    apiSend<DebtResponse>("PUT", `/finances/debts/${id}`, body),
+  setDebtFinished: (id: string, isFinished: boolean) =>
+    apiSend<DebtResponse>("PUT", `/finances/debts/${id}/finished`, { isFinished }),
+  deleteDebt: (id: string) => apiSend("DELETE", `/finances/debts/${id}`),
+  createDebtPayment: (id: string, body: DebtPaymentRequest) =>
+    apiSend<DebtPaymentResponse>("POST", `/finances/debts/${id}/payments`, body),
 
   transfer: (id: string) => apiGet<TransferResponse>(`/finances/transfers/${id}`),
   createTransfer: (body: TransferRequest) =>
