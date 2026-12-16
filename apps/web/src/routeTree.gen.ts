@@ -13,8 +13,11 @@ import { Route as AppRouteImport } from './routes/_app'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as SignupRouteImport } from './routes/signup'
-import { Route as AppIndexRouteImport } from './routes/_app/index'
-import { Route as AppAboutRouteImport } from './routes/_app/about'
+import { Route as AppHomeRouteImport } from './routes/_app/_home'
+import { Route as AppFinancesRouteImport } from './routes/_app/finances'
+import { Route as AppHomeIndexRouteImport } from './routes/_app/_home/index'
+import { Route as AppHomeAboutRouteImport } from './routes/_app/_home/about'
+import { Route as AppFinancesIndexRouteImport } from './routes/_app/finances/index'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -35,30 +38,47 @@ const SignupRoute = SignupRouteImport.update({
   path: '/signup',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AppIndexRoute = AppIndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AppHomeRoute = AppHomeRouteImport.update({
+  id: '/_home',
   getParentRoute: () => AppRoute,
 } as any)
-const AppAboutRoute = AppAboutRouteImport.update({
+const AppFinancesRoute = AppFinancesRouteImport.update({
+  id: '/finances',
+  path: '/finances',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppHomeIndexRoute = AppHomeIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppHomeRoute,
+} as any)
+const AppHomeAboutRoute = AppHomeAboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => AppRoute,
+  getParentRoute: () => AppHomeRoute,
+} as any)
+const AppFinancesIndexRoute = AppFinancesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppFinancesRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof AppIndexRoute
+  '/': typeof AppHomeIndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
-  '/about': typeof AppAboutRoute
+  '/finances': typeof AppFinancesRouteWithChildren
+  '/about': typeof AppHomeAboutRoute
+  '/finances/': typeof AppFinancesIndexRoute
 }
 export interface FileRoutesByTo {
+  '/': typeof AppHomeIndexRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
-  '/about': typeof AppAboutRoute
-  '/': typeof AppIndexRoute
+  '/about': typeof AppHomeAboutRoute
+  '/finances': typeof AppFinancesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -66,22 +86,35 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
-  '/_app/about': typeof AppAboutRoute
-  '/_app/': typeof AppIndexRoute
+  '/_app/_home': typeof AppHomeRouteWithChildren
+  '/_app/finances': typeof AppFinancesRouteWithChildren
+  '/_app/_home/about': typeof AppHomeAboutRoute
+  '/_app/_home/': typeof AppHomeIndexRoute
+  '/_app/finances/': typeof AppFinancesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/forgot-password' | '/login' | '/signup' | '/about'
+  fullPaths:
+    | '/'
+    | '/forgot-password'
+    | '/login'
+    | '/signup'
+    | '/finances'
+    | '/about'
+    | '/finances/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/forgot-password' | '/login' | '/signup' | '/about' | '/'
+  to: '/' | '/forgot-password' | '/login' | '/signup' | '/about' | '/finances'
   id:
     | '__root__'
     | '/_app'
     | '/forgot-password'
     | '/login'
     | '/signup'
-    | '/_app/about'
-    | '/_app/'
+    | '/_app/_home'
+    | '/_app/finances'
+    | '/_app/_home/about'
+    | '/_app/_home/'
+    | '/_app/finances/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -121,31 +154,77 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SignupRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/_app/': {
-      id: '/_app/'
-      path: '/'
+    '/_app/_home': {
+      id: '/_app/_home'
+      path: ''
       fullPath: '/'
-      preLoaderRoute: typeof AppIndexRouteImport
+      preLoaderRoute: typeof AppHomeRouteImport
       parentRoute: typeof AppRoute
     }
-    '/_app/about': {
-      id: '/_app/about'
+    '/_app/finances': {
+      id: '/_app/finances'
+      path: '/finances'
+      fullPath: '/finances'
+      preLoaderRoute: typeof AppFinancesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/_app/_home/': {
+      id: '/_app/_home/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof AppHomeIndexRouteImport
+      parentRoute: typeof AppHomeRoute
+    }
+    '/_app/_home/about': {
+      id: '/_app/_home/about'
       path: '/about'
       fullPath: '/about'
-      preLoaderRoute: typeof AppAboutRouteImport
-      parentRoute: typeof AppRoute
+      preLoaderRoute: typeof AppHomeAboutRouteImport
+      parentRoute: typeof AppHomeRoute
+    }
+    '/_app/finances/': {
+      id: '/_app/finances/'
+      path: '/'
+      fullPath: '/finances/'
+      preLoaderRoute: typeof AppFinancesIndexRouteImport
+      parentRoute: typeof AppFinancesRoute
     }
   }
 }
 
+interface AppHomeRouteChildren {
+  AppHomeAboutRoute: typeof AppHomeAboutRoute
+  AppHomeIndexRoute: typeof AppHomeIndexRoute
+}
+
+const AppHomeRouteChildren: AppHomeRouteChildren = {
+  AppHomeAboutRoute: AppHomeAboutRoute,
+  AppHomeIndexRoute: AppHomeIndexRoute,
+}
+
+const AppHomeRouteWithChildren =
+  AppHomeRoute._addFileChildren(AppHomeRouteChildren)
+
+interface AppFinancesRouteChildren {
+  AppFinancesIndexRoute: typeof AppFinancesIndexRoute
+}
+
+const AppFinancesRouteChildren: AppFinancesRouteChildren = {
+  AppFinancesIndexRoute: AppFinancesIndexRoute,
+}
+
+const AppFinancesRouteWithChildren = AppFinancesRoute._addFileChildren(
+  AppFinancesRouteChildren,
+)
+
 interface AppRouteChildren {
-  AppAboutRoute: typeof AppAboutRoute
-  AppIndexRoute: typeof AppIndexRoute
+  AppHomeRoute: typeof AppHomeRouteWithChildren
+  AppFinancesRoute: typeof AppFinancesRouteWithChildren
 }
 
 const AppRouteChildren: AppRouteChildren = {
-  AppAboutRoute: AppAboutRoute,
-  AppIndexRoute: AppIndexRoute,
+  AppHomeRoute: AppHomeRouteWithChildren,
+  AppFinancesRoute: AppFinancesRouteWithChildren,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

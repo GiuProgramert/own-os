@@ -1,0 +1,1235 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "App layout",
+      "children": [
+        {
+          "type": "frame",
+          "id": "sr8j3",
+          "x": 0,
+          "y": 0,
+          "name": "App layout · Desktop",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "gtr8d",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "Cqd4Z",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "QMxzn",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menu Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menu"
+                        }
+                      }
+                    },
+                    {
+                      "id": "oq2p8",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "NyWSl",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Transactions Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Transactions"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "c3E3C",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Accounts Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Accounts"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "pBOHE",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Budgets Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Budgets"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "LMnpG",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Reports Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Reports"
+                        }
+                      }
+                    },
+                    {
+                      "id": "UspKP",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Income and expenses Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-column"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Income and expenses"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "J5ZZqQ",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Spending by category Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Spending by category"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "L7zZM",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Net worth Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Net worth"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "QN5Il",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuration Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuration"
+                        }
+                      }
+                    },
+                    {
+                      "id": "o36Q2",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Categories Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "shapes"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Categories"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "nuLJ5",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Currencies Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "coins"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Currencies"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "Gnfeo",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "tqK9N",
+                  "name": "Page Title",
+                  "fill": "$kit:--foreground",
+                  "content": "Dashboard",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 24,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "ft9n6",
+                  "name": "Content Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-xl",
+                  "stroke": "$kit:--input",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "strokeDash": [
+                    6,
+                    6
+                  ],
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nDl6g",
+                      "name": "Content Label",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Content of the app's page",
+                      "lineHeight": 1.4286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "e4A3qz",
+          "x": 1560,
+          "y": 0,
+          "name": "App layout · Mobile",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "czgOh",
+              "name": "App Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": 8,
+              "padding": [
+                0,
+                16,
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "q8p6u2",
+                  "type": "ref",
+                  "ref": "kit:Sx6Z0",
+                  "name": "Open Sidebar Button",
+                  "descendants": {
+                    "kit:HWNdN": {
+                      "icon": "menu"
+                    }
+                  }
+                },
+                {
+                  "type": "icon",
+                  "id": "kVWQ2",
+                  "name": "App Icon",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "wallet",
+                  "library": "lucide",
+                  "fill": "$kit:--chart-3"
+                },
+                {
+                  "type": "text",
+                  "id": "p2HZV9",
+                  "name": "App Name",
+                  "fill": "$kit:--foreground",
+                  "content": "Finances",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "G1jJnd",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "o9juNO",
+                  "name": "Page Title",
+                  "fill": "$kit:--foreground",
+                  "content": "Dashboard",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 24,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "RMMv3",
+                  "name": "Content Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-xl",
+                  "stroke": "$kit:--input",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "strokeDash": [
+                    6,
+                    6
+                  ],
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "risPU",
+                      "name": "Content Label",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Content of the app's page",
+                      "lineHeight": 1.4286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "atWuK",
+          "x": 2070,
+          "y": 0,
+          "name": "App layout · Mobile menu open",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "F8ACxH",
+              "name": "App Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": 8,
+              "padding": [
+                0,
+                16,
+                0,
+                8
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "id": "EXyxt",
+                  "type": "ref",
+                  "ref": "kit:Sx6Z0",
+                  "name": "Open Sidebar Button",
+                  "descendants": {
+                    "kit:HWNdN": {
+                      "icon": "menu"
+                    }
+                  }
+                },
+                {
+                  "type": "icon",
+                  "id": "GPZ15",
+                  "name": "App Icon",
+                  "width": 24,
+                  "height": 24,
+                  "icon": "wallet",
+                  "library": "lucide",
+                  "fill": "$kit:--chart-3"
+                },
+                {
+                  "type": "text",
+                  "id": "Q5Iow",
+                  "name": "App Name",
+                  "fill": "$kit:--foreground",
+                  "content": "Finances",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "S5WUNM",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "y0ZvH",
+                  "name": "Page Title",
+                  "fill": "$kit:--foreground",
+                  "content": "Dashboard",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 24,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "ZOGdU",
+                  "name": "Content Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-xl",
+                  "stroke": "$kit:--input",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "strokeDash": [
+                    6,
+                    6
+                  ],
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "pI1iX",
+                      "name": "Content Label",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Content of the app's page",
+                      "lineHeight": 1.4286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "rectangle",
+              "id": "GzEWf",
+              "layoutPosition": "absolute",
+              "x": 0,
+              "y": 0,
+              "name": "Overlay",
+              "opacity": 0.5,
+              "fill": "$kit:--black",
+              "width": 390,
+              "height": 844
+            },
+            {
+              "type": "frame",
+              "id": "P3eFZ",
+              "layoutPosition": "absolute",
+              "x": 0,
+              "y": 0,
+              "name": "Drawer",
+              "height": 844,
+              "children": [
+                {
+                  "id": "N5dOn5",
+                  "type": "ref",
+                  "ref": "kit:PV1ln",
+                  "name": "App Sidebar",
+                  "height": "fill_container",
+                  "descendants": {
+                    "kit:nIojH": {
+                      "icon": "wallet"
+                    },
+                    "kit:xFmFv": {
+                      "content": "Finances"
+                    },
+                    "kit:f9xLx": {
+                      "enabled": false
+                    },
+                    "kit:DEU9D": {
+                      "enabled": false
+                    },
+                    "kit:47U5w": {
+                      "children": [
+                        {
+                          "id": "jM9nS",
+                          "type": "ref",
+                          "ref": "kit:jBcUh",
+                          "name": "All apps Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "layout-grid"
+                            },
+                            "kit:0Ru22": {
+                              "content": "All apps"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "bXYAY",
+                          "type": "ref",
+                          "ref": "kit:24cM4",
+                          "name": "Menu Title",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:pWGDv": {
+                              "content": "Menu"
+                            }
+                          }
+                        },
+                        {
+                          "id": "ik7p0",
+                          "type": "ref",
+                          "ref": "kit:qCCo8",
+                          "name": "Dashboard Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "gauge"
+                            },
+                            "kit:0Ru22": {
+                              "content": "Dashboard"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "MpXAw",
+                          "type": "ref",
+                          "ref": "kit:jBcUh",
+                          "name": "Transactions Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "arrow-left-right"
+                            },
+                            "kit:0Ru22": {
+                              "content": "Transactions"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "n3ofqS",
+                          "type": "ref",
+                          "ref": "kit:jBcUh",
+                          "name": "Accounts Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "landmark"
+                            },
+                            "kit:0Ru22": {
+                              "content": "Accounts"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "ajpmb",
+                          "type": "ref",
+                          "ref": "kit:jBcUh",
+                          "name": "Budgets Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "chart-pie"
+                            },
+                            "kit:0Ru22": {
+                              "content": "Budgets"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "wEAbY",
+                          "type": "ref",
+                          "ref": "kit:24cM4",
+                          "name": "Reports Title",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:pWGDv": {
+                              "content": "Reports"
+                            }
+                          }
+                        },
+                        {
+                          "id": "E3UVM",
+                          "type": "ref",
+                          "ref": "kit:jBcUh",
+                          "name": "Income and expenses Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "chart-column"
+                            },
+                            "kit:0Ru22": {
+                              "content": "Income and expenses"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "AQlkg",
+                          "type": "ref",
+                          "ref": "kit:jBcUh",
+                          "name": "Spending by category Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "tags"
+                            },
+                            "kit:0Ru22": {
+                              "content": "Spending by category"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "gRqcU",
+                          "type": "ref",
+                          "ref": "kit:jBcUh",
+                          "name": "Net worth Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "trending-up"
+                            },
+                            "kit:0Ru22": {
+                              "content": "Net worth"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "DzkE1",
+                          "type": "ref",
+                          "ref": "kit:24cM4",
+                          "name": "Configuration Title",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:pWGDv": {
+                              "content": "Configuration"
+                            }
+                          }
+                        },
+                        {
+                          "id": "u2XHs",
+                          "type": "ref",
+                          "ref": "kit:jBcUh",
+                          "name": "Categories Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "shapes"
+                            },
+                            "kit:0Ru22": {
+                              "content": "Categories"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        },
+                        {
+                          "id": "RLbuA",
+                          "type": "ref",
+                          "ref": "kit:jBcUh",
+                          "name": "Currencies Item",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:r6B2W": {
+                              "icon": "coins"
+                            },
+                            "kit:0Ru22": {
+                              "content": "Currencies"
+                            },
+                            "kit:ttBco": {
+                              "enabled": false
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:sODDz": {
+                      "enabled": false
+                    },
+                    "kit:gJPjN": {
+                      "content": "ana@example.com"
+                    },
+                    "kit:9biS6": {
+                      "enabled": false
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "wxrn0",
+          "x": 2580,
+          "y": 0,
+          "name": "App layout · User menu open",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "children": [
+            {
+              "id": "MWMNG",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "wallet"
+                },
+                "kit:xFmFv": {
+                  "content": "Finances"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "eCq0K",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "cgDMt",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menu Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menu"
+                        }
+                      }
+                    },
+                    {
+                      "id": "Z6UbW",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Dashboard Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "gauge"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Dashboard"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "nvTGK",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Transactions Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "arrow-left-right"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Transactions"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "wfs2m",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Accounts Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "landmark"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Accounts"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "Zv3vG",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Budgets Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-pie"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Budgets"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "LBOAW",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Reports Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Reports"
+                        }
+                      }
+                    },
+                    {
+                      "id": "sb0hd",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Income and expenses Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "chart-column"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Income and expenses"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "Jbrff",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Spending by category Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "tags"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Spending by category"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "xFIUf",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Net worth Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "trending-up"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Net worth"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "knIpv",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Configuration Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Configuration"
+                        }
+                      }
+                    },
+                    {
+                      "id": "zxUJg",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Categories Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "shapes"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Categories"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "K4NKV",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "Currencies Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "coins"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Currencies"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "KlvyM",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "UP8ab",
+                  "name": "Page Title",
+                  "fill": "$kit:--foreground",
+                  "content": "Dashboard",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 24,
+                  "fontWeight": "500"
+                },
+                {
+                  "type": "frame",
+                  "id": "ndMVK",
+                  "name": "Content Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-xl",
+                  "stroke": "$kit:--input",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "strokeDash": [
+                    6,
+                    6
+                  ],
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SfVhK",
+                      "name": "Content Label",
+                      "fill": "$kit:--muted-foreground",
+                      "content": "Content of the app's page",
+                      "lineHeight": 1.4286,
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "nn0J7",
+              "layoutPosition": "absolute",
+              "x": 8,
+              "y": 780,
+              "name": "User Menu",
+              "layout": "vertical",
+              "children": [
+                {
+                  "id": "Wl4Ng",
+                  "type": "ref",
+                  "ref": "kit:cTN8T",
+                  "name": "User Menu Dropdown",
+                  "height": "fit_content",
+                  "children": [
+                    {
+                      "id": "UAXNi",
+                      "type": "ref",
+                      "ref": "kit:qamCY",
+                      "name": "About Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:R8Ps1": {
+                          "content": "About"
+                        },
+                        "kit:A1EhN": {
+                          "enabled": false
+                        },
+                        "kit:xon77": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "Bjwd7",
+                      "type": "ref",
+                      "ref": "kit:qamCY",
+                      "name": "Log out Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:R8Ps1": {
+                          "content": "Log out"
+                        },
+                        "kit:A1EhN": {
+                          "enabled": false
+                        },
+                        "kit:xon77": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "imports": {
+    "kit": "../shadcn.lib.pen"
+  },
+  "fileToken": "e2eebce1-3aba-4226-bc14-6c2a14b9e4a0"
+}

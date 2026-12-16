@@ -1,6 +1,6 @@
 ---
 name: add-feature
-description: Add or extend a feature in this monorepo, from the shared types and the NestJS module (controller, service, repository) to the web page. Use when asked to add an endpoint, a resource, a CRUD or a page that needs API data.
+description: Add or extend a feature in this monorepo, from the shared types and the NestJS module (controller, service, repository) to the web page. Use when asked to add an endpoint, a resource, a CRUD, a page that needs API data, or an app of the home page menu (its sidebar and pages).
 ---
 
 # Add a feature
@@ -95,7 +95,52 @@ function toResponse(post: Post): PostResponse {
 
 ## 4. Web
 
-Add the route file in `apps/web/src/routes/_app`, the pages that need login (`posts/index.tsx` for `/posts`, `posts/$postId.tsx` for `/posts/:postId`). Follow `_app/index.tsx` for fetching: `apiFetch('/posts')` from `@/lib/api`, which throws on an error status, and show loading and error states. Add a `<Link>` in `_app.tsx` if the page belongs in the navigation.
+Each entry of the home page menu is an app, and every app has the same interface (`design/pages/app-layout.pen`): `AppLayout`, with its sidebar, and an `AppPage` per page, both from `@/components/app-layout`. Never build another sidebar, top bar or page title for an app. If the feature belongs to an app that already exists, skip to step 3.
+
+1. Add the app to `APP_MENU` in `apps/web/src/lib/app-menu.ts`, or if it's already there, change its `href` from `'#'` to its first page (`'/posts'`).
+2. Add the app's layout route, `apps/web/src/routes/_app/posts.tsx`. Its sections are the sidebar:
+
+   ```tsx
+   import { createFileRoute } from '@tanstack/react-router';
+   import { List, Tags } from 'lucide-react';
+   import { AppLayout } from '@/components/app-layout';
+   import { APP_MENU, type AppSidebarSection } from '@/lib/app-menu';
+
+   export const Route = createFileRoute('/_app/posts')({
+     component: PostsApp,
+   });
+
+   const SECTIONS: AppSidebarSection[] = [
+     {
+       title: 'Menu',
+       items: [
+         { label: 'All posts', icon: List, href: '/posts' },
+         { label: 'Categories', icon: Tags, href: '/posts/categories' },
+       ],
+     },
+   ];
+
+   function PostsApp() {
+     return <AppLayout app={APP_MENU.posts} sections={SECTIONS} />;
+   }
+   ```
+
+   `AppLayout` already has the "All apps" link, the user menu and the mobile drawer, and marks the link of the current page. Only list pages the feature has; `'#'` is for pages the user asked to show before they exist.
+3. Add each page in `apps/web/src/routes/_app/posts/` (`index.tsx` for `/posts`, `$postId.tsx` for `/posts/:postId`), with its content inside `AppPage`, and add its link to the app's sections if it belongs in the sidebar:
+
+   ```tsx
+   export const Route = createFileRoute('/_app/posts/')({
+     component: Posts,
+   });
+
+   function Posts() {
+     return <AppPage title="All posts">...</AppPage>;
+   }
+   ```
+
+Links are type-checked against the generated routes: a new path is a type error until `routeTree.gen.ts` is regenerated (step 5).
+
+Fetch with `apiFetch('/posts')` from `@/lib/api`, which throws on an error status, and show loading and error states. Pages outside any app, like About, go in `_app/_home/` instead, with the home page's top bar.
 
 ## 5. Check
 

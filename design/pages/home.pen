@@ -1,0 +1,1673 @@
+{
+  "version": "2.26",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Home",
+      "children": [
+        {
+          "type": "frame",
+          "id": "jqMlz",
+          "x": 0,
+          "y": 0,
+          "name": "Home · Desktop",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "FUYX7",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "padding": [
+                0,
+                24
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "pxLjw",
+                  "name": "Wordmark",
+                  "fill": "$kit:--foreground",
+                  "content": "own-os",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "id": "XKmyK",
+                  "type": "ref",
+                  "ref": "kit:DpPVg",
+                  "name": "User Menu Button",
+                  "descendants": {
+                    "kit:wVlpW": {
+                      "content": "A"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "KMPnK",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                96,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "DDf7U",
+                  "name": "App Menu",
+                  "width": 672,
+                  "layout": "vertical",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "sW3jG",
+                      "name": "App Row 1",
+                      "width": "fill_container",
+                      "gap": 32,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "w1gi77",
+                          "name": "Tasks App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "AbIFA",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Tasks Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "F43zcu",
+                                      "name": "Tasks Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "square-check-big",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-1"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "I7B7rA",
+                              "name": "Tasks Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Tasks",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ThKnf",
+                          "name": "Notes App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "vJdlm",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Notes Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "yzFju",
+                                      "name": "Notes Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "notebook-pen",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-2"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "uSBjX",
+                              "name": "Notes Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Notes",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "V1N97Y",
+                          "name": "Calendar App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "WNLhj",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Calendar Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "TB1TJ",
+                                      "name": "Calendar Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "calendar-days",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-4"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "VzE7E",
+                              "name": "Calendar Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Calendar",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mr7NE",
+                          "name": "Finances App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "kgBGi",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Finances Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "J0t26",
+                                      "name": "Finances Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "wallet",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-3"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "RfmnJ",
+                              "name": "Finances Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Finances",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "A2eEQ",
+                      "name": "App Row 2",
+                      "width": "fill_container",
+                      "gap": 32,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "vVyWm",
+                          "name": "Habits App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "R1nxO",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Habits Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "n01ZlE",
+                                      "name": "Habits Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "repeat",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-4"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "jhdD4",
+                              "name": "Habits Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Habits",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "Nbb7G",
+                          "name": "Files App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "ERiWo",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Files Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "PUgvf",
+                                      "name": "Files Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "folder",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-1"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "jK82I",
+                              "name": "Files Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Files",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "CPSyP",
+                          "name": "Contacts App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "gNB0s",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Contacts Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "UfuYy",
+                                      "name": "Contacts Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "users",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-2"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "unii7",
+                              "name": "Contacts Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Contacts",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "iNoav",
+                          "name": "Settings App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "mNXV8",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Settings Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "Y3pko",
+                                      "name": "Settings Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "settings",
+                                      "library": "lucide",
+                                      "fill": "$kit:--muted-foreground"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "r75Mt",
+                              "name": "Settings Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Settings",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "FYM8n",
+          "x": 1560,
+          "y": 0,
+          "name": "Home · Mobile",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Xyn8X",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "padding": [
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "A3yzNO",
+                  "name": "Wordmark",
+                  "fill": "$kit:--foreground",
+                  "content": "own-os",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "id": "iP6Bh",
+                  "type": "ref",
+                  "ref": "kit:DpPVg",
+                  "name": "User Menu Button",
+                  "descendants": {
+                    "kit:wVlpW": {
+                      "content": "A"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "VuetX",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                40,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "r0UXPQ",
+                  "name": "App Menu",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 32,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "zKOzY",
+                      "name": "App Row 1",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "qmWb2",
+                          "name": "Tasks App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "bsepg",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Tasks Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "ZeOaT",
+                                      "name": "Tasks Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "square-check-big",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-1"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "w9X4G",
+                              "name": "Tasks Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Tasks",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "x0btkm",
+                          "name": "Notes App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "dm05o",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Notes Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "x278Tz",
+                                      "name": "Notes Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "notebook-pen",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-2"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "Ow1Lc",
+                              "name": "Notes Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Notes",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "SadBA",
+                          "name": "Calendar App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "avIF0",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Calendar Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "h7gKt",
+                                      "name": "Calendar Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "calendar-days",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-4"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "PvW8N",
+                              "name": "Calendar Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Calendar",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IQ6Lu",
+                      "name": "App Row 2",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "SMRdn",
+                          "name": "Finances App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "C36P48",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Finances Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "XSbXZ",
+                                      "name": "Finances Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "wallet",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-3"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "r6NgE",
+                              "name": "Finances Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Finances",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "kDyTc",
+                          "name": "Habits App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "QGa2U",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Habits Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "pnkux",
+                                      "name": "Habits Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "repeat",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-4"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "gdBlv",
+                              "name": "Habits Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Habits",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "feQgk",
+                          "name": "Files App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "otfMG",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Files Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "uBnc0",
+                                      "name": "Files Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "folder",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-1"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "kR7Wc",
+                              "name": "Files Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Files",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "X5xnxB",
+                      "name": "App Row 3",
+                      "width": "fill_container",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "B42fJ",
+                          "name": "Contacts App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "Sy5oT",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Contacts Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "yACcU",
+                                      "name": "Contacts Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "users",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-2"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "y7h2Z",
+                              "name": "Contacts Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Contacts",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "FbOW5",
+                          "name": "Settings App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "FcUD4",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Settings Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "GixCf",
+                                      "name": "Settings Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "settings",
+                                      "library": "lucide",
+                                      "fill": "$kit:--muted-foreground"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "ANvcW",
+                              "name": "Settings Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Settings",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "u8ynHs",
+                          "name": "Empty Cell",
+                          "width": "fill_container",
+                          "height": 1,
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jyuce",
+          "x": 2070,
+          "y": 0,
+          "name": "Home · User menu",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "clip": true,
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "children": [
+            {
+              "type": "frame",
+              "id": "u99oEL",
+              "name": "Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "padding": [
+                0,
+                24
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "JuYEX",
+                  "name": "Wordmark",
+                  "fill": "$kit:--foreground",
+                  "content": "own-os",
+                  "lineHeight": 1.5,
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600"
+                },
+                {
+                  "id": "WONav",
+                  "type": "ref",
+                  "ref": "kit:DpPVg",
+                  "name": "User Menu Button",
+                  "descendants": {
+                    "kit:wVlpW": {
+                      "content": "A"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "t7nez",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "padding": [
+                96,
+                24
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "YOPbL",
+                  "name": "App Menu",
+                  "width": 672,
+                  "layout": "vertical",
+                  "gap": 40,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "w7jIa",
+                      "name": "App Row 1",
+                      "width": "fill_container",
+                      "gap": 32,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "cNI1d",
+                          "name": "Tasks App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "OiRlN",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Tasks Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "EqwCB",
+                                      "name": "Tasks Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "square-check-big",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-1"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "klPAj",
+                              "name": "Tasks Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Tasks",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "llM0N",
+                          "name": "Notes App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "yDl75",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Notes Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "ANQzZ",
+                                      "name": "Notes Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "notebook-pen",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-2"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "XbtWD",
+                              "name": "Notes Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Notes",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "pZBHQ",
+                          "name": "Calendar App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "kteUG",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Calendar Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "t5QFnN",
+                                      "name": "Calendar Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "calendar-days",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-4"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "pL2Xc",
+                              "name": "Calendar Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Calendar",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "YYjXR",
+                          "name": "Finances App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "wKEiN",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Finances Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "abtmB",
+                                      "name": "Finances Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "wallet",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-3"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "Vx8KN",
+                              "name": "Finances Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Finances",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Rjmpr",
+                      "name": "App Row 2",
+                      "width": "fill_container",
+                      "gap": 32,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "H8hVh",
+                          "name": "Habits App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "HRncm",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Habits Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "d5pXc5",
+                                      "name": "Habits Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "repeat",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-4"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "YN1Ff",
+                              "name": "Habits Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Habits",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "HPvLW",
+                          "name": "Files App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "U8NRj",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Files Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "qxKGD",
+                                      "name": "Files Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "folder",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-1"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "BYBcP",
+                              "name": "Files Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Files",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "e5afJ",
+                          "name": "Contacts App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "V7cjF",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Contacts Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "xqtMc",
+                                      "name": "Contacts Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "users",
+                                      "library": "lucide",
+                                      "fill": "$kit:--chart-2"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "WdTn6",
+                              "name": "Contacts Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Contacts",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "k03vK",
+                          "name": "Settings App",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "d7cbO",
+                              "type": "ref",
+                              "ref": "kit:pcGlv",
+                              "name": "Settings Tile",
+                              "width": 88,
+                              "descendants": {
+                                "kit:CgJv7": {
+                                  "enabled": false
+                                },
+                                "kit:frWPV": {
+                                  "height": "fit_content",
+                                  "children": [
+                                    {
+                                      "type": "icon",
+                                      "id": "yFJ1L",
+                                      "name": "Settings Icon",
+                                      "width": 40,
+                                      "height": 40,
+                                      "icon": "settings",
+                                      "library": "lucide",
+                                      "fill": "$kit:--muted-foreground"
+                                    }
+                                  ]
+                                },
+                                "kit:bvhSM": {
+                                  "enabled": false
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "rbbiP",
+                              "name": "Settings Label",
+                              "fill": "$kit:--foreground",
+                              "content": "Settings",
+                              "lineHeight": 1.4286,
+                              "textAlign": "center",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "TpRYp",
+              "layoutPosition": "absolute",
+              "x": 1176,
+              "y": 60,
+              "name": "User Menu",
+              "layout": "vertical",
+              "children": [
+                {
+                  "id": "zI0Ei",
+                  "type": "ref",
+                  "ref": "kit:cTN8T",
+                  "name": "User Menu Dropdown",
+                  "height": "fit_content",
+                  "children": [
+                    {
+                      "id": "QNcxZ",
+                      "type": "ref",
+                      "ref": "kit:j3KBf",
+                      "name": "User Email",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:tSAtI": {
+                          "content": "ana@example.com"
+                        }
+                      }
+                    },
+                    {
+                      "id": "B2jGA2",
+                      "type": "ref",
+                      "ref": "kit:D24KC",
+                      "name": "Menu Divider",
+                      "width": "fill_container"
+                    },
+                    {
+                      "id": "AvbD6",
+                      "type": "ref",
+                      "ref": "kit:qamCY",
+                      "name": "About Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:R8Ps1": {
+                          "content": "About"
+                        },
+                        "kit:A1EhN": {
+                          "enabled": false
+                        },
+                        "kit:xon77": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "jzCtA",
+                      "type": "ref",
+                      "ref": "kit:qamCY",
+                      "name": "Log out Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:R8Ps1": {
+                          "content": "Log out"
+                        },
+                        "kit:A1EhN": {
+                          "enabled": false
+                        },
+                        "kit:xon77": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "imports": {
+    "kit": "../shadcn.lib.pen"
+  },
+  "fileToken": "33ab5f78-3679-4430-9019-d0deca61f8a0"
+}
