@@ -112,7 +112,9 @@ export class PostsRepository {
 
 ## Finances app
 
-The Finances app (`/finances`) rebuilds OwnMonetaryApp from `docs/financial-app-specification.md`; its pages are in Spanish. The API is under `/api/finances` (`apps/api/src/finances`), the pages in `apps/web/src/routes/_app/finances`.
+The Finances app (`/finances`) rebuilds OwnMonetaryApp from `docs/financial-app-specification.md`; its pages are in Spanish. The API is under `/api/finances` (`apps/api/src/finances`, one folder per module), the pages in `apps/web/src/routes/_app/finances`.
+
+Modules: dashboard (its aggregations come from `/api/finances/reports`), accounts, movements (list, calendar and the «Analizar con IA» prompt), transfers, movement types, budgets, debts and investments (CDAs and mutual funds). Bank statement import isn't built yet.
 
 - Account balances are kept by a database trigger on `movements`, created by the custom migration `finances_balance_trigger_and_system_types` along with the two system movement types (their fixed ids are `SYSTEM_MOVEMENT_TYPE_IDS` in `@repo/shared`). Never write `accounts.current_balance` directly.
 - Movement dates are Paraguay local time without a zone (`YYYY-MM-DDTHH:mm`), and "today" is always Paraguay's (`paraguayToday()` in `@repo/shared`).
