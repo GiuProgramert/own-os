@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectDrizzle } from "@nestjs/drizzle";
-import { and, asc, count, eq, inArray, isNotNull, ne } from "drizzle-orm";
+import { and, asc, count, eq, inArray, isNotNull, ne, sql } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { accounts, movements, type Account, type NewAccount } from "../../db/schema";
 
@@ -10,11 +10,14 @@ export class AccountsRepository {
 
   /** All the user's accounts, investments included, by name. */
   findAllByUser(userId: number): Promise<Account[]> {
-    return this.db
-      .select()
-      .from(accounts)
-      .where(eq(accounts.userId, userId))
-      .orderBy(asc(accounts.name), asc(accounts.id));
+    return (
+      this.db
+        .select()
+        .from(accounts)
+        .where(eq(accounts.userId, userId))
+        // Case-insensitive, whatever the database collation: «Fondo convertido» before «Fondo RF».
+        .orderBy(sql`lower(${accounts.name})`, asc(accounts.id))
+    );
   }
 
   async findByIdForUser(id: string, userId: number): Promise<Account | undefined> {

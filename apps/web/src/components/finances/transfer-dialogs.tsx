@@ -62,6 +62,8 @@ interface TransferDialogProps {
   accounts: AccountResponse[];
   /** Source account of a new transfer. */
   defaultFromAccountId?: string | null;
+  /** Values of a new transfer, such as a CDA's maturity (spec 5.12). */
+  defaults?: Partial<Pick<TransferRequest, "toAccountId" | "amount" | "description">>;
   onSaved: () => void;
 }
 
@@ -96,6 +98,7 @@ type TransferForm = Omit<TransferRequest, "amount" | "fromAccountId" | "toAccoun
 function TransferForm({
   accounts,
   defaultFromAccountId,
+  defaults,
   transfer,
   onSaved,
   onClose,
@@ -105,10 +108,10 @@ function TransferForm({
 }) {
   const [form, setForm] = useState<TransferForm>({
     date: transfer?.date ?? paraguayNow(),
-    description: transfer?.description ?? "",
-    amount: transfer?.amount ?? null,
+    description: transfer?.description ?? defaults?.description ?? "",
+    amount: transfer?.amount ?? defaults?.amount ?? null,
     fromAccountId: transfer?.fromAccount.id ?? defaultFromAccountId ?? null,
-    toAccountId: transfer?.toAccount.id ?? null,
+    toAccountId: transfer?.toAccount.id ?? defaults?.toAccountId ?? null,
   });
   const [errors, setErrors] = useState<FieldErrors<TransferRequest>>({});
   const [serverError, setServerError] = useState<string | null>(null);

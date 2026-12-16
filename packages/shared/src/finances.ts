@@ -343,6 +343,155 @@ export interface DebtPaymentRequest {
   description: string;
 }
 
+// ----- Investments -----
+
+export type InvestmentKind = "cda" | "mutual_fund";
+export type InterestFrequency = "monthly" | "quarterly" | "semiannual" | "annual" | "at_maturity";
+
+/** Months per interest period; `at_maturity` pays once. */
+export const FREQUENCY_MONTHS: Record<Exclude<InterestFrequency, "at_maturity">, number> = {
+  monthly: 1,
+  quarterly: 3,
+  semiannual: 6,
+  annual: 12,
+};
+
+export interface CdaStatus {
+  institution: string | null;
+  principal: number;
+  /** Nominal annual rate, as a percentage (`10.5`). */
+  annualRate: number;
+  /** `YYYY-MM-DD`. */
+  startDate: string;
+  maturityDate: string;
+  interestFrequency: InterestFrequency;
+  /** Bank account that collects the interest and, at maturity, the principal. */
+  payoutAccount: MovementLabel | null;
+  /** Interest collections recorded. */
+  collectionCount: number;
+  /** Collections the CDA pays over its term. */
+  totalCollections: number;
+  /** `YYYY-MM-DD` of the next collection, or `null` when there are no more. */
+  nextCollection: string | null;
+  /** Interest of one period: principal × rate × months / 12, rounded. */
+  estimatedInterest: number;
+}
+
+export interface FundStatus {
+  /** Σ ±amount / unit value of the contributions and withdrawals that have one. */
+  units: number;
+  /** Σ ±amount of those operations. */
+  netInvested: number;
+  /** Contributions and withdrawals without a unit value: they block the valuation. */
+  missingUnitValues: number;
+  contributionCount: number;
+  withdrawalCount: number;
+  /** The latest recorded unit value (operations and adjustments) and its date (`YYYY-MM-DD`). */
+  lastUnitValue: number | null;
+  lastUnitValueDate: string | null;
+}
+
+/** An investment: an account of kind `cda` or `mutual_fund` (spec 3.7). */
+export interface InvestmentResponse {
+  id: string;
+  name: string;
+  color: string;
+  kind: InvestmentKind;
+  /** «Valor actual»: the account's balance. */
+  currentValue: number;
+  /** Σ ±amount of its returns: interest collected or value adjustments. */
+  accumulatedReturn: number;
+  cda: CdaStatus | null;
+  fund: FundStatus | null;
+}
+
+/** A return: CDA interest (in the payout account) or a fund value adjustment (in the fund). */
+export interface InvestmentReturnResponse {
+  id: string;
+  date: string;
+  description: string;
+  /** Signed: positive for credits. */
+  amount: number;
+  account: MovementLabel;
+  unitValue: number | null;
+}
+
+/** A fund contribution (`in`) or withdrawal (`out`): its leg in the fund. */
+export interface FundOperationResponse {
+  id: string;
+  date: string;
+  description: string;
+  amount: number;
+  direction: "in" | "out";
+  unitValue: number | null;
+  /** Signed units bought or sold, when the unit value is known. */
+  units: number | null;
+}
+
+/** `GET /api/finances/investments/:id`. */
+export interface InvestmentDetailResponse {
+  investment: InvestmentResponse;
+  /** Newest first. */
+  returns: InvestmentReturnResponse[];
+  /** Funds only; newest first. */
+  operations: FundOperationResponse[];
+}
+
+export interface CdaTermsRequest {
+  institution: string;
+  principal: number;
+  annualRate: number;
+  startDate: string;
+  maturityDate: string;
+  interestFrequency: InterestFrequency;
+  payoutAccountId: string;
+}
+
+/** Body of `POST /api/finances/investments`: a new investment, or a bank account converted. */
+export interface InvestmentRequest {
+  name: string;
+  color: string;
+  kind: InvestmentKind;
+  /** Converts this bank account instead of creating one: its movements and balance stay. */
+  convertAccountId?: string;
+  cda?: CdaTermsRequest & {
+    /** New CDAs only: the bank account the principal comes from. */
+    sourceAccountId?: string;
+  };
+}
+
+/** Body of `PUT /api/finances/investments/:id`: moves no money. */
+export interface UpdateInvestmentRequest {
+  name: string;
+  color: string;
+  cda?: CdaTermsRequest;
+}
+
+/** Body of `POST /api/finances/investments/:id/interest`. */
+export interface CdaInterestRequest {
+  payoutAccountId: string;
+  amount: number;
+  date: string;
+  description: string;
+}
+
+/** Body of `POST /api/finances/investments/:id/operations`. */
+export interface FundOperationRequest {
+  /** The bank account money comes from (`in`) or goes to (`out`). */
+  accountId: string;
+  direction: "in" | "out";
+  amount: number;
+  unitValue: number;
+  date: string;
+  description: string;
+}
+
+/** Body of `POST /api/finances/investments/:id/valuations`. */
+export interface FundValuationRequest {
+  unitValue: number;
+  date: string;
+}
+
 // ----- Validation -----
 
 /** Spanish message of each invalid field; empty when everything is valid. */
@@ -527,6 +676,100 @@ export function validateDebtPayment(
   return withoutEmpty<DebtPaymentRequest>({
     accountId: typeof body.accountId === "string" && body.accountId ? undefined : "Cuenta inválida",
     amount: isValidAmount(body.amount) ? undefined : AMOUNT_ERROR,
+    date: dateError(body.date),
+    description: textError(
+      body.description,
+      255,
+      "La descripción es requerida",
+      "La descripción es muy larga",
+    ),
+  });
+}
+
+/** A positive unit value with up to 6 decimals. */
+export function isValidUnitValue(value: unknown): value is number {
+  if (typeof value !== "number" || !Number.isFinite(value) || value <= 0) return false;
+
+  const scaled = value * 1_000_000;
+
+  return Math.abs(scaled - Math.round(scaled)) < 1e-6 && value < 1e14;
+}
+
+const FREQUENCIES = ["monthly", "quarterly", "semiannual", "annual", "at_maturity"];
+
+export function validateCdaTerms(
+  body: Partial<CdaTermsRequest> & { sourceAccountId?: string },
+  { needsSource }: { needsSource: boolean },
+): FieldErrors<CdaTermsRequest & { sourceAccountId: string }> {
+  const rate = body.annualRate;
+  const rateIsValid = typeof rate === "number" && Number.isFinite(rate) && rate > 0 && rate <= 100;
+  const institution = body.institution ?? "";
+  const datesAreValid = isValidLocalDate(body.startDate) && isValidLocalDate(body.maturityDate);
+  const maturityAfterStart =
+    datesAreValid && (body.maturityDate as string) > (body.startDate as string);
+  const sourceIsSet = typeof body.sourceAccountId === "string" && !!body.sourceAccountId;
+
+  return withoutEmpty<CdaTermsRequest & { sourceAccountId: string }>({
+    institution:
+      typeof institution === "string" && institution.trim().length <= 100
+        ? undefined
+        : "La entidad es muy larga",
+    principal: isValidAmount(body.principal) ? undefined : "El capital debe ser mayor a cero",
+    annualRate: rateIsValid ? undefined : "La tasa debe estar entre 0 y 100",
+    startDate: !body.startDate
+      ? "La fecha es requerida"
+      : isValidLocalDate(body.startDate)
+        ? undefined
+        : "La fecha no es válida",
+    maturityDate: !body.maturityDate
+      ? "La fecha es requerida"
+      : !isValidLocalDate(body.maturityDate)
+        ? "La fecha no es válida"
+        : datesAreValid && !maturityAfterStart
+          ? "El vencimiento debe ser posterior al inicio"
+          : undefined,
+    interestFrequency: FREQUENCIES.includes(body.interestFrequency ?? "")
+      ? undefined
+      : "Frecuencia de pago inválida",
+    payoutAccountId:
+      typeof body.payoutAccountId === "string" && body.payoutAccountId
+        ? undefined
+        : "Elegí la cuenta de cobro",
+    sourceAccountId:
+      !needsSource || sourceIsSet ? undefined : "Elegí de qué cuenta sale el capital",
+  });
+}
+
+export function validateInvestment(
+  body: Partial<InvestmentRequest>,
+): FieldErrors<Pick<InvestmentRequest, "name" | "color" | "kind">> {
+  return withoutEmpty<Pick<InvestmentRequest, "name" | "color" | "kind">>({
+    name: textError(body.name, 100, "El nombre es requerido", "El nombre es muy largo"),
+    color: isValidColor(body.color) ? undefined : "El color debe tener el formato #RRGGBB",
+    kind:
+      body.kind === "cda" || body.kind === "mutual_fund"
+        ? undefined
+        : "El tipo de inversión debe ser CDA o fondo mutuo",
+  });
+}
+
+export function validateFundOperation(
+  body: Partial<FundOperationRequest>,
+): FieldErrors<FundOperationRequest> {
+  return withoutEmpty<FundOperationRequest>({
+    accountId:
+      typeof body.accountId === "string" && body.accountId ? undefined : "Elegí una cuenta",
+    direction:
+      body.direction === "in" || body.direction === "out"
+        ? undefined
+        : "La dirección debe ser aporte o retiro",
+    amount: isValidAmount(body.amount) ? undefined : "El monto debe ser mayor a cero",
+    unitValue:
+      body.unitValue === undefined
+        ? "El valor cuota es requerido"
+        : isValidUnitValue(body.unitValue)
+          ? undefined
+          : "El valor cuota debe ser mayor a cero",
     date: dateError(body.date),
     description: textError(
       body.description,

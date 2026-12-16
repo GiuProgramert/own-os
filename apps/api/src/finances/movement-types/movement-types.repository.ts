@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectDrizzle } from "@nestjs/drizzle";
-import { and, asc, count, eq } from "drizzle-orm";
+import { and, asc, count, eq, sql } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import {
   budgets,
@@ -22,7 +22,10 @@ export class MovementTypesRepository {
   constructor(@InjectDrizzle() private readonly db: NodePgDatabase) {}
 
   findAll(): Promise<MovementType[]> {
-    return this.db.select().from(movementTypes).orderBy(asc(movementTypes.name));
+    return this.db
+      .select()
+      .from(movementTypes)
+      .orderBy(sql`lower(${movementTypes.name})`, asc(movementTypes.id));
   }
 
   async findById(id: string): Promise<MovementType | undefined> {

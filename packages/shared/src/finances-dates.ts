@@ -120,3 +120,14 @@ export function periodRange(
       return { from: `${today.slice(0, 4)}-01-01`, to: `${today.slice(0, 4)}-12-31` };
   }
 }
+
+/**
+ * Calendar months from `start` to `end` (`YYYY-MM-DD`), minus one if `end`'s
+ * day comes before `start`'s: 15/01 → 10/01 next year is 11 months.
+ */
+export function fullMonthsBetween(start: string, end: string): number {
+  const months = monthsBetween(start, end);
+  const endsEarlierInMonth = Number(end.slice(8, 10)) < Number(start.slice(8, 10));
+
+  return endsEarlierInMonth ? months - 1 : months;
+}

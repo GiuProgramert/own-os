@@ -12,6 +12,13 @@ import type {
   DebtRequest,
   DebtResponse,
   DebtsMonthResponse,
+  CdaInterestRequest,
+  FundOperationRequest,
+  FundValuationRequest,
+  InvestmentDetailResponse,
+  InvestmentRequest,
+  InvestmentResponse,
+  UpdateInvestmentRequest,
   AccountRequest,
   AccountResponse,
   MovementRequest,
@@ -82,6 +89,25 @@ export const financesApi = {
   deleteDebt: (id: string) => apiSend("DELETE", `/finances/debts/${id}`),
   createDebtPayment: (id: string, body: DebtPaymentRequest) =>
     apiSend<DebtPaymentResponse>("POST", `/finances/debts/${id}/payments`, body),
+
+  investments: () => apiGet<InvestmentResponse[]>("/finances/investments"),
+  investment: (id: string) => apiGet<InvestmentDetailResponse>(`/finances/investments/${id}`),
+  createInvestment: (body: InvestmentRequest) =>
+    apiSend<InvestmentResponse>("POST", "/finances/investments", body),
+  updateInvestment: (id: string, body: UpdateInvestmentRequest) =>
+    apiSend<InvestmentResponse>("PUT", `/finances/investments/${id}`, body),
+  createCdaInterest: (id: string, body: CdaInterestRequest) =>
+    apiSend<InvestmentResponse>("POST", `/finances/investments/${id}/interest`, body),
+  createFundOperation: (id: string, body: FundOperationRequest) =>
+    apiSend<InvestmentResponse>("POST", `/finances/investments/${id}/operations`, body),
+  setFundUnitValue: (id: string, movementId: string, unitValue: number) =>
+    apiSend<InvestmentResponse>(
+      "PUT",
+      `/finances/investments/${id}/operations/${movementId}/unit-value`,
+      { unitValue },
+    ),
+  registerFundValuation: (id: string, body: FundValuationRequest) =>
+    apiSend<InvestmentResponse>("POST", `/finances/investments/${id}/valuations`, body),
 
   transfer: (id: string) => apiGet<TransferResponse>(`/finances/transfers/${id}`),
   createTransfer: (body: TransferRequest) =>

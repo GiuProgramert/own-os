@@ -89,7 +89,7 @@ export class BudgetsRepository {
       join movement_types mt on mt.id = b.movement_type_id
       left join budget_periods p on p.budget_id = b.id and p.period_month = ${monthStart}::date
       where b.user_id = ${userId}
-      order by b.is_active desc, mt.name, b.id
+      order by b.is_active desc, lower(mt.name), b.id
     `);
 
     return rowsOf(result).map(toStatusRow);

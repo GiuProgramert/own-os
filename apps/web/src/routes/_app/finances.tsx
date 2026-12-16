@@ -27,7 +27,7 @@ const SECTIONS: AppSidebarSection[] = [
       { label: "Cuentas", icon: Landmark, href: "/finances/accounts" },
       { label: "Presupuestos", icon: ChartPie, href: "/finances/budgets" },
       { label: "Deudas", icon: ReceiptText, href: "/finances/debts" },
-      { label: "Inversiones", icon: TrendingUp, href: "#" },
+      { label: "Inversiones", icon: TrendingUp, href: "/finances/investments" },
     ],
   },
   {

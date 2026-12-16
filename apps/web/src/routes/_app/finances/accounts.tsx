@@ -1,17 +1,16 @@
-import { useEffect, useState, type SubmitEvent } from "react";
-import { createFileRoute, useRouter } from "@tanstack/react-router";
+import { useState, type SubmitEvent } from "react";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   validateAccount,
-  type AccountDeletionSummaryResponse,
   type AccountRequest,
   type AccountResponse,
   type FieldErrors,
 } from "@repo/shared";
-import { Info, Landmark, LoaderCircle, Pencil, Plus, Trash2 } from "lucide-react";
+import { Landmark, LoaderCircle, Pencil, Plus, Trash2, TrendingUp } from "lucide-react";
 import { AppPage } from "@/components/app-layout";
 import { ColorDot } from "@/components/finances/color-dot";
 import { ColorField } from "@/components/finances/color-field";
-import { ConfirmDeleteDialog } from "@/components/finances/confirm-delete-dialog";
+import { DeleteAccountDialog } from "@/components/finances/delete-account-dialog";
 import { EmptyState } from "@/components/finances/empty-state";
 import {
   ListCard,
@@ -21,11 +20,9 @@ import {
   type RowAction,
 } from "@/components/finances/list-layout";
 import { FormError, PageError, PagePending } from "@/components/finances/page-states";
-import { RecordSummary } from "@/components/finances/record-summary";
 import { SummaryCard } from "@/components/finances/summary-card";
 import { FormField } from "@/components/form-field";
 import { fieldA11y } from "@/lib/form";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -59,6 +56,7 @@ type DialogState =
 /** «Cuentas» (spec 5.3, design/pages/finances-accounts.pen): bank accounts only. */
 function Accounts() {
   const router = useRouter();
+  const navigate = useNavigate();
   const accounts = Route.useLoaderData().filter((account) => account.kind === "bank");
   const [dialog, setDialog] = useState<DialogState>(null);
   const reload = () => void router.invalidate();
@@ -73,6 +71,12 @@ function Accounts() {
   );
   const actions = (account: AccountResponse): RowAction[] => [
     { label: "Editar cuenta", icon: Pencil, onClick: () => setDialog({ kind: "edit", account }) },
+    {
+      label: "Convertir en inversión",
+      icon: TrendingUp,
+      onClick: () =>
+        void navigate({ to: "/finances/investments/new", search: { convert: account.id } }),
+    },
     {
       label: "Eliminar cuenta",
       icon: Trash2,
@@ -162,6 +166,7 @@ function Accounts() {
       />
       <DeleteAccountDialog
         account={dialog?.kind === "delete" ? dialog.account : null}
+        kind="account"
         onClose={() => setDialog(null)}
         onDeleted={reload}
       />
@@ -301,91 +306,5 @@ function AccountForm({
         </DialogClose>
       </div>
     </form>
-  );
-}
-
-/**
- * «Eliminar cuenta»: says what goes with it (fixes spec 7.9). Its movements
- * are deleted, and so is the other leg of its transfers (fixes spec 7.8).
- */
-function DeleteAccountDialog({
-  account,
-  onClose,
-  onDeleted,
-}: {
-  account: AccountResponse | null;
-  onClose: () => void;
-  onDeleted: () => void;
-}) {
-  const [summary, setSummary] = useState<{
-    id: string;
-    data?: AccountDeletionSummaryResponse;
-    error?: string;
-  } | null>(null);
-
-  useEffect(() => {
-    if (!account) return;
-
-    let cancelled = false;
-    financesApi.accountDeletionSummary(account.id).then(
-      (data) => !cancelled && setSummary({ id: account.id, data }),
-      (error: unknown) => !cancelled && setSummary({ id: account.id, error: errorText(error) }),
-    );
-
-    return () => {
-      cancelled = true;
-    };
-  }, [account]);
-
-  const current = summary?.id === account?.id ? summary : null;
-  const counts = current?.data;
-
-  return (
-    <ConfirmDeleteDialog
-      open={account !== null}
-      onOpenChange={(open) => !open && onClose()}
-      title="Eliminar cuenta"
-      description={`¿Estás seguro de que deseas eliminar la cuenta "${account?.name ?? ""}"?`}
-      confirmLabel="Eliminar cuenta"
-      onConfirm={async () => {
-        if (!account) return;
-
-        await financesApi.deleteAccount(account.id);
-        onDeleted();
-      }}
-    >
-      {account && counts ? (
-        <>
-          <RecordSummary
-            lines={[
-              ["Saldo actual", formatGs(account.currentBalance)],
-              ["Movimientos", counts.movementCount],
-              ["Transferencias con otras cuentas", counts.transferCount],
-            ]}
-          />
-          {counts.movementCount > 0 && (
-            <Alert>
-              <Info />
-              <AlertTitle>
-                {counts.movementCount === 1
-                  ? "Se elimina también su movimiento"
-                  : `Se eliminan también sus ${counts.movementCount} movimientos`}
-              </AlertTitle>
-              <AlertDescription>
-                El saldo deja de contar en el patrimonio y no se puede deshacer.
-                {counts.transferCount > 0 &&
-                  (counts.transferCount === 1
-                    ? " La transferencia también se elimina de la otra cuenta."
-                    : ` Las ${counts.transferCount} transferencias también se eliminan de la otra cuenta.`)}
-              </AlertDescription>
-            </Alert>
-          )}
-        </>
-      ) : current?.error ? (
-        <FormError title="No se pudo cargar la cuenta" message={current.error} />
-      ) : (
-        <PagePending />
-      )}
-    </ConfirmDeleteDialog>
   );
 }
