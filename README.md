@@ -72,6 +72,8 @@ cd apps/web
 pnpm dlx shadcn@latest add dialog
 ```
 
+shadcn writes them in its own style (no semicolons): run `pnpm format` afterwards.
+
 Import them with the `@` alias, which points to `apps/web/src`:
 
 ```tsx
@@ -90,12 +92,12 @@ The `design-page` Claude skill creates and edits these designs through the Penci
 
 The API uses [Drizzle ORM](https://orm.drizzle.team) with PostgreSQL, through [`@nestjs/drizzle`](https://docs.nestjs.com/data/drizzle) and the `pg` driver. `drizzle-orm` and `drizzle-kit` are v1 release candidates, the version the Nest docs use: keep both on the same version.
 
-| File in `apps/api`  | Purpose                                                      |
-| ------------------- | ------------------------------------------------------------ |
-| `src/db/schema.ts`  | The tables and their row types                               |
-| `src/app.module.ts` | Registers the connection with `DrizzleModule.forRoot()`      |
-| `drizzle.config.ts` | drizzle-kit configuration (migrations, studio)               |
-| `drizzle/`          | Generated SQL migrations: commit them                        |
+| File in `apps/api`  | Purpose                                                 |
+| ------------------- | ------------------------------------------------------- |
+| `src/db/schema.ts`  | The tables and their row types                          |
+| `src/app.module.ts` | Registers the connection with `DrizzleModule.forRoot()` |
+| `drizzle.config.ts` | drizzle-kit configuration (migrations, studio)          |
+| `drizzle/`          | Generated SQL migrations: commit them                   |
 
 Create the PostgreSQL database yourself and set `DATABASE_URL` in `.env`. After every change to `schema.ts`, run `pnpm db:generate` to write the SQL migration, then `pnpm db:migrate` to apply it. The API doesn't apply migrations when it starts.
 
@@ -112,11 +114,11 @@ export class PostsRepository {
 
 Users log in with email and password on `/login`. There is no sign-up or password reset yet: create users with `pnpm user:create <email>`, which asks for the password (or reads it from stdin).
 
-| Route (under `/api`) | |
-| -------------------- | --- |
+| Route (under `/api`) |                                                               |
+| -------------------- | ------------------------------------------------------------- |
 | `POST /auth/login`   | Checks the credentials, creates a session and sets its cookie |
-| `POST /auth/logout`  | Deletes the session and the cookie |
-| `GET /auth/me`       | The logged-in user, or 401 |
+| `POST /auth/logout`  | Deletes the session and the cookie                            |
+| `GET /auth/me`       | The logged-in user, or 401                                    |
 
 - Sessions last 30 days and are rows in the `sessions` table: deleting one logs that browser out. The browser holds a random token in an `httpOnly`, `SameSite=Lax` cookie, and the table stores only its hash.
 - In production the cookie is also `Secure`: serve the app over HTTPS. Over plain HTTP, login only works on `localhost`, and not in every browser.
@@ -132,19 +134,23 @@ findMine(@CurrentUser() user: CurrentUserResponse) { ... }
 
 ## Scripts (root)
 
-| Command          | Description                          |
-| ---------------- | ------------------------------------ |
-| `pnpm dev`       | Start shared + API + web in watch mode |
-| `pnpm build`     | Build shared, then both apps (`*/*/dist`) |
-| `pnpm start`     | Run the build in production mode: the API serves the web app and `/api` on http://localhost:3000 |
-| `pnpm typecheck` | Type-check shared and both apps      |
-| `pnpm lint`      | Lint the whole repo with ESLint (`eslint.config.js`) |
-| `pnpm db:generate` | Write a SQL migration from the changes in the schema |
-| `pnpm db:migrate` | Apply the pending migrations to the database |
-| `pnpm user:create <email>` | Create a user, who can then log in |
-| `pnpm db:studio` | Browse the database with Drizzle Studio |
+| Command                    | Description                                                                                      |
+| -------------------------- | ------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                 | Start shared + API + web in watch mode                                                           |
+| `pnpm build`               | Build shared, then both apps (`*/*/dist`)                                                        |
+| `pnpm start`               | Run the build in production mode: the API serves the web app and `/api` on http://localhost:3000 |
+| `pnpm typecheck`           | Type-check shared and both apps                                                                  |
+| `pnpm lint`                | Lint the whole repo with ESLint (`eslint.config.js`)                                             |
+| `pnpm format`              | Format the whole repo with Prettier (`.prettierrc.json`)                                         |
+| `pnpm format:check`        | Check the formatting without changing files                                                      |
+| `pnpm db:generate`         | Write a SQL migration from the changes in the schema                                             |
+| `pnpm db:migrate`          | Apply the pending migrations to the database                                                     |
+| `pnpm user:create <email>` | Create a user, who can then log in                                                               |
+| `pnpm db:studio`           | Browse the database with Drizzle Studio                                                          |
 
 Linting is configured once at the root, in `eslint.config.js`: typescript-eslint's type-aware recommended rules for all TypeScript (each file checked with the tsconfig that includes it), plus React Hooks and React Refresh rules in `apps/web/src`. Lint one folder with `pnpm lint apps/api`.
+
+Formatting is [Prettier](https://prettier.io), also once at the root: double quotes, 100 columns, otherwise Prettier's defaults (`.prettierrc.json`). It formats every file it supports except those in `.gitignore` and `.prettierignore` (the lockfile, `routeTree.gen.ts` and the generated migrations). Format one path with `pnpm format apps/web/src`; enable format-on-save in your editor to keep files formatted as you work.
 
 Run a script in one app only: `pnpm --filter api <script>` / `pnpm --filter web <script>`.
 Add a dependency: `pnpm --filter api add <pkg>`.
@@ -161,11 +167,11 @@ Apply the migrations with `pnpm db:migrate` before starting a new version. It ne
 
 Copy `.env.example` to `.env` at the repo root (git-ignored). Both apps read it: the API in `apps/api/src/load-env.ts`, Vite in `apps/web/vite.config.ts`. Variables already set in the shell take priority over the file.
 
-| Variable   | App | Default                 |
-| ---------- | --- | ----------------------- |
-| `PORT`     | api | `3000`                  |
-| `NODE_ENV` | api | unset; `production` (set by `pnpm start`) makes the API serve the web build |
-| `DATABASE_URL` | api | none: PostgreSQL connection URL, required to use the database |
-| `API_URL`  | web | `http://localhost:3000` (Vite proxy target, dev and preview) |
+| Variable       | App | Default                                                                     |
+| -------------- | --- | --------------------------------------------------------------------------- |
+| `PORT`         | api | `3000`                                                                      |
+| `NODE_ENV`     | api | unset; `production` (set by `pnpm start`) makes the API serve the web build |
+| `DATABASE_URL` | api | none: PostgreSQL connection URL, required to use the database               |
+| `API_URL`      | web | `http://localhost:3000` (Vite proxy target, dev and preview)                |
 
 The web client only sees variables prefixed with `VITE_` (`import.meta.env.VITE_*`), also read from the root `.env`.

@@ -1,7 +1,7 @@
-import { useState } from 'react';
-import { getRouteApi, Link, useNavigate } from '@tanstack/react-router';
-import { ChevronsUpDown } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { useState } from "react";
+import { getRouteApi, Link, useNavigate } from "@tanstack/react-router";
+import { ChevronsUpDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -10,11 +10,11 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { logout } from '@/lib/auth';
+} from "@/components/ui/dropdown-menu";
+import { logout } from "@/lib/auth";
 
 // These menus only work in the pages of _app/, which have a logged-in user.
-const appRoute = getRouteApi('/_app');
+const appRoute = getRouteApi("/_app");
 
 /** Round button with the user's initial, for the top bar (design/pages/home.pen). */
 export function UserMenu() {
@@ -23,10 +23,10 @@ export function UserMenu() {
 
   return (
     <div className="flex items-center gap-2">
-      {status === 'error' && <LogoutError />}
+      {status === "error" && <LogoutError />}
       <DropdownMenu>
         <DropdownMenuTrigger
-          disabled={status === 'pending'}
+          disabled={status === "pending"}
           render={
             <Button
               variant="ghost"
@@ -57,10 +57,10 @@ export function SidebarUserMenu() {
 
   return (
     <div className="flex flex-col gap-2">
-      {status === 'error' && <LogoutError />}
+      {status === "error" && <LogoutError />}
       <DropdownMenu>
         <DropdownMenuTrigger
-          disabled={status === 'pending'}
+          disabled={status === "pending"}
           className="flex w-full items-center justify-between gap-2 rounded-lg p-2 text-sm font-medium outline-none hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring disabled:opacity-50 aria-expanded:bg-sidebar-accent"
         >
           <span className="truncate">{user.email}</span>
@@ -76,15 +76,15 @@ export function SidebarUserMenu() {
 
 function useLogout() {
   const navigate = useNavigate();
-  const [status, setStatus] = useState<'idle' | 'pending' | 'error'>('idle');
+  const [status, setStatus] = useState<"idle" | "pending" | "error">("idle");
 
   async function handleLogout() {
-    setStatus('pending');
+    setStatus("pending");
     try {
       await logout();
-      await navigate({ to: '/login' });
+      await navigate({ to: "/login" });
     } catch {
-      setStatus('error');
+      setStatus("error");
     }
   }
 

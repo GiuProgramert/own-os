@@ -51,21 +51,22 @@ Work out from the request and the code: the route, who uses the page and its mai
 
 Everything from the kit has the `kit:` prefix, including the IDs inside its components:
 
-| | Syntax |
-| --- | --- |
-| List the components | `Print(Get(n => n.reusable ? [n.name, n.id] : undefined).filter(Boolean))` |
-| Read one, with its child IDs and slots | `Print(Get("kit:<id>"))` |
-| Use one | `btn = Insert(parent, {type: "ref", ref: "kit:<id>", name: "Save"})` |
-| Change its text, hide its icon | `Update(btn + "/kit:<childId>", {content: "Save"})`, `{enabled: false}` |
-| Fill a slot | `Insert(card + "/kit:<slotId>", {...})` |
-| Variables | `"$kit:--primary"`, `"$kit:--radius-lg"`, `"$kit:--font-sans"` |
-| Light or dark | `theme: {"kit:Mode": "Dark"}` on the screen frame |
+|                                        | Syntax                                                                     |
+| -------------------------------------- | -------------------------------------------------------------------------- |
+| List the components                    | `Print(Get(n => n.reusable ? [n.name, n.id] : undefined).filter(Boolean))` |
+| Read one, with its child IDs and slots | `Print(Get("kit:<id>"))`                                                   |
+| Use one                                | `btn = Insert(parent, {type: "ref", ref: "kit:<id>", name: "Save"})`       |
+| Change its text, hide its icon         | `Update(btn + "/kit:<childId>", {content: "Save"})`, `{enabled: false}`    |
+| Fill a slot                            | `Insert(card + "/kit:<slotId>", {...})`                                    |
+| Variables                              | `"$kit:--primary"`, `"$kit:--radius-lg"`, `"$kit:--font-sans"`             |
+| Light or dark                          | `theme: {"kit:Mode": "Dark"}` on the screen frame                          |
 
 ### Use the components as they are
 
 Every component on a page is an instance (`type: "ref"`) of the kit, never a redrawn or detached copy. **Don't override a component's size, padding or text style. Pick another variant, or ask.** The same goes for its colors, border, radius and gaps.
 
 You can change only:
+
 - on the instance: `name`, position, `width` (and `height: "fill_container"`, such as for a sidebar), and `opacity: 0.5` for a disabled state;
 - on the parts inside it: `content` of a text, `icon` of an icon, and `enabled: false` to hide a part;
 - on a slot: its children, `height: "fit_content"` so that they fit, and the `gap` between them. Hide unused slots with `enabled: false`: empty ones show as hatching.
@@ -73,6 +74,7 @@ You can change only:
 Don't replace a part with something else: `Replace`, or an override with a `type`, is only for slots.
 
 When no component fits (a password field with a "Forgot password?" link, a focused input), don't adapt one on the page. In this order:
+
 1. Look for another variant: list all the components, not only the first that looks right.
 2. Solve it with the layout around the component, such as a link below the field.
 3. Ask the user whether to add a component or variant to the kit (see "Change the kit"), and say which one. Draw by hand only what shadcn/ui doesn't have, and say so in the handover.
@@ -90,11 +92,12 @@ When no component fits (a password field with a "Forgot password?" link, a focus
 1. Run this check with `execute`. It lists changed components and raw values. Fix every line it prints, or ask the user about it. Don't hand over a design with changes you haven't mentioned.
 
    ```js
-   const slots = new Set(Get(n => n.slot ? n.id : undefined).filter(Boolean));
+   const slots = new Set(Get((n) => (n.slot ? n.id : undefined)).filter(Boolean));
    const root = ["id", "type", "ref", "name", "x", "y", "width", "enabled", "descendants"];
    const found = [];
-   const props = (o, ok) => Object.keys(o).filter(k => !ok.includes(k) && !(k === "opacity" && [0.5, 1].includes(o[k])));
-   const check = n => {
+   const props = (o, ok) =>
+     Object.keys(o).filter((k) => !ok.includes(k) && !(k === "opacity" && [0.5, 1].includes(o[k])));
+   const check = (n) => {
      if (typeof n !== "object") return;
      if (n.type === "ref") {
        const bad = props(n, n.height === "fill_container" ? [...root, "height"] : root);
@@ -103,20 +106,25 @@ When no component fits (a password field with a "Forgot password?" link, a focus
          const slot = slots.has(part.split("/").pop());
          if (o.type && !slot) found.push([n.name, n.id, part, "replaced with a " + o.type]);
          else if (!o.type) {
-           const ok = slot ? ["children", "gap", "enabled", ...(o.height === "fit_content" ? ["height"] : [])] : ["content", "icon", "enabled"];
+           const ok = slot
+             ? ["children", "gap", "enabled", ...(o.height === "fit_content" ? ["height"] : [])]
+             : ["content", "icon", "enabled"];
            const bad = props(o, ok);
            if (bad.length) found.push([n.name, n.id, part, bad]);
          }
-         if (o.type) check(o); else (o.children || []).forEach(check);
+         if (o.type) check(o);
+         else (o.children || []).forEach(check);
        }
      } else {
-       const raw = ["fill", "stroke", "fontFamily", "cornerRadius"].filter(k => n[k] && !JSON.stringify(n[k]).includes("$kit:"));
+       const raw = ["fill", "stroke", "fontFamily", "cornerRadius"].filter(
+         (k) => n[k] && !JSON.stringify(n[k]).includes("$kit:"),
+       );
        if (raw.length) found.push([n.name, n.id, "raw value", raw]);
      }
      (n.children || []).forEach(check);
    };
-   Pages().forEach(p => check(Get(p.id)));
-   found.forEach(f => Print(f));
+   Pages().forEach((p) => check(Get(p.id)));
+   found.forEach((f) => Print(f));
    Print(found.length + " to fix");
    ```
 
@@ -127,6 +135,7 @@ When no component fits (a password field with a "Forgot password?" link, a focus
 ## 5. Hand it over
 
 Tell the user:
+
 - the file and the names of its screens, with the main choices in a sentence or two;
 - anything that departs from the kit, and why;
 - what the code doesn't have yet: shadcn/ui components missing from `apps/web/src/components/ui`, and tokens missing from `apps/web/src/index.css`, with their light and dark values;

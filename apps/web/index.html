@@ -6,12 +6,11 @@
     <title>React + NestJS</title>
     <script>
       // Follow the OS light/dark setting. Inline so it runs before the first paint.
-      const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
-      const applyTheme = () =>
-        document.documentElement.classList.toggle('dark', darkQuery.matches);
+      const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+      const applyTheme = () => document.documentElement.classList.toggle("dark", darkQuery.matches);
 
       applyTheme();
-      darkQuery.addEventListener('change', applyTheme);
+      darkQuery.addEventListener("change", applyTheme);
     </script>
   </head>
   <body>

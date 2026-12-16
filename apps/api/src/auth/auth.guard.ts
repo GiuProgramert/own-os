@@ -3,13 +3,13 @@ import {
   UnauthorizedException,
   type CanActivate,
   type ExecutionContext,
-} from '@nestjs/common';
-import { Reflector } from '@nestjs/core';
-import type { CurrentUserResponse } from '@repo/shared';
-import type { Request } from 'express';
-import { AuthService } from './auth.service';
-import { IS_PUBLIC } from './public.decorator';
-import { readSessionCookie } from './session-cookie';
+} from "@nestjs/common";
+import { Reflector } from "@nestjs/core";
+import type { CurrentUserResponse } from "@repo/shared";
+import type { Request } from "express";
+import { AuthService } from "./auth.service";
+import { IS_PUBLIC } from "./public.decorator";
+import { readSessionCookie } from "./session-cookie";
 
 export interface AuthenticatedRequest extends Request {
   user: CurrentUserResponse;

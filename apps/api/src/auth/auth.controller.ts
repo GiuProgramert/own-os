@@ -1,17 +1,17 @@
-import { Body, Controller, Get, HttpCode, Post, Req, Res } from '@nestjs/common';
-import type { CurrentUserResponse, LoginRequest } from '@repo/shared';
-import type { Request, Response } from 'express';
-import { AuthService } from './auth.service';
-import { CurrentUser } from './current-user.decorator';
-import { Public } from './public.decorator';
-import { clearSessionCookie, readSessionCookie, setSessionCookie } from './session-cookie';
+import { Body, Controller, Get, HttpCode, Post, Req, Res } from "@nestjs/common";
+import type { CurrentUserResponse, LoginRequest } from "@repo/shared";
+import type { Request, Response } from "express";
+import { AuthService } from "./auth.service";
+import { CurrentUser } from "./current-user.decorator";
+import { Public } from "./public.decorator";
+import { clearSessionCookie, readSessionCookie, setSessionCookie } from "./session-cookie";
 
-@Controller('auth')
+@Controller("auth")
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Public()
-  @Post('login')
+  @Post("login")
   @HttpCode(200)
   async login(
     @Body() body: Partial<LoginRequest> | undefined,
@@ -24,7 +24,7 @@ export class AuthController {
 
   // Public so that an expired session can still clear its cookie.
   @Public()
-  @Post('logout')
+  @Post("logout")
   @HttpCode(204)
   async logout(@Req() req: Request, @Res({ passthrough: true }) res: Response): Promise<void> {
     const token = readSessionCookie(req);
@@ -32,7 +32,7 @@ export class AuthController {
     clearSessionCookie(res);
   }
 
-  @Get('me')
+  @Get("me")
   getMe(@CurrentUser() user: CurrentUserResponse): CurrentUserResponse {
     return user;
   }

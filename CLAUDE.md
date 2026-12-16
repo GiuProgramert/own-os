@@ -3,6 +3,7 @@
 Read `README.md` first: layout, setup, commands and environment variables.
 
 ## Gotchas
+
 - The API serves every route under the global `api` prefix (`apps/api/src/main.ts`). Controllers must not repeat it.
 - The web app calls relative `/api/...` URLs: Vite proxies them in dev, and in production (`NODE_ENV=production`) the API serves the web build itself (`apps/api/src/main.ts`). There is no CORS; don't hardcode the API origin in the web app.
 - The single `.env` lives at the repo root. The API loads it in `apps/api/src/load-env.ts`, which must stay the first import of `main.ts`; Vite loads it with `envDir` in `vite.config.ts`. Document new variables in `.env.example` and the README.
@@ -17,12 +18,21 @@ Read `README.md` first: layout, setup, commands and environment variables.
 - Auth (README, "Authentication"): every API route needs a session cookie unless it has `@Public()`; `@CurrentUser()` gives the user. In the web app, pages that need login go in `apps/web/src/routes/_app/`, and only login and similar pages go outside it. Inside it, each app of the home page menu (`APP_MENU` in `apps/web/src/lib/app-menu.ts`) is a layout route that renders `AppLayout`, and its pages use `AppPage` (`apps/web/src/components/app-layout.tsx`); see the `add-feature` skill. Web API calls use `apiFetch` (`apps/web/src/lib/api.ts`).
 - Project skills are in `.claude/skills`: `add-feature` (shared types → API → web) and `db-change` (schema changes and migrations).
 - Web design: use theme tokens for colors, fonts and radius (`bg-primary`), never raw values (`bg-indigo-600`, `#4f46e5`). Tokens go in `@theme` in `apps/web/src/index.css`; if the one you need doesn't exist, add it there. Reuse the components in `apps/web/src/components` before creating a new one, and put UI used by more than one page there.
-- ESLint runs once from the root (`eslint.config.js`, dependencies in the root `package.json`), not per app. Its TypeScript rules are type-aware, so a new `.ts` file must be included by some tsconfig or linting fails.
+- ESLint and Prettier run once from the root (`eslint.config.js`, `.prettierrc.json`, dependencies in the root `package.json`), not per app. Its TypeScript rules are type-aware, so a new `.ts` file must be included by some tsconfig or linting fails.
 - New dependencies with install scripts must be allowed in `pnpm-workspace.yaml`.
 - To add an app to `pnpm dev` or `pnpm start`, add it to the `allApps` array in `scripts/dev.mjs`, listing those scripts in its `scripts` field.
 
+## Code style
+
+- Separate logical blocks with a blank line (validation, data extraction, logic, return).
+- Add a blank line before the final return.
+- Declare one variable per line. Don't destructure array literals to declare multiple variables.
+- Extract non-obvious expressions into well-named variables.
+- Prefer readability over compactness.
+
 ## Rules
-- No test runner or formatter yet. Run `pnpm lint` and `pnpm typecheck` before considering a task done.
-- Use 2-space indentation.
+
+- No test runner yet. Run `pnpm format`, `pnpm lint` and `pnpm typecheck` before considering a task done.
+- Prettier (`.prettierrc.json`) decides the formatting: double quotes, 100 columns, 2-space indentation. Don't format by hand or against it; files added by generators (such as `shadcn add`) need `pnpm format` too.
 - Ask before adding dependencies or test/lint tooling.
 - Never commit `.env` files or secrets.

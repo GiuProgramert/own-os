@@ -1,9 +1,9 @@
-import { createFileRoute, Link, Outlet } from '@tanstack/react-router';
-import { UserMenu } from '@/components/user-menu';
+import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
+import { UserMenu } from "@/components/user-menu";
 
 // Layout of the pages outside any app: the home page and About. "_home" isn't
 // part of the URL.
-export const Route = createFileRoute('/_app/_home')({
+export const Route = createFileRoute("/_app/_home")({
   component: HomeLayout,
 });
 

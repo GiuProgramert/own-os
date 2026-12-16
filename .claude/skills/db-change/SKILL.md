@@ -8,10 +8,10 @@ description: Change the PostgreSQL schema safely with Drizzle - edit the tables,
 1. **Edit `apps/api/src/db/schema.ts`.** For the first table, replace `export {}`. Export the row types next to each table, and give multi-word columns a snake_case name in the database:
 
    ```ts
-   export const posts = pgTable('posts', {
+   export const posts = pgTable("posts", {
      id: integer().primaryKey().generatedAlwaysAsIdentity(),
      title: text().notNull(),
-     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
+     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
    });
 
    export type Post = typeof posts.$inferSelect;
@@ -36,6 +36,6 @@ description: Change the PostgreSQL schema safely with Drizzle - edit the tables,
 
 4. **Ask before applying it.** Show the SQL and any risk from step 3, then run `pnpm db:migrate` only after the user agrees. It uses `DATABASE_URL` from `.env`: never print its value, and ask which database it is if that isn't clear.
 
-5. **Update the code that uses the table** (the feature's repository, and the service's response mapping), then run `pnpm typecheck` and `pnpm lint`.
+5. **Update the code that uses the table** (the feature's repository, and the service's response mapping), then run `pnpm format`, `pnpm typecheck` and `pnpm lint`.
 
 6. **Remind the user to commit** `schema.ts` and the whole new folder in `apps/api/drizzle` (`migration.sql` and `snapshot.json`) together.

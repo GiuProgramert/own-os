@@ -12,6 +12,8 @@
     "start": "node scripts/dev.mjs start",
     "typecheck": "pnpm -r typecheck",
     "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "user:create": "pnpm --filter @repo/shared build && pnpm --filter api user:create",
     "db:generate": "pnpm --filter api db:generate",
     "db:migrate": "pnpm --filter api db:migrate",
@@ -23,6 +25,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
+    "prettier": "^3.10.3",
     "typescript-eslint": "^8.75.0"
   }
 }
