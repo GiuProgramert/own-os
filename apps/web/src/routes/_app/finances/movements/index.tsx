@@ -27,6 +27,7 @@ import { ColorLabel } from "@/components/finances/color-dot";
 import { ColorSelect } from "@/components/finances/color-select";
 import { accountOptions, movementTypeFilterOptions } from "@/lib/finances/options";
 import { ConfirmDeleteDialog } from "@/components/finances/confirm-delete-dialog";
+import { DatePicker } from "@/components/finances/date-picker";
 import { EmptyState } from "@/components/finances/empty-state";
 import {
   ListCard,
@@ -41,7 +42,6 @@ import { DeleteTransferDialog, TransferDialog } from "@/components/finances/tran
 import { FormField } from "@/components/form-field";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { financesApi } from "@/lib/finances/api";
 import { formatGs, formatLocalDateTime } from "@/lib/finances/format";
@@ -333,22 +333,20 @@ function Filters({
         </div>
       </div>
       <div className="flex flex-wrap items-end gap-3">
-        <FormField id="filter-from" label="Desde" className="w-40">
-          <Input
+        <FormField id="filter-from" label="Desde" className="w-44">
+          <DatePicker
             id="filter-from"
-            type="date"
+            clearable
             value={search.from ?? ""}
-            max={search.to}
-            onChange={(event) => onChange({ from: event.target.value || undefined })}
+            onChange={(day) => onChange({ from: day || undefined })}
           />
         </FormField>
-        <FormField id="filter-to" label="Hasta" className="w-40">
-          <Input
+        <FormField id="filter-to" label="Hasta" className="w-44">
+          <DatePicker
             id="filter-to"
-            type="date"
+            clearable
             value={search.to ?? ""}
-            min={search.from}
-            onChange={(event) => onChange({ to: event.target.value || undefined })}
+            onChange={(day) => onChange({ to: day || undefined })}
           />
         </FormField>
         <Button

@@ -9,6 +9,7 @@ import {
 } from "@repo/shared";
 import { LoaderCircle } from "lucide-react";
 import { AmountInput } from "@/components/finances/amount-input";
+import { DateTimePicker } from "@/components/finances/date-picker";
 import { ColorSelect } from "@/components/finances/color-select";
 import { accountOptions } from "@/lib/finances/options";
 import { ConfirmDeleteDialog } from "@/components/finances/confirm-delete-dialog";
@@ -181,12 +182,12 @@ function TransferForm({
           onChange={(amount) => set("amount", amount)}
         />
         <FormField id="transfer-date" label="Fecha" error={errors.date}>
-          <Input
+          <DateTimePicker
             {...fieldA11y("transfer-date", errors.date)}
-            type="datetime-local"
+            invalid={!!errors.date}
             value={form.date}
             disabled={saving}
-            onChange={(event) => set("date", event.target.value)}
+            onChange={(date) => set("date", date)}
           />
         </FormField>
       </div>

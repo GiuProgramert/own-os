@@ -11,6 +11,7 @@ import {
 } from "@repo/shared";
 import { CircleCheck, Info, LoaderCircle } from "lucide-react";
 import { AmountInput } from "@/components/finances/amount-input";
+import { DateTimePicker } from "@/components/finances/date-picker";
 import { ColorSelect } from "@/components/finances/color-select";
 import { accountOptions } from "@/lib/finances/options";
 import { MovementTypeCombobox } from "@/components/finances/movement-type-combobox";
@@ -139,12 +140,12 @@ export function MovementForm({
 
             <div className="grid gap-5 sm:grid-cols-2">
               <FormField id="movement-date" label="Fecha" error={errors.date}>
-                <Input
+                <DateTimePicker
                   {...fieldA11y("movement-date", errors.date)}
-                  type="datetime-local"
+                  invalid={!!errors.date}
                   value={form.date}
                   disabled={saving}
-                  onChange={(event) => set("date", event.target.value)}
+                  onChange={(date) => set("date", date)}
                 />
               </FormField>
               <div className="flex flex-col gap-1.5">
