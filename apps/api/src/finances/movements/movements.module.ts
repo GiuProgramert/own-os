@@ -12,5 +12,6 @@ import { TransfersService } from "./transfers.service";
   imports: [AccountsModule, MovementTypesModule],
   controllers: [MovementsController, TransfersController],
   providers: [MovementsService, MovementsRepository, TransfersService, TransfersRepository],
+  exports: [MovementsService],
 })
 export class MovementsModule {}

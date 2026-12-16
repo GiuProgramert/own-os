@@ -19,6 +19,11 @@ import type {
   InvestmentRequest,
   InvestmentResponse,
   UpdateInvestmentRequest,
+  DailyExpensesResponse,
+  ExpensesByTypeResponse,
+  LargestExpensesResponse,
+  MonthlyFlowResponse,
+  ReportQuery,
   AccountRequest,
   AccountResponse,
   MovementRequest,
@@ -53,14 +58,8 @@ export const financesApi = {
     apiGet<MovementTypeUsageResponse>(`/finances/movement-types/${id}/usage`),
   deleteMovementType: (id: string) => apiSend("DELETE", `/finances/movement-types/${id}`),
 
-  movements: (query: MovementsQuery) => {
-    const params = new URLSearchParams();
-    for (const [key, value] of Object.entries(query)) {
-      if (value !== undefined && value !== "") params.set(key, String(value));
-    }
-
-    return apiGet<MovementsListResponse>(`/finances/movements?${params.toString()}`);
-  },
+  movements: (query: MovementsQuery) =>
+    apiGet<MovementsListResponse>(`/finances/movements?${queryString(query)}`),
   movement: (id: string) => apiGet<MovementResponse>(`/finances/movements/${id}`),
   createMovement: (body: MovementRequest) =>
     apiSend<MovementResponse>("POST", "/finances/movements", body),
@@ -109,6 +108,15 @@ export const financesApi = {
   registerFundValuation: (id: string, body: FundValuationRequest) =>
     apiSend<InvestmentResponse>("POST", `/finances/investments/${id}/valuations`, body),
 
+  expensesByType: (query: ReportQuery) =>
+    apiGet<ExpensesByTypeResponse>(`/finances/reports/expenses-by-type?${queryString(query)}`),
+  monthlyFlow: (query: ReportQuery) =>
+    apiGet<MonthlyFlowResponse>(`/finances/reports/monthly-flow?${queryString(query)}`),
+  dailyExpenses: (query: ReportQuery) =>
+    apiGet<DailyExpensesResponse>(`/finances/reports/daily-expenses?${queryString(query)}`),
+  largestExpenses: (query: ReportQuery) =>
+    apiGet<LargestExpensesResponse>(`/finances/reports/largest-expenses?${queryString(query)}`),
+
   transfer: (id: string) => apiGet<TransferResponse>(`/finances/transfers/${id}`),
   createTransfer: (body: TransferRequest) =>
     apiSend<TransferResponse>("POST", "/finances/transfers", body),
@@ -116,6 +124,17 @@ export const financesApi = {
     apiSend<TransferResponse>("PUT", `/finances/transfers/${id}`, body),
   deleteTransfer: (id: string) => apiSend("DELETE", `/finances/transfers/${id}`),
 };
+
+/** `key=value&…` of the defined, non-empty values. */
+function queryString(query: object): string {
+  const params = new URLSearchParams();
+
+  for (const [key, value] of Object.entries(query)) {
+    if (value !== undefined && value !== "") params.set(key, String(value));
+  }
+
+  return params.toString();
+}
 
 /** The message to show for a failed call. */
 export function errorText(error: unknown): string {

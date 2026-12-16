@@ -1,6 +1,6 @@
 import { Injectable } from "@nestjs/common";
 import { InjectDrizzle } from "@nestjs/drizzle";
-import { and, desc, eq, gte, lt, sql, type SQL } from "drizzle-orm";
+import { and, desc, eq, gte, isNull, lt, sql, type SQL } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { alias } from "drizzle-orm/pg-core";
 import { accounts, debts, movements, movementTypes, type NewMovement } from "../../db/schema";
@@ -97,6 +97,18 @@ export class MovementsRepository {
       .where(conditions(filter));
 
     return row;
+  }
+
+  /**
+   * The largest debits that match the filter, without transfers, largest
+   * first (ties by date, then creation): filtered in the query itself, so
+   * there are always `limit` if they exist (fixes spec 7.15).
+   */
+  largestDebits(filter: MovementFilter, limit: number): Promise<MovementRow[]> {
+    return selectRows(this.db)
+      .where(and(conditions(filter), eq(movements.type, "debit"), isNull(movements.transferId)))
+      .orderBy(desc(movements.amount), desc(movements.date), desc(movements.createdAt))
+      .limit(limit);
   }
 
   async findByIdForUser(id: string, userId: number): Promise<MovementRow | undefined> {

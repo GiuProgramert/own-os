@@ -42,6 +42,22 @@ export class AccountsService {
     return accounts.find((account) => account.isPrimary && account.kind === "bank");
   }
 
+  /**
+   * The account filter of movements and reports (spec 6.11): absent means the
+   * primary account (or all if there is none), `all` means every account, or
+   * one of the user's accounts. Returns the account's id, or `undefined` for all.
+   */
+  async resolveFilter(userId: number, raw: unknown): Promise<string | undefined> {
+    if (raw === undefined || raw === "") return (await this.findPrimary(userId))?.id;
+    if (raw === "all") return undefined;
+
+    const owned = await this.findOwned(raw, userId);
+
+    if (!owned) throw new BadRequestException("Cuenta inválida");
+
+    return owned.id;
+  }
+
   async create(
     userId: number,
     body: Partial<AccountRequest> | undefined,

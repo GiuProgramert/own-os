@@ -3,12 +3,10 @@ import { createFileRoute, Link, useNavigate, useRouter } from "@tanstack/react-r
 import {
   isUuid,
   isValidLocalDate,
-  periodRange,
   type AccountResponse,
   type MovementResponse,
   type MovementsListResponse,
   type MovementTypeResponse,
-  type PeriodPreset,
 } from "@repo/shared";
 import {
   ArrowDownLeft,
@@ -25,7 +23,7 @@ import { AppPage } from "@/components/app-layout";
 import { ColorLabel } from "@/components/finances/color-dot";
 import { ColorSelect } from "@/components/finances/color-select";
 import { accountOptions, movementTypeFilterOptions } from "@/lib/finances/options";
-import { DatePicker } from "@/components/finances/date-picker";
+import { DateRangeFields, PeriodButtons } from "@/components/finances/period-filter";
 import { DeleteMovementDialog } from "@/components/finances/delete-movement-dialog";
 import { EmptyState } from "@/components/finances/empty-state";
 import {
@@ -82,13 +80,6 @@ export const Route = createFileRoute("/_app/finances/movements/")({
   errorComponent: PageError,
   component: Movements,
 });
-
-const PERIODS: { preset: PeriodPreset; label: string }[] = [
-  { preset: "currentMonth", label: "Mes actual" },
-  { preset: "previousMonth", label: "Mes anterior" },
-  { preset: "last3Months", label: "Últimos 3 meses" },
-  { preset: "thisYear", label: "Este año" },
-];
 
 type DialogState =
   /** `id`: `'new'` or the transfer to edit. */
@@ -288,12 +279,6 @@ function Filters({
   types: MovementTypeResponse[];
   onChange: (changes: Partial<MovementsSearch>) => void;
 }) {
-  const activePeriod = PERIODS.find(({ preset }) => {
-    const range = periodRange(preset);
-
-    return range.from === search.from && range.to === search.to;
-  })?.preset;
-
   return (
     <div className="flex flex-col gap-3">
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-[repeat(2,minmax(0,16rem))_1fr]">
@@ -315,47 +300,12 @@ function Filters({
             onChange={(value) => onChange({ type: value === "all" ? undefined : value })}
           />
         </FormField>
-        <div className="flex min-w-0 flex-col gap-1.5 sm:col-span-2 lg:col-span-1">
-          <span className="text-sm font-medium">Período</span>
-          <div
-            role="group"
-            aria-label="Período"
-            className="flex w-fit max-w-full flex-wrap gap-1 rounded-lg bg-muted p-1"
-          >
-            {PERIODS.map(({ preset, label }) => (
-              <button
-                key={preset}
-                type="button"
-                aria-pressed={activePeriod === preset}
-                className={cn(
-                  "h-8 rounded-md px-3 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
-                  activePeriod === preset && "bg-card font-medium text-foreground shadow-xs",
-                )}
-                onClick={() => onChange(periodRange(preset))}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+        <div className="sm:col-span-2 lg:col-span-1">
+          <PeriodButtons from={search.from} to={search.to} onChange={onChange} />
         </div>
       </div>
       <div className="flex flex-wrap items-end gap-3">
-        <FormField id="filter-from" label="Desde" className="w-44">
-          <DatePicker
-            id="filter-from"
-            clearable
-            value={search.from ?? ""}
-            onChange={(day) => onChange({ from: day || undefined })}
-          />
-        </FormField>
-        <FormField id="filter-to" label="Hasta" className="w-44">
-          <DatePicker
-            id="filter-to"
-            clearable
-            value={search.to ?? ""}
-            onChange={(day) => onChange({ to: day || undefined })}
-          />
-        </FormField>
+        <DateRangeFields from={search.from} to={search.to} onChange={onChange} />
         <Button
           variant="ghost"
           onClick={() =>

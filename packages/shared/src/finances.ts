@@ -492,6 +492,56 @@ export interface FundValuationRequest {
   date: string;
 }
 
+// ----- Reports (dashboard) -----
+
+/**
+ * Query of the report endpoints (`/api/finances/reports/...`): the account
+ * filter has the movements list's three states, and the period both ends
+ * included (`YYYY-MM-DD`).
+ */
+export interface ReportQuery {
+  account?: string;
+  from?: string;
+  to?: string;
+}
+
+/** `GET /api/finances/reports/expenses-by-type`: debits per type, largest first. */
+export interface ExpensesByTypeResponse {
+  /** The account filter applied: an id, or `all`. */
+  account: string;
+  items: { movementType: MovementLabel; total: number }[];
+  /** Types left out because they're excluded from the expense charts. */
+  excludedTypes: string[];
+}
+
+/** `GET /api/finances/reports/monthly-flow`: income and expense of each month with movements. */
+export interface MonthlyFlowResponse {
+  account: string;
+  /** `month` is `YYYY-MM`; months without movements are missing. */
+  months: { month: string; income: number; expense: number }[];
+}
+
+/** Longest range of the daily expenses chart. */
+export const DAILY_EXPENSES_MAX_DAYS = 92;
+
+/** `GET /api/finances/reports/daily-expenses`: one row per type, largest total first. */
+export interface DailyExpensesResponse {
+  account: string;
+  items: {
+    movementType: MovementLabel;
+    total: number;
+    /** Only the days with spending, `YYYY-MM-DD`. */
+    days: { day: string; amount: number }[];
+  }[];
+  excludedTypes: string[];
+}
+
+/** `GET /api/finances/reports/largest-expenses`: the 5 largest debits, without transfers. */
+export interface LargestExpensesResponse {
+  account: string;
+  items: MovementResponse[];
+}
+
 // ----- Validation -----
 
 /** Spanish message of each invalid field; empty when everything is valid. */

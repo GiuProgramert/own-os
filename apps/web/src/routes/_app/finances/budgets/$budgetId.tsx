@@ -163,7 +163,7 @@ function HistoryChart({ months }: { months: BudgetHistoryResponse["months"] }) {
       <CardContent>
         {enoughMonths ? (
           <ChartContainer config={chartConfig} className="h-72 w-full">
-            <BarChart data={data} accessibilityLayer>
+            <BarChart data={data} barCategoryGap="30%" barGap={4} accessibilityLayer>
               <CartesianGrid vertical={false} />
               <XAxis dataKey="label" tickLine={false} axisLine={false} />
               <YAxis
@@ -187,8 +187,8 @@ function HistoryChart({ months }: { months: BudgetHistoryResponse["months"] }) {
                 }
               />
               <ChartLegend content={<ChartLegendContent />} />
-              <Bar dataKey="amount" fill="var(--color-amount)" radius={4} maxBarSize={48} />
-              <Bar dataKey="spent" fill="var(--color-spent)" radius={4} maxBarSize={48} />
+              <Bar dataKey="amount" fill="var(--color-amount)" radius={4} />
+              <Bar dataKey="spent" fill="var(--color-spent)" radius={4} />
             </BarChart>
           </ChartContainer>
         ) : (

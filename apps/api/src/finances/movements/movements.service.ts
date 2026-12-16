@@ -11,6 +11,7 @@ import {
   MOVEMENTS_PAGE_SIZE,
   SYSTEM_MOVEMENT_TYPE_IDS,
   validateMovement,
+  type LargestExpensesResponse,
   type MovementNature,
   type MovementRequest,
   type MovementResponse,
@@ -27,6 +28,9 @@ import {
   type MovementFilter,
   type MovementRow,
 } from "./movements.repository";
+
+/** How many movements «Mayores gastos» shows. */
+const LARGEST_EXPENSES = 5;
 
 /** Raw query string values: anything can arrive. */
 type RawQuery = { [K in keyof MovementsQuery]?: unknown };
@@ -69,6 +73,23 @@ export class MovementsService {
           : { count: 0, amount: 0 },
       },
     };
+  }
+
+  /** The 5 largest debits of the account and period, without transfers («Mayores gastos»). */
+  async largestExpenses(
+    userId: number,
+    query: { account?: unknown; from: string; to: string },
+  ): Promise<LargestExpensesResponse> {
+    const accountId = await this.accountsService.resolveFilter(userId, query.account);
+    const filter: MovementFilter = {
+      userId,
+      accountId,
+      from: query.from,
+      toExclusive: addDays(query.to, 1),
+    };
+    const rows = await this.movementsRepository.largestDebits(filter, LARGEST_EXPENSES);
+
+    return { account: accountId ?? "all", items: rows.map(toResponse) };
   }
 
   async findOne(id: string, userId: number): Promise<MovementResponse> {
@@ -114,17 +135,10 @@ export class MovementsService {
    * account (or all if there is none), `all`, or one account.
    */
   private async parseQuery(userId: number, query: RawQuery) {
-    let accountId: string | undefined;
-    if (query.account === undefined || query.account === "") {
-      accountId = (await this.accountsService.findPrimary(userId))?.id;
-    } else if (query.account !== "all") {
-      const owned = await this.accountsService.findOwned(query.account, userId);
-      if (!owned) throw new BadRequestException("Cuenta inválida");
-
-      accountId = owned.id;
-    }
+    const accountId = await this.accountsService.resolveFilter(userId, query.account);
 
     const movementTypeId = query.type === undefined || query.type === "" ? undefined : query.type;
+
     if (movementTypeId !== undefined && !isUuid(movementTypeId)) {
       throw new BadRequestException("Tipo de movimiento inválido");
     }

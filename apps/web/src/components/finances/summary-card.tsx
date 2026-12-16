@@ -20,7 +20,8 @@ export function SummaryCard({
   help,
   size = "default",
 }: SummaryCardProps) {
-  const valueSize = size === "sm" ? "text-2xl" : "text-2xl md:text-3xl";
+  // Compact cards wrap long amounts instead of cutting them.
+  const valueSize = size === "sm" ? "text-xl break-words" : "truncate text-2xl md:text-3xl";
 
   return (
     <Card className="gap-4">
@@ -28,7 +29,7 @@ export function SummaryCard({
         <CardTitle>{title}</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-1">
-        <p className={cn("truncate font-medium", valueSize, valueClassName)}>{value}</p>
+        <p className={cn("font-medium", valueSize, valueClassName)}>{value}</p>
         {help && <p className="text-xs text-muted-foreground">{help}</p>}
       </CardContent>
     </Card>
