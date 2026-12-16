@@ -24,6 +24,8 @@ import type {
   LargestExpensesResponse,
   MonthlyFlowResponse,
   ReportQuery,
+  AnalysisPromptResponse,
+  MovementsWeekResponse,
   AccountRequest,
   AccountResponse,
   MovementRequest,
@@ -60,6 +62,12 @@ export const financesApi = {
 
   movements: (query: MovementsQuery) =>
     apiGet<MovementsListResponse>(`/finances/movements?${queryString(query)}`),
+  movementsWeek: (query: { account?: string; type?: string; week?: string }) =>
+    apiGet<MovementsWeekResponse>(`/finances/movements/week?${queryString(query)}`),
+  moveMovement: (id: string, date: string) =>
+    apiSend<MovementResponse>("PUT", `/finances/movements/${id}/date`, { date }),
+  analysisPrompt: (query: MovementsQuery) =>
+    apiGet<AnalysisPromptResponse>(`/finances/movements/analysis-prompt?${queryString(query)}`),
   movement: (id: string) => apiGet<MovementResponse>(`/finances/movements/${id}`),
   createMovement: (body: MovementRequest) =>
     apiSend<MovementResponse>("POST", "/finances/movements", body),

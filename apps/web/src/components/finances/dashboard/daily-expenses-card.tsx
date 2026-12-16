@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from "react";
+import { useState } from "react";
 import { addDays, paraguayToday, type DailyExpensesResponse } from "@repo/shared";
 import { Bar, BarChart, CartesianGrid, LabelList, XAxis, YAxis } from "recharts";
 import { ColorDot } from "@/components/finances/color-dot";
@@ -19,22 +19,8 @@ import {
 } from "@/lib/finances/dashboard";
 import { formatAxisAmount, formatDay, formatGs } from "@/lib/finances/format";
 import { useAsync } from "@/lib/finances/use-async";
+import { useIsNarrow } from "@/lib/use-is-narrow";
 import { cn } from "@/lib/utils";
-
-const NARROW_QUERY = "(max-width: 767px)";
-
-function useIsNarrow(): boolean {
-  return useSyncExternalStore(
-    (onChange) => {
-      const media = window.matchMedia(NARROW_QUERY);
-
-      media.addEventListener("change", onChange);
-
-      return () => media.removeEventListener("change", onChange);
-    },
-    () => window.matchMedia(NARROW_QUERY).matches,
-  );
-}
 
 interface Series {
   key: string;

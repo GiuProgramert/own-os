@@ -131,3 +131,14 @@ export function fullMonthsBetween(start: string, end: string): number {
 
   return endsEarlierInMonth ? months - 1 : months;
 }
+
+/** Monday of the week of `day` (`YYYY-MM-DD`). */
+export function startOfWeek(day: string): string {
+  const year = Number(day.slice(0, 4));
+  const month = Number(day.slice(5, 7));
+  const dayOfMonth = Number(day.slice(8, 10));
+  const weekday = new Date(Date.UTC(year, month - 1, dayOfMonth)).getUTCDay();
+  const daysSinceMonday = (weekday + 6) % 7;
+
+  return addDays(day, -daysSinceMonday);
+}

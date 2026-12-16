@@ -167,6 +167,37 @@ export interface MovementsListResponse {
   totals: MovementsTotals;
 }
 
+/** Most movements the calendar week and the AI prompt include (spec 5.6, 5.7). */
+export const MOVEMENTS_BATCH_LIMIT = 1000;
+
+/** `GET /api/finances/movements/week`: a week of movements, oldest first. */
+export interface MovementsWeekResponse {
+  account: string;
+  /** Monday of the week, `YYYY-MM-DD`. */
+  week: string;
+  items: MovementResponse[];
+  /** More than 1000 movements: only the first 1000 are included. */
+  truncated: boolean;
+  totals: MovementsTotals;
+}
+
+/** Body of `PUT /api/finances/movements/:id/date`: moves a movement (and its transfer). */
+export interface MoveMovementRequest {
+  /** `YYYY-MM-DDTHH:mm`. */
+  date: string;
+}
+
+/** `GET /api/finances/movements/analysis-prompt` (spec 5.7). */
+export interface AnalysisPromptResponse {
+  /** The period the text covers, both days included. */
+  from: string;
+  to: string;
+  /** Movements in the period; 0 means there is nothing to analyze. */
+  count: number;
+  truncated: boolean;
+  text: string;
+}
+
 // ----- Transfers -----
 
 /** Body of `POST /api/finances/transfers` and `PUT /api/finances/transfers/:id`. */

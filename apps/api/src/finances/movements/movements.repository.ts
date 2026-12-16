@@ -99,6 +99,24 @@ export class MovementsRepository {
     return row;
   }
 
+  /** Movements oldest first, ties by creation (spec 6.4): the calendar and the AI prompt. */
+  listAscending(filter: MovementFilter, limit: number): Promise<MovementRow[]> {
+    return selectRows(this.db)
+      .where(conditions(filter))
+      .orderBy(movements.date, movements.createdAt, movements.id)
+      .limit(limit);
+  }
+
+  /** Changes only the date of a movement, or of both legs of its transfer (spec 6.17). */
+  async moveDate(target: { id: string } | { transferId: string }, date: string): Promise<void> {
+    const where =
+      "transferId" in target
+        ? eq(movements.transferId, target.transferId)
+        : eq(movements.id, target.id);
+
+    await this.db.update(movements).set({ date }).where(where);
+  }
+
   /**
    * The largest debits that match the filter, without transfers, largest
    * first (ties by date, then creation): filtered in the query itself, so

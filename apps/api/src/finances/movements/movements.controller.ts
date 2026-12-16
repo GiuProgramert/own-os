@@ -11,7 +11,10 @@ import {
   Query,
 } from "@nestjs/common";
 import type {
+  AnalysisPromptResponse,
   CurrentUserResponse,
+  MoveMovementRequest,
+  MovementsWeekResponse,
   MovementRequest,
   MovementResponse,
   MovementsListResponse,
@@ -30,6 +33,24 @@ export class MovementsController {
     @Query() query: { [K in keyof MovementsQuery]?: unknown },
   ): Promise<MovementsListResponse> {
     return this.movementsService.list(user.id, query);
+  }
+
+  /** `?week=YYYY-MM-DD` (any day of it; the current week by default), plus `account` and `type`. */
+  @Get("week")
+  week(
+    @CurrentUser() user: CurrentUserResponse,
+    @Query() query: { [K in keyof MovementsQuery | "week"]?: unknown },
+  ): Promise<MovementsWeekResponse> {
+    return this.movementsService.week(user.id, query);
+  }
+
+  /** `?account=&type=&from=&to=`: the «Analizar con IA» text. */
+  @Get("analysis-prompt")
+  analysisPrompt(
+    @CurrentUser() user: CurrentUserResponse,
+    @Query() query: { [K in keyof MovementsQuery]?: unknown },
+  ): Promise<AnalysisPromptResponse> {
+    return this.movementsService.analysisPrompt(user.id, query);
   }
 
   @Get(":id")
@@ -55,6 +76,16 @@ export class MovementsController {
     @Body() body: Partial<MovementRequest> | undefined,
   ): Promise<MovementResponse> {
     return this.movementsService.update(id, user.id, body);
+  }
+
+  /** Changes only the date; a transfer leg moves its whole transfer. */
+  @Put(":id/date")
+  moveDate(
+    @CurrentUser() user: CurrentUserResponse,
+    @Param("id", ParseUUIDPipe) id: string,
+    @Body() body: Partial<MoveMovementRequest> | undefined,
+  ): Promise<MovementResponse> {
+    return this.movementsService.moveDate(id, user.id, body);
   }
 
   @Delete(":id")

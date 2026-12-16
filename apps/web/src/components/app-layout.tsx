@@ -60,11 +60,13 @@ interface AppPageProps {
   actions?: ReactNode;
   /** Back link before the title, such as a `BackLink`. */
   back?: ReactNode;
+  /** Next to the title, such as a view switch. */
+  titleAddon?: ReactNode;
   children: ReactNode;
 }
 
 /** A page of an app: its title and content, inside `AppLayout`. */
-export function AppPage({ title, description, actions, back, children }: AppPageProps) {
+export function AppPage({ title, description, actions, back, titleAddon, children }: AppPageProps) {
   return (
     <>
       <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -72,6 +74,7 @@ export function AppPage({ title, description, actions, back, children }: AppPage
           <div className="flex items-center gap-2">
             {back}
             <h1 className="text-2xl/9 font-medium">{title}</h1>
+            {titleAddon}
           </div>
           {description && <p className="text-sm text-muted-foreground">{description}</p>}
         </div>

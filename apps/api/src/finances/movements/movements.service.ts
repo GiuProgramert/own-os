@@ -8,6 +8,14 @@ import {
   addDays,
   isUuid,
   isValidLocalDate,
+  isValidLocalDateTime,
+  MOVEMENTS_BATCH_LIMIT,
+  paraguayToday,
+  startOfWeek,
+  type AnalysisPromptResponse,
+  type MoveMovementRequest,
+  type MovementsTotals,
+  type MovementsWeekResponse,
   MOVEMENTS_PAGE_SIZE,
   SYSTEM_MOVEMENT_TYPE_IDS,
   validateMovement,
@@ -19,8 +27,10 @@ import {
   type MovementsQuery,
 } from "@repo/shared";
 import { AccountsService } from "../accounts/accounts.service";
+import { DebtsService } from "../debts/debts.service";
 import { MovementTypesService } from "../movement-types/movement-types.service";
 import { firstError } from "../validation";
+import { buildAnalysisPrompt } from "./analysis-prompt";
 import { fromDbDate, toDbDate } from "./movement-dates";
 import {
   MovementsRepository,
@@ -41,6 +51,7 @@ export class MovementsService {
     private readonly movementsRepository: MovementsRepository,
     private readonly accountsService: AccountsService,
     private readonly movementTypesService: MovementTypesService,
+    private readonly debtsService: DebtsService,
   ) {}
 
   async list(userId: number, query: RawQuery): Promise<MovementsListResponse> {
@@ -60,19 +71,95 @@ export class MovementsService {
       items: rows.map(toResponse),
       page,
       pageCount,
-      totals: {
-        income: totals.income,
-        expense: totals.expense,
-        count: totals.count,
-        // Without an account, both legs of each transfer are listed: no direction.
-        transfersIn: filter.accountId
-          ? { count: totals.transfersInCount, amount: totals.transfersInAmount }
-          : { count: 0, amount: 0 },
-        transfersOut: filter.accountId
-          ? { count: totals.transfersOutCount, amount: totals.transfersOutAmount }
-          : { count: 0, amount: 0 },
-      },
+      totals: toTotals(filter, totals),
     };
+  }
+
+  /** A week (Monday to Sunday) of movements, oldest first, for the calendar (spec 5.6). */
+  async week(userId: number, query: RawQuery & { week?: unknown }): Promise<MovementsWeekResponse> {
+    // An invalid week leads to the current one.
+    const requested = isValidLocalDate(query.week) ? query.week : paraguayToday();
+    const week = startOfWeek(requested);
+    const { filter, account } = await this.parseQuery(userId, {
+      account: query.account,
+      type: query.type,
+      from: week,
+      to: addDays(week, 6),
+    });
+    const [rows, totals] = await Promise.all([
+      this.movementsRepository.listAscending(filter, MOVEMENTS_BATCH_LIMIT + 1),
+      this.movementsRepository.totals(filter),
+    ]);
+    const truncated = rows.length > MOVEMENTS_BATCH_LIMIT;
+
+    return {
+      account,
+      week,
+      items: rows.slice(0, MOVEMENTS_BATCH_LIMIT).map(toResponse),
+      truncated,
+      totals: toTotals(filter, totals),
+    };
+  }
+
+  /**
+   * Moves a movement to another date and time, changing nothing else; a
+   * transfer moves as a whole (spec 6.17).
+   */
+  async moveDate(
+    id: string,
+    userId: number,
+    body: Partial<MoveMovementRequest> | undefined,
+  ): Promise<MovementResponse> {
+    const date = body?.date;
+
+    if (!isValidLocalDateTime(date)) throw new BadRequestException("La fecha no es válida");
+
+    const row = await this.findRow(id, userId);
+    const target = row.transferId ? { transferId: row.transferId } : { id };
+
+    await this.movementsRepository.moveDate(target, toDbDate(date));
+
+    return this.findOne(id, userId);
+  }
+
+  /** The «Analizar con IA» text for the filters and a period (spec 5.7). */
+  async analysisPrompt(userId: number, query: RawQuery): Promise<AnalysisPromptResponse> {
+    if (!isValidLocalDate(query.from) || !isValidLocalDate(query.to)) {
+      throw new BadRequestException("Filtros inválidos");
+    }
+
+    const { filter, account } = await this.parseQuery(userId, query);
+    const [rows, totals] = await Promise.all([
+      this.movementsRepository.listAscending(filter, MOVEMENTS_BATCH_LIMIT),
+      this.movementsRepository.totals(filter),
+    ]);
+    const movements = rows.map(toResponse);
+    const accountName =
+      account === "all"
+        ? null
+        : ((await this.accountsService.findOwned(account, userId))?.name ?? null);
+    const typeName = filter.movementTypeId
+      ? ((await this.movementTypesService.findOne(filter.movementTypeId))?.name ?? null)
+      : null;
+    const debtIds = new Set(movements.map((movement) => movement.debt?.id).filter(Boolean));
+    const debts =
+      debtIds.size > 0
+        ? (await this.debtsService.findAll(userId)).filter((debt) => debtIds.has(debt.id))
+        : [];
+    const truncated = totals.count > movements.length;
+    const text = buildAnalysisPrompt({
+      from: query.from,
+      to: query.to,
+      accountName,
+      typeName,
+      movements,
+      count: totals.count,
+      truncated,
+      totals: toTotals(filter, totals),
+      debts,
+    });
+
+    return { from: query.from, to: query.to, count: totals.count, truncated, text };
   }
 
   /** The 5 largest debits of the account and period, without transfers («Mayores gastos»). */
@@ -188,6 +275,26 @@ export class MovementsService {
       movementTypeId: valid.movementTypeId,
     };
   }
+}
+
+function toTotals(
+  filter: MovementFilter,
+  totals: Awaited<ReturnType<MovementsRepository["totals"]>>,
+): MovementsTotals {
+  // Without an account, both legs of each transfer are listed: no direction.
+  const noTransfers = { count: 0, amount: 0 };
+
+  return {
+    income: totals.income,
+    expense: totals.expense,
+    count: totals.count,
+    transfersIn: filter.accountId
+      ? { count: totals.transfersInCount, amount: totals.transfersInAmount }
+      : noTransfers,
+    transfersOut: filter.accountId
+      ? { count: totals.transfersOutCount, amount: totals.transfersOutAmount }
+      : noTransfers,
+  };
 }
 
 function assertNotTransfer(row: MovementRow) {

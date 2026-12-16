@@ -4,7 +4,12 @@ import {
   isUuid,
   isValidLocalDate,
   type AccountResponse,
+  addDays,
+  paraguayToday,
+  periodRange,
+  startOfMonth,
   type MovementResponse,
+  type MovementsTotals,
   type MovementsListResponse,
   type MovementTypeResponse,
 } from "@repo/shared";
@@ -16,6 +21,7 @@ import {
   ChevronRight,
   Pencil,
   Plus,
+  Sparkles,
   Trash2,
   X,
 } from "lucide-react";
@@ -35,6 +41,9 @@ import {
 import { PageError, PagePending } from "@/components/finances/page-states";
 import { SummaryCard } from "@/components/finances/summary-card";
 import { DeleteTransferDialog, TransferDialog } from "@/components/finances/transfer-dialogs";
+import { WeekCalendar } from "@/components/finances/week-calendar";
+import { MovementDetailDialog } from "@/components/finances/movement-detail-dialog";
+import { AnalysisDialog } from "@/components/finances/analysis-dialog";
 import { FormField } from "@/components/form-field";
 import { Button } from "@/components/ui/button";
 import { TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -53,6 +62,12 @@ export interface MovementsSearch {
   from?: string;
   to?: string;
   page?: number;
+  /** `calendar` for the week view (spec 5.6); the list when absent. */
+  view?: "calendar";
+  /** Any day of the calendar's week; the current week when absent. */
+  week?: string;
+  /** The calendar's day on narrow screens. */
+  day?: string;
 }
 
 export const Route = createFileRoute("/_app/finances/movements/")({
@@ -65,16 +80,32 @@ export const Route = createFileRoute("/_app/finances/movements/")({
       typeof search.page === "number" && Number.isInteger(search.page) && search.page > 1
         ? search.page
         : undefined,
+    view: search.view === "calendar" ? "calendar" : undefined,
+    week: isValidLocalDate(search.week) ? search.week : undefined,
+    day: isValidLocalDate(search.day) ? search.day : undefined,
   }),
-  loaderDeps: ({ search }) => search,
+  // The narrow-screen day doesn't change the data.
+  loaderDeps: ({ search }) => ({
+    account: search.account,
+    type: search.type,
+    from: search.from,
+    to: search.to,
+    page: search.page,
+    view: search.view,
+    week: search.week,
+  }),
   loader: async ({ deps }) => {
-    const [list, accounts, types] = await Promise.all([
-      financesApi.movements(deps),
+    const isCalendar = deps.view === "calendar";
+    const [list, week, accounts, types] = await Promise.all([
+      isCalendar ? null : financesApi.movements(deps),
+      isCalendar
+        ? financesApi.movementsWeek({ account: deps.account, type: deps.type, week: deps.week })
+        : null,
       financesApi.accounts(),
       financesApi.movementTypes(),
     ]);
 
-    return { list, accounts, types: types.types };
+    return { list, week, accounts, types: types.types };
   },
   pendingComponent: PagePending,
   errorComponent: PageError,
@@ -82,6 +113,8 @@ export const Route = createFileRoute("/_app/finances/movements/")({
 });
 
 type DialogState =
+  | { kind: "detail"; movement: MovementResponse }
+  | { kind: "analysis" }
   /** `id`: `'new'` or the transfer to edit. */
   | { kind: "transfer"; id: string }
   | { kind: "deleteTransfer"; id: string }
@@ -93,12 +126,20 @@ function Movements() {
   const router = useRouter();
   const navigate = useNavigate({ from: Route.fullPath });
   const search = Route.useSearch();
-  const { list, accounts, types } = Route.useLoaderData();
+  const { list, week, accounts, types } = Route.useLoaderData();
   const [dialog, setDialog] = useState<DialogState>(null);
   const reload = () => void router.invalidate();
+  const isCalendar = search.view === "calendar";
 
   const filtered = !!(search.account || search.type || search.from || search.to);
-  const account = list.account;
+  // The account filter actually applied is what the selector shows (spec 6.11).
+  const account = list?.account ?? week?.account ?? "all";
+  const totals = list?.totals ?? week?.totals;
+  const analysisQuery = {
+    account,
+    type: search.type,
+    ...analysisPeriod(search, week?.week),
+  };
 
   /** Changes filters, back to page 1, always with the account explicit. */
   function setFilters(changes: Partial<MovementsSearch>) {
@@ -142,11 +183,48 @@ function Movements() {
         ];
   };
 
+  /** Editing or deleting from the calendar's detail opens the movement's or the transfer's. */
+  function act(movement: MovementResponse, kind: "edit" | "delete") {
+    const action = actions(movement).find((item) =>
+      kind === "edit" ? item.icon === Pencil : item.icon === Trash2,
+    );
+
+    action?.onClick();
+  }
+
   return (
     <AppPage
       title="Movimientos"
+      titleAddon={
+        <div role="group" aria-label="Vista" className="flex gap-1 rounded-lg bg-muted p-1">
+          {(
+            [
+              [undefined, "Lista"],
+              ["calendar", "Calendario"],
+            ] as const
+          ).map(([view, label]) => (
+            <Link
+              key={label}
+              to="/finances/movements"
+              // Changing the view keeps the account (explicit) and the type.
+              search={{ account, type: search.type, view, week: search.week }}
+              aria-current={search.view === view ? "page" : undefined}
+              className={cn(
+                "rounded-md px-3 py-1 text-sm text-muted-foreground hover:text-foreground",
+                search.view === view && "bg-card font-medium text-foreground shadow-xs",
+              )}
+            >
+              {label}
+            </Link>
+          ))}
+        </div>
+      }
       actions={
         <>
+          <Button variant="outline" onClick={() => setDialog({ kind: "analysis" })}>
+            <Sparkles />
+            Analizar con IA
+          </Button>
           <Button variant="outline" onClick={() => setDialog({ kind: "transfer", id: "new" })}>
             <ArrowLeftRight />
             Transferir
@@ -171,12 +249,31 @@ function Movements() {
         account={account}
         accounts={accounts}
         types={types}
+        showPeriod={!isCalendar}
         onChange={setFilters}
       />
 
-      <Totals list={list} hasPeriod={!!(search.from || search.to)} />
+      {totals && (
+        <Totals
+          account={account}
+          totals={totals}
+          hasPeriod={!!(search.from || search.to)}
+          isWeek={isCalendar}
+        />
+      )}
 
-      {list.items.length === 0 ? (
+      {week ? (
+        <WeekCalendar
+          week={week}
+          selectedDay={search.day}
+          onSelectDay={(day) => void navigate({ search: { ...search, day }, resetScroll: false })}
+          onWeekChange={(monday) =>
+            void navigate({ search: { ...search, account, week: monday, day: undefined } })
+          }
+          onOpen={(movement) => setDialog({ kind: "detail", movement })}
+          onMoved={reload}
+        />
+      ) : !list ? null : list.items.length === 0 ? (
         <EmptyMovements filtered={filtered} defaultAccount={!search.account && account !== "all"} />
       ) : (
         <>
@@ -230,6 +327,17 @@ function Movements() {
         </>
       )}
 
+      <MovementDetailDialog
+        movement={dialog?.kind === "detail" ? dialog.movement : null}
+        onClose={() => setDialog(null)}
+        onEdit={(movement) => act(movement, "edit")}
+        onDelete={(movement) => act(movement, "delete")}
+      />
+      <AnalysisDialog
+        open={dialog?.kind === "analysis"}
+        onClose={() => setDialog(null)}
+        query={analysisQuery}
+      />
       <TransferDialog
         target={dialog?.kind === "transfer" ? dialog.id : null}
         onClose={() => setDialog(null)}
@@ -261,6 +369,22 @@ function Movements() {
   );
 }
 
+/**
+ * Period of «Analizar con IA» (spec 5.7): the calendar's week; in the list,
+ * the filter's period, or the current month without one; only «Desde» runs
+ * to today, only «Hasta» starts on day 1 of its month.
+ */
+function analysisPeriod(search: MovementsSearch, week: string | undefined) {
+  const today = paraguayToday();
+
+  if (week) return { from: week, to: addDays(week, 6) };
+  if (search.from && search.to) return { from: search.from, to: search.to };
+  if (search.from) return { from: search.from, to: today };
+  if (search.to) return { from: startOfMonth(search.to), to: search.to };
+
+  return periodRange("currentMonth", today);
+}
+
 /** The address of this page, to come back to after editing a movement. */
 function currentHref(href: string): string {
   return href.startsWith("/finances/movements") ? href : "/finances/movements";
@@ -271,12 +395,15 @@ function Filters({
   account,
   accounts,
   types,
+  showPeriod,
   onChange,
 }: {
   search: MovementsSearch;
   account: string;
   accounts: AccountResponse[];
   types: MovementTypeResponse[];
+  /** The calendar has its own period: the week. */
+  showPeriod: boolean;
   onChange: (changes: Partial<MovementsSearch>) => void;
 }) {
   return (
@@ -300,12 +427,14 @@ function Filters({
             onChange={(value) => onChange({ type: value === "all" ? undefined : value })}
           />
         </FormField>
-        <div className="sm:col-span-2 lg:col-span-1">
-          <PeriodButtons from={search.from} to={search.to} onChange={onChange} />
-        </div>
+        {showPeriod && (
+          <div className="sm:col-span-2 lg:col-span-1">
+            <PeriodButtons from={search.from} to={search.to} onChange={onChange} />
+          </div>
+        )}
       </div>
       <div className="flex flex-wrap items-end gap-3">
-        <DateRangeFields from={search.from} to={search.to} onChange={onChange} />
+        {showPeriod && <DateRangeFields from={search.from} to={search.to} onChange={onChange} />}
         <Button
           variant="ghost"
           onClick={() =>
@@ -325,10 +454,22 @@ function plural(count: number, one: string, many: string) {
 }
 
 /** «Ingresos», «Egresos» and «Balance neto» of every movement that matches the filters. */
-function Totals({ list, hasPeriod }: { list: MovementsListResponse; hasPeriod: boolean }) {
-  const { income, expense, count, transfersIn, transfersOut } = list.totals;
+function Totals({
+  account,
+  totals,
+  hasPeriod,
+  isWeek,
+}: {
+  account: string;
+  totals: MovementsTotals;
+  hasPeriod: boolean;
+  /** The calendar: totals of the visible week. */
+  isWeek: boolean;
+}) {
+  const { income, expense, count, transfersIn, transfersOut } = totals;
   const net = income - expense;
-  const byAccount = list.account !== "all";
+  const byAccount = account !== "all";
+  const scope = isWeek ? " en la semana" : hasPeriod ? " en el período" : "";
   const transfersHelp = (transfers: { count: number; amount: number }, direction: string) =>
     byAccount
       ? transfers.count > 0
@@ -339,13 +480,13 @@ function Totals({ list, hasPeriod }: { list: MovementsListResponse; hasPeriod: b
   return (
     <div className="grid gap-4 sm:grid-cols-3">
       <SummaryCard
-        title="Ingresos"
+        title={isWeek ? "Ingresos de la semana" : "Ingresos"}
         value={formatGs(income)}
         valueClassName="text-chart-3"
         help={transfersHelp(transfersIn, "recibida")}
       />
       <SummaryCard
-        title="Egresos"
+        title={isWeek ? "Egresos de la semana" : "Egresos"}
         value={formatGs(expense)}
         valueClassName="text-destructive"
         help={transfersHelp(transfersOut, "enviada")}
@@ -354,7 +495,7 @@ function Totals({ list, hasPeriod }: { list: MovementsListResponse; hasPeriod: b
         title="Balance neto"
         value={formatGs(net, { signed: true })}
         valueClassName={net >= 0 ? "text-chart-3" : "text-destructive"}
-        help={`${plural(count, "movimiento", "movimientos")}${hasPeriod ? " en el período" : ""}.`}
+        help={`${plural(count, "movimiento", "movimientos")}${scope}.`}
       />
     </div>
   );
