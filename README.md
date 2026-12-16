@@ -25,7 +25,7 @@ pnpm user:create you@example.com   # asks for a password
 pnpm dev               # runs node scripts/dev.mjs → API + web with hot reload
 ```
 
-Open http://localhost:5173 and log in. The home page calls `/api/health`, which Vite proxies to the NestJS API.
+Open http://localhost:5173 and log in. The home page is a menu of apps: edit `APP_MENU` in `apps/web/src/lib/app-menu.ts` to change its entries.
 
 `Ctrl+C` stops both apps. If either app crashes, the other one is stopped too.
 
@@ -48,7 +48,12 @@ How it's resolved:
 
 ## Routing (web)
 
-The web app uses [TanStack Router](https://tanstack.com/router) with [file-based routing](https://tanstack.com/router/latest/docs/routing/file-based-routing): each file in `apps/web/src/routes` is a route, and `__root.tsx` wraps every page. Files in `_app/` are the pages that need a logged-in user; `_app.tsx` checks it and is their layout, with the navigation. `_app` isn't part of the URL: `_app/about.tsx` is `/about`.
+The web app uses [TanStack Router](https://tanstack.com/router) with [file-based routing](https://tanstack.com/router/latest/docs/routing/file-based-routing): each file in `apps/web/src/routes` is a route, and `__root.tsx` wraps every page. Files in `_app/` are the pages that need a logged-in user; `_app.tsx` checks it. Names that start with `_` aren't part of the URL: `_app/_home/about.tsx` is `/about`.
+
+There are two layouts in `_app/`:
+
+- `_app/_home.tsx`, with a top bar, for the home page and About (`_app/_home/`).
+- `AppLayout` (`src/components/app-layout.tsx`), with a sidebar, for each app of the home page menu. The app's route file (`_app/<app>.tsx`) renders it with the app's entry in `APP_MENU` and its sidebar links; the app's pages go in `_app/<app>/` and put their content in `AppPage`. The `add-feature` skill has an example.
 
 `apps/web/src/routeTree.gen.ts` is generated from that folder by `pnpm dev` and `pnpm build`. Don't edit it, but commit it along with route changes: `pnpm typecheck` and `pnpm lint` need it and don't run Vite.
 
