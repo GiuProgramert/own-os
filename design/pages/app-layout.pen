@@ -1,5 +1,5 @@
 {
-  "version": "2.26",
+  "version": "2.28",
   "children": [
     {
       "type": "page",
@@ -15,10 +15,10 @@
           "theme": {
             "kit:Mode": "Light"
           },
-          "clip": true,
           "width": 1440,
           "height": 900,
           "fill": "$kit:--background",
+          "clip": true,
           "children": [
             {
               "id": "gtr8d",
@@ -285,11 +285,11 @@
                   "id": "tqK9N",
                   "name": "Page Title",
                   "fill": "$kit:--foreground",
-                  "content": "Dashboard",
-                  "lineHeight": 1.5,
                   "fontFamily": "$kit:--font-sans",
                   "fontSize": 24,
-                  "fontWeight": "500"
+                  "fontWeight": "500",
+                  "lineHeight": 1.5,
+                  "content": "Dashboard"
                 },
                 {
                   "type": "frame",
@@ -297,7 +297,6 @@
                   "name": "Content Area",
                   "width": "fill_container",
                   "height": "fill_container",
-                  "cornerRadius": "$kit:--radius-xl",
                   "stroke": "$kit:--input",
                   "strokeWidth": 1,
                   "strokeAlignment": "inner",
@@ -305,6 +304,7 @@
                     6,
                     6
                   ],
+                  "cornerRadius": "$kit:--radius-xl",
                   "layout": "vertical",
                   "justifyContent": "center",
                   "alignItems": "center",
@@ -314,11 +314,11 @@
                       "id": "nDl6g",
                       "name": "Content Label",
                       "fill": "$kit:--muted-foreground",
-                      "content": "Content of the app's page",
-                      "lineHeight": 1.4286,
                       "fontFamily": "$kit:--font-sans",
                       "fontSize": 14,
-                      "fontWeight": "normal"
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4286,
+                      "content": "Content of the app's page"
                     }
                   ]
                 }
@@ -335,11 +335,11 @@
           "theme": {
             "kit:Mode": "Light"
           },
-          "clip": true,
           "width": 390,
           "height": 844,
           "fill": "$kit:--background",
           "layout": "vertical",
+          "clip": true,
           "children": [
             {
               "type": "frame",
@@ -355,31 +355,18 @@
               "gap": 8,
               "padding": [
                 0,
-                16,
-                0,
-                8
+                16
               ],
               "alignItems": "center",
               "children": [
-                {
-                  "id": "q8p6u2",
-                  "type": "ref",
-                  "ref": "kit:Sx6Z0",
-                  "name": "Open Sidebar Button",
-                  "descendants": {
-                    "kit:HWNdN": {
-                      "icon": "menu"
-                    }
-                  }
-                },
                 {
                   "type": "icon",
                   "id": "kVWQ2",
                   "name": "App Icon",
                   "width": 24,
                   "height": 24,
-                  "icon": "wallet",
                   "library": "lucide",
+                  "icon": "wallet",
                   "fill": "$kit:--chart-3"
                 },
                 {
@@ -387,11 +374,11 @@
                   "id": "p2HZV9",
                   "name": "App Name",
                   "fill": "$kit:--foreground",
-                  "content": "Finances",
-                  "lineHeight": 1.5,
                   "fontFamily": "$kit:--font-sans",
                   "fontSize": 16,
-                  "fontWeight": "600"
+                  "fontWeight": "600",
+                  "lineHeight": 1.5,
+                  "content": "Finances"
                 }
               ]
             },
@@ -410,11 +397,11 @@
                   "id": "o9juNO",
                   "name": "Page Title",
                   "fill": "$kit:--foreground",
-                  "content": "Dashboard",
-                  "lineHeight": 1.5,
                   "fontFamily": "$kit:--font-sans",
                   "fontSize": 24,
-                  "fontWeight": "500"
+                  "fontWeight": "500",
+                  "lineHeight": 1.5,
+                  "content": "Dashboard"
                 },
                 {
                   "type": "frame",
@@ -422,7 +409,6 @@
                   "name": "Content Area",
                   "width": "fill_container",
                   "height": "fill_container",
-                  "cornerRadius": "$kit:--radius-xl",
                   "stroke": "$kit:--input",
                   "strokeWidth": 1,
                   "strokeAlignment": "inner",
@@ -430,6 +416,7 @@
                     6,
                     6
                   ],
+                  "cornerRadius": "$kit:--radius-xl",
                   "layout": "vertical",
                   "justifyContent": "center",
                   "alignItems": "center",
@@ -439,11 +426,205 @@
                       "id": "risPU",
                       "name": "Content Label",
                       "fill": "$kit:--muted-foreground",
-                      "content": "Content of the app's page",
-                      "lineHeight": 1.4286,
                       "fontFamily": "$kit:--font-sans",
                       "fontSize": 14,
-                      "fontWeight": "normal"
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4286,
+                      "content": "Content of the app's page"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "XXq19",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "fill": "$kit:--background",
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "gdXrS",
+                  "name": "Apps Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "O3Z5D",
+                      "name": "Apps Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "layout-grid",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "zuQHK",
+                      "name": "Apps Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "Apps"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "YsH48",
+                  "name": "Dashboard Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "CHLAO",
+                      "name": "Dashboard Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "gauge",
+                      "fill": "$kit:--foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "KeMeQ",
+                      "name": "Dashboard Label",
+                      "fill": "$kit:--foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "500",
+                      "lineHeight": 1.3333,
+                      "content": "Dashboard"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "sb2sO",
+                  "name": "Transactions Main Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "v5C0X",
+                      "name": "Transactions Button",
+                      "width": 56,
+                      "height": 44,
+                      "fill": "$kit:--primary",
+                      "cornerRadius": "$kit:--radius-xl",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "eIIZO",
+                          "name": "Transactions Icon",
+                          "width": 24,
+                          "height": 24,
+                          "library": "lucide",
+                          "icon": "arrow-left-right",
+                          "fill": "$kit:--primary-foreground"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uFppo",
+                  "name": "Accounts Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "wOCG9",
+                      "name": "Accounts Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "landmark",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "uxJqt",
+                      "name": "Accounts Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "Accounts"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "BF2rl",
+                  "name": "More Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "hmVqU",
+                      "name": "More Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "ellipsis",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "VLIo6",
+                      "name": "More Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "More"
                     }
                   ]
                 }
@@ -460,11 +641,11 @@
           "theme": {
             "kit:Mode": "Light"
           },
-          "clip": true,
           "width": 390,
           "height": 844,
           "fill": "$kit:--background",
           "layout": "vertical",
+          "clip": true,
           "children": [
             {
               "type": "frame",
@@ -480,31 +661,18 @@
               "gap": 8,
               "padding": [
                 0,
-                16,
-                0,
-                8
+                16
               ],
               "alignItems": "center",
               "children": [
-                {
-                  "id": "EXyxt",
-                  "type": "ref",
-                  "ref": "kit:Sx6Z0",
-                  "name": "Open Sidebar Button",
-                  "descendants": {
-                    "kit:HWNdN": {
-                      "icon": "menu"
-                    }
-                  }
-                },
                 {
                   "type": "icon",
                   "id": "GPZ15",
                   "name": "App Icon",
                   "width": 24,
                   "height": 24,
-                  "icon": "wallet",
                   "library": "lucide",
+                  "icon": "wallet",
                   "fill": "$kit:--chart-3"
                 },
                 {
@@ -512,11 +680,11 @@
                   "id": "Q5Iow",
                   "name": "App Name",
                   "fill": "$kit:--foreground",
-                  "content": "Finances",
-                  "lineHeight": 1.5,
                   "fontFamily": "$kit:--font-sans",
                   "fontSize": 16,
-                  "fontWeight": "600"
+                  "fontWeight": "600",
+                  "lineHeight": 1.5,
+                  "content": "Finances"
                 }
               ]
             },
@@ -535,11 +703,11 @@
                   "id": "y0ZvH",
                   "name": "Page Title",
                   "fill": "$kit:--foreground",
-                  "content": "Dashboard",
-                  "lineHeight": 1.5,
                   "fontFamily": "$kit:--font-sans",
                   "fontSize": 24,
-                  "fontWeight": "500"
+                  "fontWeight": "500",
+                  "lineHeight": 1.5,
+                  "content": "Dashboard"
                 },
                 {
                   "type": "frame",
@@ -547,7 +715,6 @@
                   "name": "Content Area",
                   "width": "fill_container",
                   "height": "fill_container",
-                  "cornerRadius": "$kit:--radius-xl",
                   "stroke": "$kit:--input",
                   "strokeWidth": 1,
                   "strokeAlignment": "inner",
@@ -555,6 +722,7 @@
                     6,
                     6
                   ],
+                  "cornerRadius": "$kit:--radius-xl",
                   "layout": "vertical",
                   "justifyContent": "center",
                   "alignItems": "center",
@@ -564,11 +732,205 @@
                       "id": "pI1iX",
                       "name": "Content Label",
                       "fill": "$kit:--muted-foreground",
-                      "content": "Content of the app's page",
-                      "lineHeight": 1.4286,
                       "fontFamily": "$kit:--font-sans",
                       "fontSize": 14,
-                      "fontWeight": "normal"
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4286,
+                      "content": "Content of the app's page"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "bq9yw",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "fill": "$kit:--background",
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "j1OkP",
+                  "name": "Apps Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "D1rja6",
+                      "name": "Apps Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "layout-grid",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ugRtu",
+                      "name": "Apps Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "Apps"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "J0DRxY",
+                  "name": "Dashboard Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "lUTBJ",
+                      "name": "Dashboard Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "gauge",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "fcy99",
+                      "name": "Dashboard Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "Dashboard"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "iJ4jY",
+                  "name": "Transactions Main Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "r5qfom",
+                      "name": "Transactions Button",
+                      "width": 56,
+                      "height": 44,
+                      "fill": "$kit:--primary",
+                      "cornerRadius": "$kit:--radius-xl",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "zswgj",
+                          "name": "Transactions Icon",
+                          "width": 24,
+                          "height": 24,
+                          "library": "lucide",
+                          "icon": "arrow-left-right",
+                          "fill": "$kit:--primary-foreground"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "WLVkR",
+                  "name": "Accounts Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "t7QFy",
+                      "name": "Accounts Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "landmark",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Sf2op",
+                      "name": "Accounts Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "Accounts"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uAiHJ",
+                  "name": "More Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "M4yZ8v",
+                      "name": "More Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "ellipsis",
+                      "fill": "$kit:--foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "xtEQR",
+                      "name": "More Label",
+                      "fill": "$kit:--foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "500",
+                      "lineHeight": 1.3333,
+                      "content": "More"
                     }
                   ]
                 }
@@ -577,23 +939,33 @@
             {
               "type": "rectangle",
               "id": "GzEWf",
-              "layoutPosition": "absolute",
               "x": 0,
               "y": 0,
               "name": "Overlay",
               "opacity": 0.5,
-              "fill": "$kit:--black",
+              "layoutPosition": "absolute",
               "width": 390,
-              "height": 844
+              "height": 844,
+              "fill": "$kit:--black"
             },
             {
               "type": "frame",
               "id": "P3eFZ",
-              "layoutPosition": "absolute",
               "x": 0,
-              "y": 0,
-              "name": "Drawer",
-              "height": 844,
+              "y": 244,
+              "name": "Bottom Sheet",
+              "layoutPosition": "absolute",
+              "width": 390,
+              "height": 600,
+              "fill": "$kit:--sidebar",
+              "cornerRadius": [
+                "$kit:--radius-xl",
+                "$kit:--radius-xl",
+                0,
+                0
+              ],
+              "layout": "vertical",
+              "clip": true,
               "children": [
                 {
                   "id": "N5dOn5",
@@ -601,6 +973,7 @@
                   "ref": "kit:PV1ln",
                   "name": "App Sidebar",
                   "height": "fill_container",
+                  "width": "fill_container",
                   "descendants": {
                     "kit:nIojH": {
                       "icon": "wallet"
@@ -858,10 +1231,10 @@
           "theme": {
             "kit:Mode": "Light"
           },
-          "clip": true,
           "width": 1440,
           "height": 900,
           "fill": "$kit:--background",
+          "clip": true,
           "children": [
             {
               "id": "MWMNG",
@@ -1115,65 +1488,11 @@
             },
             {
               "type": "frame",
-              "id": "KlvyM",
-              "name": "Main",
-              "width": "fill_container",
-              "height": "fill_container",
-              "layout": "vertical",
-              "gap": 24,
-              "padding": 24,
-              "children": [
-                {
-                  "type": "text",
-                  "id": "UP8ab",
-                  "name": "Page Title",
-                  "fill": "$kit:--foreground",
-                  "content": "Dashboard",
-                  "lineHeight": 1.5,
-                  "fontFamily": "$kit:--font-sans",
-                  "fontSize": 24,
-                  "fontWeight": "500"
-                },
-                {
-                  "type": "frame",
-                  "id": "ndMVK",
-                  "name": "Content Area",
-                  "width": "fill_container",
-                  "height": "fill_container",
-                  "cornerRadius": "$kit:--radius-xl",
-                  "stroke": "$kit:--input",
-                  "strokeWidth": 1,
-                  "strokeAlignment": "inner",
-                  "strokeDash": [
-                    6,
-                    6
-                  ],
-                  "layout": "vertical",
-                  "justifyContent": "center",
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "SfVhK",
-                      "name": "Content Label",
-                      "fill": "$kit:--muted-foreground",
-                      "content": "Content of the app's page",
-                      "lineHeight": 1.4286,
-                      "fontFamily": "$kit:--font-sans",
-                      "fontSize": 14,
-                      "fontWeight": "normal"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "type": "frame",
               "id": "nn0J7",
-              "layoutPosition": "absolute",
               "x": 8,
               "y": 780,
               "name": "User Menu",
+              "layoutPosition": "absolute",
               "layout": "vertical",
               "children": [
                 {
@@ -1218,6 +1537,60 @@
                           "enabled": false
                         }
                       }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "KlvyM",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "text",
+                  "id": "UP8ab",
+                  "name": "Page Title",
+                  "fill": "$kit:--foreground",
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 24,
+                  "fontWeight": "500",
+                  "lineHeight": 1.5,
+                  "content": "Dashboard"
+                },
+                {
+                  "type": "frame",
+                  "id": "ndMVK",
+                  "name": "Content Area",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "stroke": "$kit:--input",
+                  "strokeWidth": 1,
+                  "strokeAlignment": "inner",
+                  "strokeDash": [
+                    6,
+                    6
+                  ],
+                  "cornerRadius": "$kit:--radius-xl",
+                  "layout": "vertical",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "SfVhK",
+                      "name": "Content Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4286,
+                      "content": "Content of the app's page"
                     }
                   ]
                 }
