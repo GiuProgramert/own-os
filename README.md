@@ -133,7 +133,7 @@ Users log in with email and password on `/login`. There is no sign-up or passwor
 - Sessions last 30 days and are rows in the `sessions` table: deleting one logs that browser out. The browser holds a random token in an `httpOnly`, `SameSite=Lax` cookie, and the table stores only its hash.
 - In production the cookie is also `Secure`: serve the app over HTTPS. Over plain HTTP, login only works on `localhost`, and not in every browser.
 - Passwords are hashed with bcrypt (`apps/api/src/users/users.service.ts`).
-- Login attempts aren't rate limited yet.
+- Login attempts are rate limited (`apps/api/src/auth/login-throttle.ts`, `@nestjs/throttler`): 5 a minute per client IP and 20 an hour per email, every attempt counted. Past a limit the API answers 429 for 15 minutes (per IP) or an hour (per email). The counters live in memory, so a restart resets them. Behind a proxy, set `CLIENT_IP_HEADER` (see "Docker"): otherwise every client shares the proxy's IP.
 
 Every API route needs a session (`AuthGuard`, registered globally in `AuthModule`). Mark the exceptions with `@Public()`, and get the logged-in user with `@CurrentUser()`:
 
@@ -183,6 +183,7 @@ docker run -p 3000:3000 -e DATABASE_URL=postgres://... -e FINANCES_OWNER_EMAIL=y
 ```
 
 - Set `DATABASE_URL` and `FINANCES_OWNER_EMAIL`. Use `/api/health` as the health check path.
+- Set `CLIENT_IP_HEADER` to the header where the platform's proxy puts the client's IP, so the login limit is per client: `X-Real-IP` on Railway. Only use a header the proxy overwrites, or clients could forge it.
 - Serve it over HTTPS (the platforms do): the session cookie is `Secure`.
 - Run one instance: every instance applies the migrations when it starts.
 - Create users from a checkout with `DATABASE_URL` set to the production database's external URL (`pnpm user:create <email>`), or with a shell in the container: `node dist/create-user.js <email>`.
@@ -191,12 +192,13 @@ docker run -p 3000:3000 -e DATABASE_URL=postgres://... -e FINANCES_OWNER_EMAIL=y
 
 Copy `.env.example` to `.env` at the repo root (git-ignored). Both apps read it: the API in `apps/api/src/load-env.ts`, Vite in `apps/web/vite.config.ts`. Variables already set in the shell take priority over the file.
 
-| Variable               | App | Default                                                                                  |
-| ---------------------- | --- | ---------------------------------------------------------------------------------------- |
-| `PORT`                 | api | `3000`                                                                                   |
-| `NODE_ENV`             | api | unset; `production` (set by `pnpm start`) makes the API serve the web build              |
-| `DATABASE_URL`         | api | none: PostgreSQL connection URL, required to use the database                            |
-| `API_URL`              | web | `http://localhost:3000` (Vite proxy target, dev and preview)                             |
-| `FINANCES_OWNER_EMAIL` | api | empty: email of the user who manages the Finances movement types; empty means nobody can |
+| Variable               | App | Default                                                                                                      |
+| ---------------------- | --- | ------------------------------------------------------------------------------------------------------------ |
+| `PORT`                 | api | `3000`                                                                                                       |
+| `NODE_ENV`             | api | unset; `production` (set by `pnpm start`) makes the API serve the web build                                  |
+| `DATABASE_URL`         | api | none: PostgreSQL connection URL, required to use the database                                                |
+| `API_URL`              | web | `http://localhost:3000` (Vite proxy target, dev and preview)                                                 |
+| `FINANCES_OWNER_EMAIL` | api | empty: email of the user who manages the Finances movement types; empty means nobody can                     |
+| `CLIENT_IP_HEADER`     | api | empty: header with the client's IP set by the proxy (`X-Real-IP` on Railway); empty uses the connection's IP |
 
 The web client only sees variables prefixed with `VITE_` (`import.meta.env.VITE_*`), also read from the root `.env`.
