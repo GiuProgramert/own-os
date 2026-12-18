@@ -7,6 +7,8 @@ description: Add or extend a feature in this monorepo, from the shared types and
 
 Work in the order below and skip the layers the feature doesn't need. The examples use a `posts` feature. `CLAUDE.md` has the repo's rules; this is the workflow.
 
+The `feature-coder` subagent (Sonnet) can write a piece of the feature from a brief. It can't ask the user anything, so it doesn't add dependencies or apply migrations.
+
 ## 1. Shared types
 
 Put request and response types in `packages/shared/src/posts.ts`, and re-export them from `src/index.ts` with `export type * from "./posts.js";`. They describe the JSON, so dates are `string`.

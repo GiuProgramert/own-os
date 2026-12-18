@@ -5,7 +5,7 @@ description: Change the PostgreSQL schema safely with Drizzle - edit the tables,
 
 # Change the database schema
 
-1. **Edit `apps/api/src/db/schema.ts`.** For the first table, replace `export {}`. Export the row types next to each table, and give multi-word columns a snake_case name in the database:
+1. **Edit `apps/api/src/db/schema.ts`.** Export the row types next to each table, and give multi-word columns a snake_case name in the database:
 
    ```ts
    export const posts = pgTable("posts", {
