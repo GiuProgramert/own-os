@@ -97,37 +97,39 @@ function toResponse(post: Post): PostResponse {
 
 ## 4. Web
 
-Each entry of the home page menu is an app, and every app has the same interface (`design/pages/app-layout.pen`): `AppLayout`, with its sidebar, and an `AppPage` per page, both from `@/components/app-layout`. Never build another sidebar, top bar or page title for an app. If the feature belongs to an app that already exists, skip to step 3.
+Each entry of the home page menu is an app, and every app has the same interface (`design/pages/app-layout.pen`): `AppLayout`, with its sidebar (a bottom bar on mobile), and an `AppPage` per page, both from `@/components/app-layout`. Never build another sidebar, top bar, bottom bar or page title for an app. If the feature belongs to an app that already exists, skip to step 3.
 
 1. Add the app to `APP_MENU` in `apps/web/src/lib/app-menu.ts`, or if it's already there, change its `href` from `'#'` to its first page (`'/posts'`).
-2. Add the app's layout route, `apps/web/src/routes/_app/posts.tsx`. Its sections are the sidebar:
+2. Add the app's layout route, `apps/web/src/routes/_app/posts.tsx`. Its sections are the sidebar, and its bottom nav the app's links in the mobile bottom bar: the most used page in the middle (`main`), and up to one more at each side (`start`, `end`):
 
    ```tsx
    import { createFileRoute } from "@tanstack/react-router";
    import { List, Tags } from "lucide-react";
    import { AppLayout } from "@/components/app-layout";
-   import { APP_MENU, type AppSidebarSection } from "@/lib/app-menu";
+   import {
+     APP_MENU,
+     type AppBottomNav,
+     type AppNavLink,
+     type AppSidebarSection,
+   } from "@/lib/app-menu";
 
    export const Route = createFileRoute("/_app/posts")({
      component: PostsApp,
    });
 
-   const SECTIONS: AppSidebarSection[] = [
-     {
-       title: "Menu",
-       items: [
-         { label: "All posts", icon: List, href: "/posts" },
-         { label: "Categories", icon: Tags, href: "/posts/categories" },
-       ],
-     },
-   ];
+   const ALL_POSTS: AppNavLink = { label: "All posts", icon: List, href: "/posts" };
+   const CATEGORIES: AppNavLink = { label: "Categories", icon: Tags, href: "/posts/categories" };
+
+   const SECTIONS: AppSidebarSection[] = [{ title: "Menu", items: [ALL_POSTS, CATEGORIES] }];
+
+   const BOTTOM_NAV: AppBottomNav = { main: ALL_POSTS, end: CATEGORIES };
 
    function PostsApp() {
-     return <AppLayout app={APP_MENU.posts} sections={SECTIONS} />;
+     return <AppLayout app={APP_MENU.posts} sections={SECTIONS} bottomNav={BOTTOM_NAV} />;
    }
    ```
 
-   `AppLayout` already has the "All apps" link, the user menu and the mobile drawer, and marks the link of the current page. Only list pages the feature has; `'#'` is for pages the user asked to show before they exist.
+   `AppLayout` already has the "All apps" link ("Apps" in the bottom bar), the user menu and the bottom bar's "More" button, which opens every sidebar link in a sheet, and marks the link of the current page. Only list pages the feature has; `'#'` is for pages the user asked to show before they exist.
 
 3. Add each page in `apps/web/src/routes/_app/posts/` (`index.tsx` for `/posts`, `$postId.tsx` for `/posts/:postId`), with its content inside `AppPage`, and add its link to the app's sections if it belongs in the sidebar:
 

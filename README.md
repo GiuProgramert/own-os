@@ -53,7 +53,7 @@ The web app uses [TanStack Router](https://tanstack.com/router) with [file-based
 There are two layouts in `_app/`:
 
 - `_app/_home.tsx`, with a top bar, for the home page and About (`_app/_home/`).
-- `AppLayout` (`src/components/app-layout.tsx`), with a sidebar, for each app of the home page menu. The app's route file (`_app/<app>.tsx`) renders it with the app's entry in `APP_MENU` and its sidebar links; the app's pages go in `_app/<app>/` and put their content in `AppPage`. The `add-feature` skill has an example.
+- `AppLayout` (`src/components/app-layout.tsx`), with a sidebar on desktop and a bottom bar on mobile, for each app of the home page menu. The app's route file (`_app/<app>.tsx`) renders it with the app's entry in `APP_MENU`, its sidebar links and the links of its bottom bar; the app's pages go in `_app/<app>/` and put their content in `AppPage`. The `add-feature` skill has an example.
 
 `apps/web/src/routeTree.gen.ts` is generated from that folder by `pnpm dev` and `pnpm build`. Don't edit it, but commit it along with route changes: `pnpm typecheck` and `pnpm lint` need it and don't run Vite.
 
