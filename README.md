@@ -142,21 +142,50 @@ Every API route needs a session (`AuthGuard`, registered globally in `AuthModule
 findMine(@CurrentUser() user: CurrentUserResponse) { ... }
 ```
 
+## Notifications
+
+The API sends push notifications to the user's devices with [Web Push](https://developer.mozilla.org/en-US/docs/Web/API/Push_API), the standard for web apps and PWAs, through the [`web-push`](https://github.com/web-push-libs/web-push) package (`apps/api/src/notifications`). No Firebase or native app is involved:
+
+1. The server has a VAPID key pair (`VAPID_*` variables). Push services check that each message is signed with the private key that matches the public key the browser subscribed with.
+2. In the browser, a service worker subscribes with that public key (`GET /api/notifications/public-key`) after the user allows notifications. The browser returns a subscription: an endpoint URL on its push service (Google, Apple, Mozilla, Microsoft) and two encryption keys.
+3. The web app saves it with `POST /api/notifications/subscriptions` (a `push_subscriptions` row of the logged-in user, one per browser).
+4. To notify a user, the API encrypts the message (a JSON `PushNotificationPayload` from `@repo/shared`) for each of their subscriptions and POSTs it to its endpoint. The push service delivers it, even with the app closed, and the service worker shows it.
+
+| Route (under `/api`)                  |                                                                |
+| ------------------------------------- | -------------------------------------------------------------- |
+| `GET /notifications/public-key`       | The VAPID public key, or 503 if notifications are off          |
+| `POST /notifications/subscriptions`   | Saves the browser's subscription (`PushSubscription.toJSON()`) |
+| `DELETE /notifications/subscriptions` | Deletes it (body `{ "endpoint": ... }`)                        |
+
+- No route sends notifications, on purpose: only the server does, so nobody can send them by calling the API. Features inject `NotificationsService` (import `NotificationsModule`) and call `sendToUser(userId, { title, body, url })`. It never throws because of a push service: failures are logged.
+- Subscriptions that the push service reports as gone (404 or 410: expired, or the user turned notifications off) are deleted when a send finds them.
+- Only endpoints on the major browsers' push services are accepted (`PUSH_SERVICE_HOSTS` in `notifications.service.ts`), so the API can't be made to POST to any other server.
+- Send one by hand from the server's machine: `pnpm notify:send you@example.com "Title" "Body" /finances`. In the Docker container: `node dist/send-notification.js <email> "<title>" ["<body>"] [<url>]`.
+- Generate the keys once with `pnpm --filter api exec web-push generate-vapid-keys` and keep them: new keys invalidate every subscription, and each browser must subscribe again.
+- On iPhone, push only works in the installed app (iOS 16.4 or later), not in a Safari tab. On Android it also works in Chrome.
+
+In the web app, the Notifications app (`/notifications`, `design/pages/notifications.pen`) turns them on and off for the current device:
+
+- `apps/web/src/lib/push.ts` asks for the permission, registers the service worker, subscribes and saves the subscription (or deletes it). It also tells the page the device's status: on, off, blocked (the user denied the permission: only the browser's settings can undo it), needs install (iPhone or iPad in a browser tab) or unsupported (no push, or not HTTPS).
+- `apps/web/public/sw.js`, the service worker, shows each notification and opens its `url` in the app when it's tapped. It has no `fetch` handler (see "Install on a phone").
+- Browsers only allow push on HTTPS or `localhost`: to try it on a phone, use the production URL, not the dev server's LAN address.
+
 ## Scripts (root)
 
-| Command                    | Description                                                                                      |
-| -------------------------- | ------------------------------------------------------------------------------------------------ |
-| `pnpm dev`                 | Start shared + API + web in watch mode                                                           |
-| `pnpm build`               | Build shared, then both apps (`*/*/dist`)                                                        |
-| `pnpm start`               | Run the build in production mode: the API serves the web app and `/api` on http://localhost:3000 |
-| `pnpm typecheck`           | Type-check shared and both apps                                                                  |
-| `pnpm lint`                | Lint the whole repo with ESLint (`eslint.config.js`)                                             |
-| `pnpm format`              | Format the whole repo with Prettier (`.prettierrc.json`)                                         |
-| `pnpm format:check`        | Check the formatting without changing files                                                      |
-| `pnpm db:generate`         | Write a SQL migration from the changes in the schema                                             |
-| `pnpm db:migrate`          | Apply the pending migrations to the database                                                     |
-| `pnpm user:create <email>` | Create a user, who can then log in                                                               |
-| `pnpm db:studio`           | Browse the database with Drizzle Studio                                                          |
+| Command                                                 | Description                                                                                      |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
+| `pnpm dev`                                              | Start shared + API + web in watch mode                                                           |
+| `pnpm build`                                            | Build shared, then both apps (`*/*/dist`)                                                        |
+| `pnpm start`                                            | Run the build in production mode: the API serves the web app and `/api` on http://localhost:3000 |
+| `pnpm typecheck`                                        | Type-check shared and both apps                                                                  |
+| `pnpm lint`                                             | Lint the whole repo with ESLint (`eslint.config.js`)                                             |
+| `pnpm format`                                           | Format the whole repo with Prettier (`.prettierrc.json`)                                         |
+| `pnpm format:check`                                     | Check the formatting without changing files                                                      |
+| `pnpm db:generate`                                      | Write a SQL migration from the changes in the schema                                             |
+| `pnpm db:migrate`                                       | Apply the pending migrations to the database                                                     |
+| `pnpm user:create <email>`                              | Create a user, who can then log in                                                               |
+| `pnpm notify:send <email> "<title>" ["<body>"] [<url>]` | Send a push notification to a user's devices (see "Notifications")                               |
+| `pnpm db:studio`                                        | Browse the database with Drizzle Studio                                                          |
 
 Linting is configured once at the root, in `eslint.config.js`: typescript-eslint's type-aware recommended rules for all TypeScript (each file checked with the tsconfig that includes it), plus React Hooks and React Refresh rules in `apps/web/src`. Lint one folder with `pnpm lint apps/api`.
 
@@ -192,7 +221,7 @@ docker run -p 3000:3000 -e DATABASE_URL=postgres://... -e FINANCES_OWNER_EMAIL=y
 
 The web app is installable (a PWA): `apps/web/public/manifest.webmanifest`, the icons next to it and the tags in `apps/web/index.html`. Open the production URL (it must be HTTPS) and install it: on Android, Chrome's menu > "Install app" (or "Add to Home screen"); on iPhone, Safari's Share > "Add to Home Screen". It opens full screen, without the browser bar. On iPhone the installed app keeps its own cookies, so log in once more inside it.
 
-There is no service worker: the app needs the network (no offline mode), and a page or API response is never served stale from a cache.
+The app needs the network (no offline mode), and a page or API response is never served stale from a cache. Its only service worker, `public/sw.js`, shows the push notifications (see "Notifications") and has no `fetch` handler, so requests never go through it: keep it that way unless offline mode becomes a goal.
 
 The icons are drawn in `favicon.svg` (rounded, also the favicon) and `icon-maskable.svg` (full bleed, for Android's masks and iOS). After changing them, render the PNGs again from `apps/web/public` with ImageMagick:
 
@@ -217,5 +246,8 @@ Copy `.env.example` to `.env` at the repo root (git-ignored). Both apps read it:
 | `API_URL`              | web | `http://localhost:3000` (Vite proxy target, dev and preview)                                                 |
 | `FINANCES_OWNER_EMAIL` | api | empty: email of the user who manages the Finances movement types; empty means nobody can                     |
 | `CLIENT_IP_HEADER`     | api | empty: header with the client's IP set by the proxy (`X-Real-IP` on Railway); empty uses the connection's IP |
+| `VAPID_SUBJECT`        | api | empty: contact for the push services, `mailto:you@example.com` or an https URL (see "Notifications")         |
+| `VAPID_PUBLIC_KEY`     | api | empty: VAPID public key; push notifications are off unless the three `VAPID_*` are set                       |
+| `VAPID_PRIVATE_KEY`    | api | empty: VAPID private key, a secret                                                                           |
 
 The web client only sees variables prefixed with `VITE_` (`import.meta.env.VITE_*`), also read from the root `.env`.

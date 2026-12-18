@@ -15,11 +15,13 @@ import { Route as LoginRouteImport } from './routes/login'
 import { Route as SignupRouteImport } from './routes/signup'
 import { Route as AppHomeRouteImport } from './routes/_app/_home'
 import { Route as AppFinancesRouteImport } from './routes/_app/finances'
+import { Route as AppNotificationsRouteImport } from './routes/_app/notifications'
 import { Route as AppHomeIndexRouteImport } from './routes/_app/_home/index'
 import { Route as AppHomeAboutRouteImport } from './routes/_app/_home/about'
 import { Route as AppFinancesIndexRouteImport } from './routes/_app/finances/index'
 import { Route as AppFinancesAccountsRouteImport } from './routes/_app/finances/accounts'
 import { Route as AppFinancesMovementTypesRouteImport } from './routes/_app/finances/movement-types'
+import { Route as AppNotificationsIndexRouteImport } from './routes/_app/notifications/index'
 import { Route as AppFinancesBudgetsIndexRouteImport } from './routes/_app/finances/budgets/index'
 import { Route as AppFinancesBudgetsBudgetIdRouteImport } from './routes/_app/finances/budgets/$budgetId'
 import { Route as AppFinancesDebtsIndexRouteImport } from './routes/_app/finances/debts/index'
@@ -62,6 +64,11 @@ const AppFinancesRoute = AppFinancesRouteImport.update({
   path: '/finances',
   getParentRoute: () => AppRoute,
 } as any)
+const AppNotificationsRoute = AppNotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppHomeIndexRoute = AppHomeIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -88,6 +95,11 @@ const AppFinancesMovementTypesRoute =
     path: '/movement-types',
     getParentRoute: () => AppFinancesRoute,
   } as any)
+const AppNotificationsIndexRoute = AppNotificationsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppNotificationsRoute,
+} as any)
 const AppFinancesBudgetsIndexRoute = AppFinancesBudgetsIndexRouteImport.update({
   id: '/budgets/',
   path: '/budgets/',
@@ -169,10 +181,12 @@ export interface FileRoutesByFullPath {
   '/login': typeof LoginRoute
   '/signup': typeof SignupRoute
   '/finances': typeof AppFinancesRouteWithChildren
+  '/notifications': typeof AppNotificationsRouteWithChildren
   '/about': typeof AppHomeAboutRoute
   '/finances/accounts': typeof AppFinancesAccountsRoute
   '/finances/movement-types': typeof AppFinancesMovementTypesRoute
   '/finances/': typeof AppFinancesIndexRoute
+  '/notifications/': typeof AppNotificationsIndexRoute
   '/finances/budgets/$budgetId': typeof AppFinancesBudgetsBudgetIdRoute
   '/finances/debts/new': typeof AppFinancesDebtsNewRoute
   '/finances/investments/new': typeof AppFinancesInvestmentsNewRoute
@@ -196,6 +210,7 @@ export interface FileRoutesByTo {
   '/finances/accounts': typeof AppFinancesAccountsRoute
   '/finances/movement-types': typeof AppFinancesMovementTypesRoute
   '/finances': typeof AppFinancesIndexRoute
+  '/notifications': typeof AppNotificationsIndexRoute
   '/finances/budgets/$budgetId': typeof AppFinancesBudgetsBudgetIdRoute
   '/finances/debts/new': typeof AppFinancesDebtsNewRoute
   '/finances/investments/new': typeof AppFinancesInvestmentsNewRoute
@@ -218,11 +233,13 @@ export interface FileRoutesById {
   '/signup': typeof SignupRoute
   '/_app/_home': typeof AppHomeRouteWithChildren
   '/_app/finances': typeof AppFinancesRouteWithChildren
+  '/_app/notifications': typeof AppNotificationsRouteWithChildren
   '/_app/_home/about': typeof AppHomeAboutRoute
   '/_app/finances/accounts': typeof AppFinancesAccountsRoute
   '/_app/finances/movement-types': typeof AppFinancesMovementTypesRoute
   '/_app/_home/': typeof AppHomeIndexRoute
   '/_app/finances/': typeof AppFinancesIndexRoute
+  '/_app/notifications/': typeof AppNotificationsIndexRoute
   '/_app/finances/budgets/$budgetId': typeof AppFinancesBudgetsBudgetIdRoute
   '/_app/finances/debts/new': typeof AppFinancesDebtsNewRoute
   '/_app/finances/investments/new': typeof AppFinancesInvestmentsNewRoute
@@ -245,10 +262,12 @@ export interface FileRouteTypes {
     | '/login'
     | '/signup'
     | '/finances'
+    | '/notifications'
     | '/about'
     | '/finances/accounts'
     | '/finances/movement-types'
     | '/finances/'
+    | '/notifications/'
     | '/finances/budgets/$budgetId'
     | '/finances/debts/new'
     | '/finances/investments/new'
@@ -272,6 +291,7 @@ export interface FileRouteTypes {
     | '/finances/accounts'
     | '/finances/movement-types'
     | '/finances'
+    | '/notifications'
     | '/finances/budgets/$budgetId'
     | '/finances/debts/new'
     | '/finances/investments/new'
@@ -293,11 +313,13 @@ export interface FileRouteTypes {
     | '/signup'
     | '/_app/_home'
     | '/_app/finances'
+    | '/_app/notifications'
     | '/_app/_home/about'
     | '/_app/finances/accounts'
     | '/_app/finances/movement-types'
     | '/_app/_home/'
     | '/_app/finances/'
+    | '/_app/notifications/'
     | '/_app/finances/budgets/$budgetId'
     | '/_app/finances/debts/new'
     | '/_app/finances/investments/new'
@@ -364,6 +386,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppFinancesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/_app/notifications': {
+      id: '/_app/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof AppNotificationsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/_app/_home/': {
       id: '/_app/_home/'
       path: '/'
@@ -398,6 +427,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/finances/movement-types'
       preLoaderRoute: typeof AppFinancesMovementTypesRouteImport
       parentRoute: typeof AppFinancesRoute
+    }
+    '/_app/notifications/': {
+      id: '/_app/notifications/'
+      path: '/'
+      fullPath: '/notifications/'
+      preLoaderRoute: typeof AppNotificationsIndexRouteImport
+      parentRoute: typeof AppNotificationsRoute
     }
     '/_app/finances/budgets/': {
       id: '/_app/finances/budgets/'
@@ -551,14 +587,27 @@ const AppFinancesRouteWithChildren = AppFinancesRoute._addFileChildren(
   AppFinancesRouteChildren,
 )
 
+interface AppNotificationsRouteChildren {
+  AppNotificationsIndexRoute: typeof AppNotificationsIndexRoute
+}
+
+const AppNotificationsRouteChildren: AppNotificationsRouteChildren = {
+  AppNotificationsIndexRoute: AppNotificationsIndexRoute,
+}
+
+const AppNotificationsRouteWithChildren =
+  AppNotificationsRoute._addFileChildren(AppNotificationsRouteChildren)
+
 interface AppRouteChildren {
   AppHomeRoute: typeof AppHomeRouteWithChildren
   AppFinancesRoute: typeof AppFinancesRouteWithChildren
+  AppNotificationsRoute: typeof AppNotificationsRouteWithChildren
 }
 
 const AppRouteChildren: AppRouteChildren = {
   AppHomeRoute: AppHomeRouteWithChildren,
   AppFinancesRoute: AppFinancesRouteWithChildren,
+  AppNotificationsRoute: AppNotificationsRouteWithChildren,
 }
 
 const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)

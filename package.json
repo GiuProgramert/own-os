@@ -15,6 +15,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "user:create": "pnpm --filter @repo/shared build && pnpm --filter api user:create",
+    "notify:send": "pnpm --filter @repo/shared build && pnpm --filter api notify:send",
     "db:generate": "pnpm --filter api db:generate",
     "db:migrate": "pnpm --filter api db:migrate",
     "db:studio": "pnpm --filter api db:studio"
