@@ -173,6 +173,20 @@ Add a dependency: `pnpm --filter api add <pkg>`.
 
 Apply the migrations with `pnpm db:migrate` before starting a new version. It needs the dev dependencies and the `apps/api` sources, so run it from a full checkout with `DATABASE_URL` pointing to the production database.
 
+### Docker
+
+The `Dockerfile` at the root builds that layout into one image, for Railway, Render or any host that runs a Dockerfile. When the container starts it applies the pending migrations (`drizzle-kit migrate`), then starts the API on `$PORT` (3000 if unset). The platform sets the variables; the image has no `.env`.
+
+```bash
+docker build -t own-os .
+docker run -p 3000:3000 -e DATABASE_URL=postgres://... -e FINANCES_OWNER_EMAIL=you@example.com own-os
+```
+
+- Set `DATABASE_URL` and `FINANCES_OWNER_EMAIL`. Use `/api/health` as the health check path.
+- Serve it over HTTPS (the platforms do): the session cookie is `Secure`.
+- Run one instance: every instance applies the migrations when it starts.
+- Create users from a checkout with `DATABASE_URL` set to the production database's external URL (`pnpm user:create <email>`), or with a shell in the container: `node dist/create-user.js <email>`.
+
 ## Environment variables
 
 Copy `.env.example` to `.env` at the repo root (git-ignored). Both apps read it: the API in `apps/api/src/load-env.ts`, Vite in `apps/web/vite.config.ts`. Variables already set in the shell take priority over the file.
