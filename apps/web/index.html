@@ -3,7 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>React + NestJS</title>
+    <title>own-os</title>
+    <!-- Installable app (PWA): public/manifest.webmanifest and its icons (README, "Install on a phone").
+    The theme colors are --background of index.css, light and dark. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="own-os" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#f7f7f2" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1226" media="(prefers-color-scheme: dark)" />
     <script>
       // Follow the OS light/dark setting. Inline so it runs before the first paint.
       const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");

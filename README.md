@@ -188,6 +188,23 @@ docker run -p 3000:3000 -e DATABASE_URL=postgres://... -e FINANCES_OWNER_EMAIL=y
 - Run one instance: every instance applies the migrations when it starts.
 - Create users from a checkout with `DATABASE_URL` set to the production database's external URL (`pnpm user:create <email>`), or with a shell in the container: `node dist/create-user.js <email>`.
 
+### Install on a phone
+
+The web app is installable (a PWA): `apps/web/public/manifest.webmanifest`, the icons next to it and the tags in `apps/web/index.html`. Open the production URL (it must be HTTPS) and install it: on Android, Chrome's menu > "Install app" (or "Add to Home screen"); on iPhone, Safari's Share > "Add to Home Screen". It opens full screen, without the browser bar. On iPhone the installed app keeps its own cookies, so log in once more inside it.
+
+There is no service worker: the app needs the network (no offline mode), and a page or API response is never served stale from a cache.
+
+The icons are drawn in `favicon.svg` (rounded, also the favicon) and `icon-maskable.svg` (full bleed, for Android's masks and iOS). After changing them, render the PNGs again from `apps/web/public` with ImageMagick:
+
+```bash
+convert -background none -density 384 favicon.svg -resize 192x192 -depth 8 icon-192.png
+convert -background none -density 384 favicon.svg -resize 512x512 -depth 8 icon-512.png
+convert -density 384 icon-maskable.svg -resize 512x512 -alpha off -depth 8 icon-maskable-512.png
+convert -density 384 icon-maskable.svg -resize 180x180 -alpha off -depth 8 apple-touch-icon.png
+```
+
+The manifest's and `index.html`'s colors are `--background` of `apps/web/src/index.css` (light and dark): change them together.
+
 ## Environment variables
 
 Copy `.env.example` to `.env` at the repo root (git-ignored). Both apps read it: the API in `apps/api/src/load-env.ts`, Vite in `apps/web/vite.config.ts`. Variables already set in the shell take priority over the file.
