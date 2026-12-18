@@ -1,4 +1,5 @@
-import { Body, Controller, Get, HttpCode, Post, Req, Res } from "@nestjs/common";
+import { Body, Controller, Get, HttpCode, Post, Req, Res, UseGuards } from "@nestjs/common";
+import { ThrottlerGuard } from "@nestjs/throttler";
 import type { CurrentUserResponse, LoginRequest } from "@repo/shared";
 import type { Request, Response } from "express";
 import { AuthService } from "./auth.service";
@@ -11,6 +12,8 @@ export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
   @Public()
+  // Limits the attempts per IP and per email (login-throttle.ts).
+  @UseGuards(ThrottlerGuard)
   @Post("login")
   @HttpCode(200)
   async login(

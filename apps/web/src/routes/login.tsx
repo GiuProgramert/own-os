@@ -64,11 +64,7 @@ function Login() {
       // Replace, so that "back" doesn't return to the login page.
       router.history.replace(redirectTo ?? "/");
     } catch (error) {
-      setLoginError(
-        error instanceof ApiError && error.status === 401
-          ? "Wrong email or password. Try again."
-          : "Something went wrong. Try again in a moment.",
-      );
+      setLoginError(loginErrorMessage(error));
       setLoading(false);
     }
   }
@@ -188,4 +184,13 @@ function Field({ id, label, error, disabled, children, ...inputProps }: FieldPro
       )}
     </div>
   );
+}
+
+function loginErrorMessage(error: unknown): string {
+  const status = error instanceof ApiError ? error.status : undefined;
+
+  if (status === 401) return "Wrong email or password. Try again.";
+  if (status === 429) return "Too many login attempts. Try again later.";
+
+  return "Something went wrong. Try again in a moment.";
 }
