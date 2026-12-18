@@ -31,6 +31,12 @@ export default defineConfig([
     languageOptions: { globals: globals.node },
   },
 
+  // The web app's service worker runs in the browser, outside the bundle.
+  {
+    files: ["apps/web/public/sw.js"],
+    languageOptions: { globals: globals.serviceworker },
+  },
+
   // React app.
   {
     files: ["apps/web/src/**/*.{ts,tsx}"],

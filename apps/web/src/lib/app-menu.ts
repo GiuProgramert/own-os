@@ -1,5 +1,6 @@
 import type { LinkProps } from "@tanstack/react-router";
 import {
+  Bell,
   CalendarDays,
   Folder,
   NotebookPen,
@@ -58,5 +59,11 @@ export const APP_MENU = {
   habits: { label: "Habits", icon: Repeat, iconClass: "text-chart-4", href: "#" },
   files: { label: "Files", icon: Folder, iconClass: "text-chart-1", href: "#" },
   contacts: { label: "Contacts", icon: Users, iconClass: "text-chart-2", href: "#" },
+  notifications: {
+    label: "Notifications",
+    icon: Bell,
+    iconClass: "text-chart-5",
+    href: "/notifications",
+  },
   settings: { label: "Settings", icon: Settings, iconClass: "text-muted-foreground", href: "#" },
 } satisfies Record<string, AppMenuItem>;

@@ -46,6 +46,32 @@ export const sessions = pgTable(
 export type Session = typeof sessions.$inferSelect;
 export type NewSession = typeof sessions.$inferInsert;
 
+/**
+ * A browser (usually the installed app on a phone) that accepted push
+ * notifications: the Web Push subscription it gave us, see the README's
+ * "Notifications". One user can have several, one per browser.
+ */
+export const pushSubscriptions = pgTable(
+  "push_subscriptions",
+  {
+    id: integer().primaryKey().generatedAlwaysAsIdentity(),
+    userId: integer("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    /** URL on the browser's push service (Google, Apple, Mozilla...) that we POST to. */
+    endpoint: text().notNull().unique(),
+    /** The browser's public key, to encrypt the messages (base64url). */
+    p256dh: text().notNull(),
+    /** Secret shared with the browser, also used by the encryption (base64url). */
+    auth: text().notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [index("push_subscriptions_user_id_idx").on(table.userId)],
+);
+
+export type PushSubscription = typeof pushSubscriptions.$inferSelect;
+export type NewPushSubscription = typeof pushSubscriptions.$inferInsert;
+
 // ---------------------------------------------------------------------------
 // Finances (docs/financial-app-specification.md, section 2). Ids are UUIDs, as
 // in the original app, so its data can be migrated with its ids. Amounts are

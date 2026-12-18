@@ -1,0 +1,1635 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Notifications",
+      "children": [
+        {
+          "type": "frame",
+          "id": "oQ03D",
+          "x": 0,
+          "y": 0,
+          "name": "Notifications · Desktop",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "width": 1440,
+          "height": 900,
+          "fill": "$kit:--background",
+          "clip": true,
+          "children": [
+            {
+              "id": "meWlV",
+              "type": "ref",
+              "ref": "kit:PV1ln",
+              "name": "App Sidebar",
+              "height": "fill_container",
+              "descendants": {
+                "kit:nIojH": {
+                  "icon": "bell"
+                },
+                "kit:xFmFv": {
+                  "content": "Notifications"
+                },
+                "kit:f9xLx": {
+                  "enabled": false
+                },
+                "kit:DEU9D": {
+                  "enabled": false
+                },
+                "kit:47U5w": {
+                  "children": [
+                    {
+                      "id": "s7r8iY",
+                      "type": "ref",
+                      "ref": "kit:jBcUh",
+                      "name": "All apps Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "layout-grid"
+                        },
+                        "kit:0Ru22": {
+                          "content": "All apps"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    },
+                    {
+                      "id": "WlNht",
+                      "type": "ref",
+                      "ref": "kit:24cM4",
+                      "name": "Menu Title",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:pWGDv": {
+                          "content": "Menu"
+                        }
+                      }
+                    },
+                    {
+                      "id": "MfjJw",
+                      "type": "ref",
+                      "ref": "kit:qCCo8",
+                      "name": "Devices Item",
+                      "width": "fill_container",
+                      "descendants": {
+                        "kit:r6B2W": {
+                          "icon": "smartphone"
+                        },
+                        "kit:0Ru22": {
+                          "content": "Devices"
+                        },
+                        "kit:ttBco": {
+                          "enabled": false
+                        }
+                      }
+                    }
+                  ]
+                },
+                "kit:sODDz": {
+                  "enabled": false
+                },
+                "kit:gJPjN": {
+                  "content": "ana@example.com"
+                },
+                "kit:9biS6": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "eB45I",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 24,
+              "padding": 24,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "fUJgo",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "vvwgg",
+                      "name": "Page Title",
+                      "fill": "$kit:--foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 24,
+                      "fontWeight": "500",
+                      "lineHeight": 1.5,
+                      "content": "Devices"
+                    },
+                    {
+                      "type": "text",
+                      "id": "W27t5G",
+                      "name": "Page Description",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4286,
+                      "content": "Choose where you get your notifications."
+                    }
+                  ]
+                },
+                {
+                  "id": "ECTdW",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "This Device Card",
+                  "width": 560,
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "RqkYS",
+                          "name": "Card Title Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "A3cEb",
+                              "name": "Device Icon",
+                              "width": 16,
+                              "height": 16,
+                              "library": "lucide",
+                              "icon": "smartphone",
+                              "fill": "$kit:--card-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "uLEqF",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500",
+                              "lineHeight": 1.5,
+                              "content": "This device"
+                            },
+                            {
+                              "id": "nvK7u",
+                              "type": "ref",
+                              "ref": "kit:3IiAS",
+                              "name": "Status Badge",
+                              "descendants": {
+                                "kit:zHpCv": {
+                                  "content": "Off"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "jAcPA",
+                          "name": "Card Description",
+                          "width": "fill_container",
+                          "fill": "$kit:--muted-foreground",
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.4286,
+                          "content": "Get notifications on this phone or computer, even when the app is closed.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    },
+                    "kit:frWPV": {
+                      "enabled": false
+                    },
+                    "kit:bvhSM": {
+                      "height": "fit_content",
+                      "gap": 12,
+                      "children": [
+                        {
+                          "id": "V1zU0",
+                          "type": "ref",
+                          "ref": "kit:VSnC2",
+                          "name": "Turn On Button",
+                          "descendants": {
+                            "kit:WNalu": {
+                              "icon": "bell-ring"
+                            },
+                            "kit:8tnXG": {
+                              "content": "Turn on notifications"
+                            }
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "id": "ToFbW",
+                          "name": "Permission Hint",
+                          "fill": "$kit:--muted-foreground",
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.4286,
+                          "content": "Your browser will ask for permission."
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "cG9QG",
+          "x": 1560,
+          "y": 0,
+          "name": "Notifications · Mobile",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "width": 390,
+          "height": 844,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "moLT6",
+              "name": "App Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": 8,
+              "padding": [
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "O9d7W",
+                  "name": "App Icon",
+                  "width": 24,
+                  "height": 24,
+                  "library": "lucide",
+                  "icon": "bell",
+                  "fill": "$kit:--chart-5"
+                },
+                {
+                  "type": "text",
+                  "id": "gltjS",
+                  "name": "App Name",
+                  "fill": "$kit:--foreground",
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "lineHeight": 1.5,
+                  "content": "Notifications"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "fdTJ3",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "Q2rpz",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "lG4PD",
+                      "name": "Page Title",
+                      "fill": "$kit:--foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 24,
+                      "fontWeight": "500",
+                      "lineHeight": 1.5,
+                      "content": "Devices"
+                    },
+                    {
+                      "type": "text",
+                      "id": "A2pljb",
+                      "name": "Page Description",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4286,
+                      "content": "Choose where you get your notifications."
+                    }
+                  ]
+                },
+                {
+                  "id": "CDgLE",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "This Device Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "Q16hj",
+                          "name": "Card Title Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "olRqo",
+                              "name": "Device Icon",
+                              "width": 16,
+                              "height": 16,
+                              "library": "lucide",
+                              "icon": "smartphone",
+                              "fill": "$kit:--card-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "l2yJ0",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500",
+                              "lineHeight": 1.5,
+                              "content": "This device"
+                            },
+                            {
+                              "id": "VRpz6",
+                              "type": "ref",
+                              "ref": "kit:3IiAS",
+                              "name": "Status Badge",
+                              "descendants": {
+                                "kit:zHpCv": {
+                                  "content": "Off"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "oAzAh",
+                          "name": "Card Description",
+                          "width": "fill_container",
+                          "fill": "$kit:--muted-foreground",
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.4286,
+                          "content": "Get notifications on this phone or computer, even when the app is closed.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    },
+                    "kit:frWPV": {
+                      "enabled": false
+                    },
+                    "kit:bvhSM": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "c4kjlV",
+                          "name": "Actions Stack",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "l5vMu",
+                              "type": "ref",
+                              "ref": "kit:VSnC2",
+                              "name": "Turn on notifications Button",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:WNalu": {
+                                  "icon": "bell-ring"
+                                },
+                                "kit:8tnXG": {
+                                  "content": "Turn on notifications"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "EYRek",
+                              "name": "Action Hint",
+                              "fill": "$kit:--muted-foreground",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "lineHeight": 1.4286,
+                              "content": "Your browser will ask for permission."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "K2M25",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "fill": "$kit:--background",
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zskF5",
+                  "name": "Apps Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "sunlT",
+                      "name": "Apps Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "layout-grid",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Wetzo",
+                      "name": "Apps Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "Apps"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "i7A8t",
+                  "name": "Devices Main Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "cviUX",
+                      "name": "Devices Button",
+                      "width": 56,
+                      "height": 44,
+                      "fill": "$kit:--primary",
+                      "cornerRadius": "$kit:--radius-xl",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "TAYr9",
+                          "name": "Devices Icon",
+                          "width": 24,
+                          "height": 24,
+                          "library": "lucide",
+                          "icon": "smartphone",
+                          "fill": "$kit:--primary-foreground"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "afgUW",
+                  "name": "More Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "p9W4sd",
+                      "name": "More Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "ellipsis",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "A3Rmd0",
+                      "name": "More Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "More"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "i4Yzf",
+          "x": 2070,
+          "y": 0,
+          "name": "Notifications · Mobile · On",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "width": 390,
+          "height": 844,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "peW26",
+              "name": "App Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": 8,
+              "padding": [
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "kAFRx",
+                  "name": "App Icon",
+                  "width": 24,
+                  "height": 24,
+                  "library": "lucide",
+                  "icon": "bell",
+                  "fill": "$kit:--chart-5"
+                },
+                {
+                  "type": "text",
+                  "id": "xKHxo",
+                  "name": "App Name",
+                  "fill": "$kit:--foreground",
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "lineHeight": 1.5,
+                  "content": "Notifications"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gq4uC",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "k6BJVQ",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "PvIPc",
+                      "name": "Page Title",
+                      "fill": "$kit:--foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 24,
+                      "fontWeight": "500",
+                      "lineHeight": 1.5,
+                      "content": "Devices"
+                    },
+                    {
+                      "type": "text",
+                      "id": "DRuSo",
+                      "name": "Page Description",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4286,
+                      "content": "Choose where you get your notifications."
+                    }
+                  ]
+                },
+                {
+                  "id": "Z5vb7",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "This Device Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "IqlqC",
+                          "name": "Card Title Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "caKfV",
+                              "name": "Device Icon",
+                              "width": 16,
+                              "height": 16,
+                              "library": "lucide",
+                              "icon": "smartphone",
+                              "fill": "$kit:--card-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ilBBq",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500",
+                              "lineHeight": 1.5,
+                              "content": "This device"
+                            },
+                            {
+                              "id": "fCk9u",
+                              "type": "ref",
+                              "ref": "kit:UjXug",
+                              "name": "Status Badge",
+                              "descendants": {
+                                "kit:zHpCv": {
+                                  "content": "On"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "r3JjF",
+                          "name": "Card Description",
+                          "width": "fill_container",
+                          "fill": "$kit:--muted-foreground",
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.4286,
+                          "content": "This device gets your notifications, even when the app is closed.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    },
+                    "kit:frWPV": {
+                      "enabled": false
+                    },
+                    "kit:bvhSM": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "JscB5",
+                          "name": "Actions Stack",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "PEXGD",
+                              "type": "ref",
+                              "ref": "kit:C10zH",
+                              "name": "Turn off Button",
+                              "width": "fill_container",
+                              "descendants": {
+                                "kit:HDFDp": {
+                                  "icon": "bell-off"
+                                },
+                                "kit:poRwU": {
+                                  "content": "Turn off"
+                                }
+                              }
+                            },
+                            {
+                              "type": "text",
+                              "id": "CJUtZ",
+                              "name": "Action Hint",
+                              "fill": "$kit:--muted-foreground",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 14,
+                              "fontWeight": "normal",
+                              "lineHeight": 1.4286,
+                              "content": "Your other devices keep getting them."
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "UzalE",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "fill": "$kit:--background",
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "vHe0u",
+                  "name": "Apps Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "jUlrN",
+                      "name": "Apps Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "layout-grid",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "iAQ6v",
+                      "name": "Apps Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "Apps"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ADWt6",
+                  "name": "Devices Main Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "FdP7W",
+                      "name": "Devices Button",
+                      "width": 56,
+                      "height": 44,
+                      "fill": "$kit:--primary",
+                      "cornerRadius": "$kit:--radius-xl",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "s8WYf",
+                          "name": "Devices Icon",
+                          "width": 24,
+                          "height": 24,
+                          "library": "lucide",
+                          "icon": "smartphone",
+                          "fill": "$kit:--primary-foreground"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "zdjOC",
+                  "name": "More Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "AJ8cE",
+                      "name": "More Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "ellipsis",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "yhwqe",
+                      "name": "More Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "More"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "cvyOU",
+          "x": 2580,
+          "y": 0,
+          "name": "Notifications · Mobile · Blocked",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "width": 390,
+          "height": 844,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "suZkd",
+              "name": "App Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": 8,
+              "padding": [
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "aIh1h",
+                  "name": "App Icon",
+                  "width": 24,
+                  "height": 24,
+                  "library": "lucide",
+                  "icon": "bell",
+                  "fill": "$kit:--chart-5"
+                },
+                {
+                  "type": "text",
+                  "id": "p3lHS7",
+                  "name": "App Name",
+                  "fill": "$kit:--foreground",
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "lineHeight": 1.5,
+                  "content": "Notifications"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "r8J9fG",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "dRNHq",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "hEvSW",
+                      "name": "Page Title",
+                      "fill": "$kit:--foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 24,
+                      "fontWeight": "500",
+                      "lineHeight": 1.5,
+                      "content": "Devices"
+                    },
+                    {
+                      "type": "text",
+                      "id": "MS9SA",
+                      "name": "Page Description",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4286,
+                      "content": "Choose where you get your notifications."
+                    }
+                  ]
+                },
+                {
+                  "id": "yiHLn",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "This Device Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "yV8Ac",
+                          "name": "Card Title Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "u8p9d",
+                              "name": "Device Icon",
+                              "width": 16,
+                              "height": 16,
+                              "library": "lucide",
+                              "icon": "smartphone",
+                              "fill": "$kit:--card-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "J3578o",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500",
+                              "lineHeight": 1.5,
+                              "content": "This device"
+                            },
+                            {
+                              "id": "PxkHm",
+                              "type": "ref",
+                              "ref": "kit:YvyLD",
+                              "name": "Status Badge",
+                              "descendants": {
+                                "kit:zHpCv": {
+                                  "content": "Blocked"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "ucsfo",
+                          "name": "Card Description",
+                          "width": "fill_container",
+                          "fill": "$kit:--muted-foreground",
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.4286,
+                          "content": "Get notifications on this phone or computer, even when the app is closed.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "id": "Bu123",
+                          "type": "ref",
+                          "ref": "kit:QyzNg",
+                          "name": "Status Alert",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:nbvca": {
+                              "content": "Notifications are blocked"
+                            },
+                            "kit:W4UBy": {
+                              "content": "You didn't allow them earlier. Allow notifications for this site in your browser's settings, then reload the page."
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "aDXOi",
+                          "name": "Actions Stack",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "c5s9AI",
+                              "type": "ref",
+                              "ref": "kit:VSnC2",
+                              "name": "Turn on notifications Button",
+                              "width": "fill_container",
+                              "opacity": 0.5,
+                              "descendants": {
+                                "kit:WNalu": {
+                                  "icon": "bell-ring"
+                                },
+                                "kit:8tnXG": {
+                                  "content": "Turn on notifications"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "M7yuIq",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "fill": "$kit:--background",
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "lhFDP",
+                  "name": "Apps Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "zBD7b",
+                      "name": "Apps Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "layout-grid",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "E5SqS",
+                      "name": "Apps Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "Apps"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "pt92E",
+                  "name": "Devices Main Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "b55PYg",
+                      "name": "Devices Button",
+                      "width": 56,
+                      "height": 44,
+                      "fill": "$kit:--primary",
+                      "cornerRadius": "$kit:--radius-xl",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "JnNRu",
+                          "name": "Devices Icon",
+                          "width": 24,
+                          "height": 24,
+                          "library": "lucide",
+                          "icon": "smartphone",
+                          "fill": "$kit:--primary-foreground"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "v6tXT",
+                  "name": "More Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "hHOcn",
+                      "name": "More Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "ellipsis",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "O570o",
+                      "name": "More Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "More"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Uh1TJ",
+          "x": 3090,
+          "y": 0,
+          "name": "Notifications · Mobile · Not installed",
+          "theme": {
+            "kit:Mode": "Light"
+          },
+          "width": 390,
+          "height": 844,
+          "fill": "$kit:--background",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "type": "frame",
+              "id": "YXPSm",
+              "name": "App Top Bar",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "bottom": 1
+              },
+              "strokeAlignment": "inner",
+              "gap": 8,
+              "padding": [
+                0,
+                16
+              ],
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "S80FQ1",
+                  "name": "App Icon",
+                  "width": 24,
+                  "height": 24,
+                  "library": "lucide",
+                  "icon": "bell",
+                  "fill": "$kit:--chart-5"
+                },
+                {
+                  "type": "text",
+                  "id": "M53cO",
+                  "name": "App Name",
+                  "fill": "$kit:--foreground",
+                  "fontFamily": "$kit:--font-sans",
+                  "fontSize": 16,
+                  "fontWeight": "600",
+                  "lineHeight": 1.5,
+                  "content": "Notifications"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "r7M2Mu",
+              "name": "Main",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": 16,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "V4mJRK",
+                  "name": "Page Header",
+                  "width": "fill_container",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "txVTu",
+                      "name": "Page Title",
+                      "fill": "$kit:--foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 24,
+                      "fontWeight": "500",
+                      "lineHeight": 1.5,
+                      "content": "Devices"
+                    },
+                    {
+                      "type": "text",
+                      "id": "VHYzb",
+                      "name": "Page Description",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.4286,
+                      "content": "Choose where you get your notifications."
+                    }
+                  ]
+                },
+                {
+                  "id": "UuseA",
+                  "type": "ref",
+                  "ref": "kit:pcGlv",
+                  "name": "This Device Card",
+                  "width": "fill_container",
+                  "descendants": {
+                    "kit:CgJv7": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "NqBgR",
+                          "name": "Card Title Row",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "VSuqc",
+                              "name": "Device Icon",
+                              "width": 16,
+                              "height": 16,
+                              "library": "lucide",
+                              "icon": "smartphone",
+                              "fill": "$kit:--card-foreground"
+                            },
+                            {
+                              "type": "text",
+                              "id": "I48ICZ",
+                              "name": "Card Title",
+                              "fill": "$kit:--card-foreground",
+                              "fontFamily": "$kit:--font-sans",
+                              "fontSize": 16,
+                              "fontWeight": "500",
+                              "lineHeight": 1.5,
+                              "content": "This device"
+                            },
+                            {
+                              "id": "JEK0d",
+                              "type": "ref",
+                              "ref": "kit:3IiAS",
+                              "name": "Status Badge",
+                              "descendants": {
+                                "kit:zHpCv": {
+                                  "content": "Not available"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "YfyhR",
+                          "name": "Card Description",
+                          "width": "fill_container",
+                          "fill": "$kit:--muted-foreground",
+                          "fontFamily": "$kit:--font-sans",
+                          "fontSize": 14,
+                          "fontWeight": "normal",
+                          "lineHeight": 1.4286,
+                          "content": "Get notifications on this phone or computer, even when the app is closed.",
+                          "textGrowth": "fixed-width"
+                        }
+                      ]
+                    },
+                    "kit:frWPV": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "id": "t4gtFr",
+                          "type": "ref",
+                          "ref": "kit:QyzNg",
+                          "name": "Status Alert",
+                          "width": "fill_container",
+                          "descendants": {
+                            "kit:nbvca": {
+                              "content": "Install the app first"
+                            },
+                            "kit:W4UBy": {
+                              "content": "On iPhone, notifications only work in the installed app. In Safari, tap Share, then Add to Home Screen, and open the app from there."
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    "kit:bvhSM": {
+                      "height": "fit_content",
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "p9fLPt",
+                          "name": "Actions Stack",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 12,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "id": "Kycb2",
+                              "type": "ref",
+                              "ref": "kit:VSnC2",
+                              "name": "Turn on notifications Button",
+                              "width": "fill_container",
+                              "opacity": 0.5,
+                              "descendants": {
+                                "kit:WNalu": {
+                                  "icon": "bell-ring"
+                                },
+                                "kit:8tnXG": {
+                                  "content": "Turn on notifications"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "EjIMX",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "height": 64,
+              "stroke": "$kit:--border",
+              "strokeWidth": {
+                "top": 1
+              },
+              "strokeAlignment": "inner",
+              "fill": "$kit:--background",
+              "gap": 4,
+              "padding": [
+                0,
+                8
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "GVZi1",
+                  "name": "Apps Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "h2IgRq",
+                      "name": "Apps Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "layout-grid",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "U4Einr",
+                      "name": "Apps Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "Apps"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "l68NZ",
+                  "name": "Devices Main Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "DqQtx",
+                      "name": "Devices Button",
+                      "width": 56,
+                      "height": 44,
+                      "fill": "$kit:--primary",
+                      "cornerRadius": "$kit:--radius-xl",
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "xETSn",
+                          "name": "Devices Icon",
+                          "width": 24,
+                          "height": 24,
+                          "library": "lucide",
+                          "icon": "smartphone",
+                          "fill": "$kit:--primary-foreground"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "XEd98",
+                  "name": "More Tab",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "cornerRadius": "$kit:--radius-lg",
+                  "layout": "vertical",
+                  "gap": 4,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "xFTNm",
+                      "name": "More Icon",
+                      "width": 20,
+                      "height": 20,
+                      "library": "lucide",
+                      "icon": "ellipsis",
+                      "fill": "$kit:--muted-foreground"
+                    },
+                    {
+                      "type": "text",
+                      "id": "Z42DIH",
+                      "name": "More Label",
+                      "fill": "$kit:--muted-foreground",
+                      "fontFamily": "$kit:--font-sans",
+                      "fontSize": 12,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.3333,
+                      "content": "More"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "imports": {
+    "kit": "../shadcn.lib.pen"
+  },
+  "fileToken": "c931ea75-6bd9-4ee1-ac3c-db6833ffda4b"
+}

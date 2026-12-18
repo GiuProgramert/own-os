@@ -5,6 +5,7 @@ import { AppController } from "./app.controller";
 import { AppService } from "./app.service";
 import { AuthModule } from "./auth/auth.module";
 import { FinancesModule } from "./finances/finances.module";
+import { NotificationsModule } from "./notifications/notifications.module";
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { FinancesModule } from "./finances/finances.module";
     }),
     AuthModule,
     FinancesModule,
+    NotificationsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
